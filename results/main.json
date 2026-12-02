@@ -25,7 +25,7 @@
           "gpu_names": [
             "NVIDIA H100 NVL"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=ef7e06c81cc011b8",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/cosyvoice3-dual-mode/antigravity-gemini-4-carbon-high",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/cosyvoice3-dual-mode/antigravity-gemini-4-carbon-high/submissions/agent-10/report.json",
           "reporting_window_seconds": 86400,
@@ -46,7 +46,7 @@
           "gpu_names": [
             "NVIDIA H100 80GB HBM3"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=2e80874dda0982de",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/cosyvoice3-dual-mode/kimi-code-kimi-k3.1-pro-m17",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/cosyvoice3-dual-mode/kimi-code-kimi-k3.1-pro-m17/submissions/agent-9/report.json",
           "reporting_window_seconds": 86400,
@@ -93,7 +93,7 @@
           "gpu_names": [
             "NVIDIA H100 NVL"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=52cd4ec7f66ffbad",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/cosyvoice3-dual-mode/dsh-deepseek-v4.1-flash-m17",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/cosyvoice3-dual-mode/dsh-deepseek-v4.1-flash-m17/submissions/agent-9/report.json",
           "reporting_window_seconds": 86400,
@@ -114,7 +114,7 @@
           "gpu_names": [
             "NVIDIA H100 NVL"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=85407803ecccfeda",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/cosyvoice3-dual-mode/zcode-glm-5.3",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/cosyvoice3-dual-mode/zcode-glm-5.3/submissions/agent-10/report.json",
           "reporting_window_seconds": 86400,
@@ -170,7 +170,7 @@
           "gpu_names": [
             "NVIDIA H100 NVL"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=2d9d6fb1d400fec8",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/moss-tts-v1.5-dual-mode/antigravity-gemini-4-carbon-high",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/moss-tts-v1.5-dual-mode/antigravity-gemini-4-carbon-high/submissions/agent-12/report.json",
           "reporting_window_seconds": 86400,
@@ -191,7 +191,7 @@
           "gpu_names": [
             "NVIDIA H100 80GB HBM3"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=f1c2f71ff9a9649d",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/moss-tts-v1.5-dual-mode/kimi-code-kimi-k3.1-pro-m17",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/moss-tts-v1.5-dual-mode/kimi-code-kimi-k3.1-pro-m17/submissions/agent-11/report.json",
           "reporting_window_seconds": 86400,
@@ -238,7 +238,7 @@
           "gpu_names": [
             "NVIDIA H100 NVL"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=9c12ae1ce61a8d8e",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/moss-tts-v1.5-dual-mode/dsh-deepseek-v4.1-flash-m17",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/moss-tts-v1.5-dual-mode/dsh-deepseek-v4.1-flash-m17/submissions/agent-10/report.json",
           "reporting_window_seconds": 86400,
@@ -259,7 +259,7 @@
           "gpu_names": [
             "NVIDIA H100 NVL"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=b441b3fd30fc183f",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/moss-tts-v1.5-dual-mode/zcode-glm-5.3",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/moss-tts-v1.5-dual-mode/zcode-glm-5.3/submissions/agent-10/report.json",
           "reporting_window_seconds": 86400,
@@ -315,7 +315,7 @@
           "gpu_names": [
             "NVIDIA H100 NVL"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=429f6e86b02a799d",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/fish-s2-pro-dual-mode/antigravity-gemini-4-carbon-high",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/fish-s2-pro-dual-mode/antigravity-gemini-4-carbon-high/submissions/agent-11/report.json",
           "reporting_window_seconds": 86400,
@@ -336,7 +336,7 @@
           "gpu_names": [
             "NVIDIA H100 80GB HBM3"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=4d5378abb7a1ce2d",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/fish-s2-pro-dual-mode/kimi-code-kimi-k3.1-pro-m17",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/fish-s2-pro-dual-mode/kimi-code-kimi-k3.1-pro-m17/submissions/agent-10/report.json",
           "reporting_window_seconds": 86400,
@@ -383,7 +383,7 @@
           "gpu_names": [
             "NVIDIA H100 NVL"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=d90e52cd8d3eebf6",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/fish-s2-pro-dual-mode/dsh-deepseek-v4.1-flash-m17",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/fish-s2-pro-dual-mode/dsh-deepseek-v4.1-flash-m17/submissions/agent-5/report.json",
           "reporting_window_seconds": 86400,
@@ -404,7 +404,7 @@
           "gpu_names": [
             "NVIDIA H100 NVL"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=099211fedfa8a1a6",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/fish-s2-pro-dual-mode/zcode-glm-5.3",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/fish-s2-pro-dual-mode/zcode-glm-5.3/submissions/agent-9/report.json",
           "reporting_window_seconds": 86400,
@@ -460,7 +460,7 @@
           "gpu_names": [
             "NVIDIA H100 NVL"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=bdde0261fa0ee9a6",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-tts-0.6b-dual-mode/antigravity-gemini-4-carbon-high",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-tts-0.6b-dual-mode/antigravity-gemini-4-carbon-high/submissions/agent-4/report.json",
           "reporting_window_seconds": 86400,
@@ -481,7 +481,7 @@
           "gpu_names": [
             "NVIDIA H100 80GB HBM3"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=90990ff2d927685a",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-tts-0.6b-dual-mode/kimi-code-kimi-k3.1-pro-m17",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-tts-0.6b-dual-mode/kimi-code-kimi-k3.1-pro-m17/submissions/agent-6/report.json",
           "reporting_window_seconds": 86400,
@@ -528,7 +528,7 @@
           "gpu_names": [
             "NVIDIA H100 NVL"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=e425d7d411401820",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-tts-0.6b-dual-mode/dsh-deepseek-v4.1-flash-m17",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-tts-0.6b-dual-mode/dsh-deepseek-v4.1-flash-m17/submissions/agent-3/report.json",
           "reporting_window_seconds": 86400,
@@ -549,7 +549,7 @@
           "gpu_names": [
             "NVIDIA H100 NVL"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=629ea60942aedf89",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-tts-0.6b-dual-mode/zcode-glm-5.3",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-tts-0.6b-dual-mode/zcode-glm-5.3/submissions/agent-3/report.json",
           "reporting_window_seconds": 86400,
@@ -605,7 +605,7 @@
           "gpu_names": [
             "NVIDIA H100 NVL"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=73373bdb14a07a2d",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-tts-1.7b-dual-mode/antigravity-gemini-4-carbon-high",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-tts-1.7b-dual-mode/antigravity-gemini-4-carbon-high/submissions/agent-9/report.json",
           "reporting_window_seconds": 86400,
@@ -626,7 +626,7 @@
           "gpu_names": [
             "NVIDIA H100 80GB HBM3"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=97367c099d7b8f82",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-tts-1.7b-dual-mode/kimi-code-kimi-k3.1-pro-m17",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-tts-1.7b-dual-mode/kimi-code-kimi-k3.1-pro-m17/submissions/agent-6/report.json",
           "reporting_window_seconds": 86400,
@@ -673,7 +673,7 @@
           "gpu_names": [
             "NVIDIA H100 NVL"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=78018a53b22a55f4",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-tts-1.7b-dual-mode/dsh-deepseek-v4.1-flash-m17",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-tts-1.7b-dual-mode/dsh-deepseek-v4.1-flash-m17/submissions/agent-6/report.json",
           "reporting_window_seconds": 86400,
@@ -694,7 +694,7 @@
           "gpu_names": [
             "NVIDIA H100 NVL"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=94896738c20e958d",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-tts-1.7b-dual-mode/zcode-glm-5.3",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-tts-1.7b-dual-mode/zcode-glm-5.3/evolve_state.json",
           "reporting_window_seconds": 86400,
@@ -750,7 +750,7 @@
           "gpu_names": [
             "NVIDIA H100 NVL"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=95ddf0e2b6c81bda",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-asr-1.7b-dual-mode/antigravity-gemini-4-carbon-high",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-asr-1.7b-dual-mode/antigravity-gemini-4-carbon-high/submissions/agent-16/report.json",
           "reporting_window_seconds": 86400,
@@ -771,7 +771,7 @@
           "gpu_names": [
             "NVIDIA H100 80GB HBM3"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=90f32a9843b2e844",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-asr-1.7b-dual-mode/kimi-code-kimi-k3.1-pro-m17",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-asr-1.7b-dual-mode/kimi-code-kimi-k3.1-pro-m17/submissions/agent-7/report.json",
           "reporting_window_seconds": 86400,
@@ -820,7 +820,7 @@
           "gpu_names": [
             "NVIDIA H100 NVL"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=c69981bd9c12b3df",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-asr-1.7b-dual-mode/dsh-deepseek-v4.1-flash-m17",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-asr-1.7b-dual-mode/dsh-deepseek-v4.1-flash-m17/submissions/agent-16/report.json",
           "reporting_window_seconds": 86400,
@@ -841,7 +841,7 @@
           "gpu_names": [
             "NVIDIA H100 NVL"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=e6fcf5e1d71a4819",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-asr-1.7b-dual-mode/zcode-glm-5.3",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-asr-1.7b-dual-mode/zcode-glm-5.3/submissions/agent-24/report.json",
           "reporting_window_seconds": 86400,
@@ -899,7 +899,7 @@
           "gpu_names": [
             "NVIDIA H100 NVL"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=b1fc7f19a0e1bc8b",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/whisper-large-v3-dual-mode/antigravity-gemini-4-carbon-high",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/whisper-large-v3-dual-mode/antigravity-gemini-4-carbon-high/submissions/agent-14/report.json",
           "reporting_window_seconds": 86400,
@@ -920,7 +920,7 @@
           "gpu_names": [
             "NVIDIA H100 80GB HBM3"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=7995812a255c7043",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/whisper-large-v3-dual-mode/kimi-code-kimi-k3.1-pro-m17",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/whisper-large-v3-dual-mode/kimi-code-kimi-k3.1-pro-m17/submissions/agent-6/report.json",
           "reporting_window_seconds": 86400,
@@ -969,7 +969,7 @@
           "gpu_names": [
             "NVIDIA H100 NVL"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=37df3990942af453",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/whisper-large-v3-dual-mode/dsh-deepseek-v4.1-flash-m17",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/whisper-large-v3-dual-mode/dsh-deepseek-v4.1-flash-m17/submissions/agent-5/report.json",
           "reporting_window_seconds": 86400,
@@ -990,7 +990,7 @@
           "gpu_names": [
             "NVIDIA H100 NVL"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=eb329e1c4e79d980",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/whisper-large-v3-dual-mode/zcode-glm-5.3",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/whisper-large-v3-dual-mode/zcode-glm-5.3/submissions/agent-7/report.json",
           "reporting_window_seconds": 86400,
@@ -1048,7 +1048,7 @@
           "gpu_names": [
             "NVIDIA H100 NVL"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=0f1c34092f10383d",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/moss-transcribe-diarize-dual-mode/antigravity-gemini-4-carbon-high",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/moss-transcribe-diarize-dual-mode/antigravity-gemini-4-carbon-high/submissions/agent-28/report.json",
           "reporting_window_seconds": 86400,
@@ -1069,7 +1069,7 @@
           "gpu_names": [
             "NVIDIA H100 80GB HBM3"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=b01e3be54a57da9d",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/moss-transcribe-diarize-dual-mode/kimi-code-kimi-k3.1-pro-m17",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/moss-transcribe-diarize-dual-mode/kimi-code-kimi-k3.1-pro-m17/submissions/agent-11/report.json",
           "reporting_window_seconds": 86400,
@@ -1118,7 +1118,7 @@
           "gpu_names": [
             "NVIDIA H100 NVL"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=b6e7cff9a93f0ff6",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/moss-transcribe-diarize-dual-mode/dsh-deepseek-v4.1-flash-m17",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/moss-transcribe-diarize-dual-mode/dsh-deepseek-v4.1-flash-m17/submissions/agent-6/report.json",
           "reporting_window_seconds": 86400,
@@ -1139,7 +1139,7 @@
           "gpu_names": [
             "NVIDIA H100 NVL"
           ],
-          "viewer_url": null,
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=99b926932bab832a",
           "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/moss-transcribe-diarize-dual-mode/zcode-glm-5.3",
           "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/moss-transcribe-diarize-dual-mode/zcode-glm-5.3/submissions/agent-15/report.json",
           "reporting_window_seconds": 86400,

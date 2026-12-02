@@ -1,0 +1,1067 @@
+{
+  "schema_version": "2.0",
+  "repository": "OpenRSI-Foundation/OpenRSI-AI-Infra-Bench",
+  "task_count": 8,
+  "files": {
+    "tasks/cosyvoice3-dual-mode/README.md": {
+      "sha256": "f7bfb6988437fd25162af195f91f37ed1d6cbe9a6b01ac33df7a7fb9a5151692",
+      "bytes": 3594,
+      "mode": "100644"
+    },
+    "tasks/cosyvoice3-dual-mode/environment/Dockerfile": {
+      "sha256": "8a0eaf819d0fb19a9582ecd49981daf7504ee5506811350032b4739e9318503a",
+      "bytes": 2100,
+      "mode": "100644"
+    },
+    "tasks/cosyvoice3-dual-mode/environment/assets.json": {
+      "sha256": "fb37d10725c3f50a6dd8ec9a9c466c061e975310e9b299ce4b8ba1a6fc1e0f92",
+      "bytes": 7477,
+      "mode": "100644"
+    },
+    "tasks/cosyvoice3-dual-mode/environment/docker-compose.yaml": {
+      "sha256": "5220096c03c448049ef1c3869261287ba87f6ef9ce5f1f4d9699f1872090ea6d",
+      "bytes": 77,
+      "mode": "100644"
+    },
+    "tasks/cosyvoice3-dual-mode/environment/prepare.py": {
+      "sha256": "3a1dd4ab2cde15ebacc2268c17ceaf956288aee6c925440867b0f3209aac6b5b",
+      "bytes": 4408,
+      "mode": "100644"
+    },
+    "tasks/cosyvoice3-dual-mode/environment/python-artifacts.json": {
+      "sha256": "a9e91b5e3bf5053133b26ed61ba99837f6330e536a20302eaaa9be0e426e3cb9",
+      "bytes": 2691341,
+      "mode": "100644"
+    },
+    "tasks/cosyvoice3-dual-mode/environment/requirements.lock": {
+      "sha256": "e3f91c1f5cd6b4d1fee1ef649976a6e0b17ced749505df65a0a3ec83a3ee8673",
+      "bytes": 470872,
+      "mode": "100644"
+    },
+    "tasks/cosyvoice3-dual-mode/environment/source-deps.json": {
+      "sha256": "d9007cb32e34187ea7993ece569ae967dea442d763823cc958564db1e8e23df7",
+      "bytes": 42311,
+      "mode": "100644"
+    },
+    "tasks/cosyvoice3-dual-mode/environment/source-manifest.json": {
+      "sha256": "9b1179b6a3517fb90825831a9bfdf28a062cef36a6ddf03df507c6e4a013b39a",
+      "bytes": 268858,
+      "mode": "100644"
+    },
+    "tasks/cosyvoice3-dual-mode/environment/source.tar.gz": {
+      "sha256": "e3a2842d6350ff39a042607bcf98217aee8fe5e819559f4c1ef79648f0d06deb",
+      "bytes": 12402595,
+      "mode": "100644"
+    },
+    "tasks/cosyvoice3-dual-mode/instruction.md": {
+      "sha256": "c94857d71196c095ea1ffe08a09a0e8feaf5e693d05a6c23e2d07fb1b21d47fc",
+      "bytes": 7329,
+      "mode": "100644"
+    },
+    "tasks/cosyvoice3-dual-mode/solution/solve.sh": {
+      "sha256": "8e6c5184d10b648325d5f4a7a85e68bd0d7703efc233041d2cb90d347c8ea0d5",
+      "bytes": 265,
+      "mode": "100755"
+    },
+    "tasks/cosyvoice3-dual-mode/task.toml": {
+      "sha256": "6d267064e4b038baafed6f615b9802b3ffdc83970c7222c2f5e82f363ea2f1c7",
+      "bytes": 1764,
+      "mode": "100644"
+    },
+    "tasks/cosyvoice3-dual-mode/tests/baseline.json": {
+      "sha256": "2ac47ce76a404d68acef9a63ee9f1b188d1454d8e94f077cb73eba313c5e094c",
+      "bytes": 1728,
+      "mode": "100644"
+    },
+    "tasks/cosyvoice3-dual-mode/tests/bootstrap/sitecustomize.py": {
+      "sha256": "da554ee18fbd17b69715cec4a046b9b539ceccc2cb74d2271335bdf8258a81f9",
+      "bytes": 1138,
+      "mode": "100644"
+    },
+    "tasks/cosyvoice3-dual-mode/tests/calibrate.py": {
+      "sha256": "dc8bf89f3db1089e032df1a421b9d64d68d99765d1a37591a5343c9a886ef13e",
+      "bytes": 202,
+      "mode": "100644"
+    },
+    "tasks/cosyvoice3-dual-mode/tests/common.py": {
+      "sha256": "718292ee2c24b5159112ef4b8586ac75b9f983782cfb5777604799facb1be9f1",
+      "bytes": 16481,
+      "mode": "100644"
+    },
+    "tasks/cosyvoice3-dual-mode/tests/device_probe.py": {
+      "sha256": "f0c1b9ce74d93ae415c5365b975cfcfa239822e0b0a745d20396bd584c5a8556",
+      "bytes": 770,
+      "mode": "100644"
+    },
+    "tasks/cosyvoice3-dual-mode/tests/engine.py": {
+      "sha256": "62bb186d41157f13e7b83f69a8565f75eb7ff526f9be9a3d21dcf418edd36c67",
+      "bytes": 18253,
+      "mode": "100644"
+    },
+    "tasks/cosyvoice3-dual-mode/tests/evaluate.py": {
+      "sha256": "526e4c797e8d17e7995b4b6f0c595966ed9972fb94939cd9fff0468a5abced2b",
+      "bytes": 104,
+      "mode": "100644"
+    },
+    "tasks/cosyvoice3-dual-mode/tests/lane.py": {
+      "sha256": "66cbce493200cf001deb2a1ee23dfb6f228fd32cd7847d7aae62db01e1e89a11",
+      "bytes": 25878,
+      "mode": "100644"
+    },
+    "tasks/cosyvoice3-dual-mode/tests/noise.py": {
+      "sha256": "0878a2edec58aea267c563279a19ff4a7f18bf31a6cc8cea5063de6383a868c0",
+      "bytes": 7203,
+      "mode": "100644"
+    },
+    "tasks/cosyvoice3-dual-mode/tests/preflight.py": {
+      "sha256": "f436e57314958dafbe35ed53c7c7d7e6b081049aac3cf1a6546fd1186077f878",
+      "bytes": 3115,
+      "mode": "100644"
+    },
+    "tasks/cosyvoice3-dual-mode/tests/protocol.json": {
+      "sha256": "a98343e9380431fdae9eb62c3a29e23ad68b21d95f3c479444b6be215f269e0b",
+      "bytes": 2414,
+      "mode": "100644"
+    },
+    "tasks/cosyvoice3-dual-mode/tests/test.sh": {
+      "sha256": "86d1d5846141a5369c7c87a6e52e6c84e957f0b2620227e7ac5a2cceb575638f",
+      "bytes": 98,
+      "mode": "100755"
+    },
+    "tasks/fish-s2-pro-dual-mode/README.md": {
+      "sha256": "aa43f2b05512fad9c2bdb1b6467329bb63c0d330aefe65ad82bf7aec318b9657",
+      "bytes": 3835,
+      "mode": "100644"
+    },
+    "tasks/fish-s2-pro-dual-mode/environment/Dockerfile": {
+      "sha256": "6ef7943eea8efcdb8fac055c0ac51231773c6a2c48e05911f0682b0f6f90cb6a",
+      "bytes": 3041,
+      "mode": "100644"
+    },
+    "tasks/fish-s2-pro-dual-mode/environment/assets.json": {
+      "sha256": "b67e6d3029f632c7659358c28943746c403d7b4a7aa24a18307eb7bc2f543c01",
+      "bytes": 5900,
+      "mode": "100644"
+    },
+    "tasks/fish-s2-pro-dual-mode/environment/docker-compose.yaml": {
+      "sha256": "5220096c03c448049ef1c3869261287ba87f6ef9ce5f1f4d9699f1872090ea6d",
+      "bytes": 77,
+      "mode": "100644"
+    },
+    "tasks/fish-s2-pro-dual-mode/environment/fish-codec-artifacts.json": {
+      "sha256": "0db334635722987e9b7e4f8e8abf4aa5a7b82775dbc2201d951577756681be03",
+      "bytes": 6584,
+      "mode": "100644"
+    },
+    "tasks/fish-s2-pro-dual-mode/environment/fish-codec-requirements.lock": {
+      "sha256": "97fcc3a11a3f38e79c516f731024d5d5819d7ca56f689dbca0a8bd47952fe015",
+      "bytes": 1810,
+      "mode": "100644"
+    },
+    "tasks/fish-s2-pro-dual-mode/environment/prepare.py": {
+      "sha256": "3a1dd4ab2cde15ebacc2268c17ceaf956288aee6c925440867b0f3209aac6b5b",
+      "bytes": 4408,
+      "mode": "100644"
+    },
+    "tasks/fish-s2-pro-dual-mode/environment/python-artifacts.json": {
+      "sha256": "a9e91b5e3bf5053133b26ed61ba99837f6330e536a20302eaaa9be0e426e3cb9",
+      "bytes": 2691341,
+      "mode": "100644"
+    },
+    "tasks/fish-s2-pro-dual-mode/environment/requirements.lock": {
+      "sha256": "e3f91c1f5cd6b4d1fee1ef649976a6e0b17ced749505df65a0a3ec83a3ee8673",
+      "bytes": 470872,
+      "mode": "100644"
+    },
+    "tasks/fish-s2-pro-dual-mode/environment/source-deps.json": {
+      "sha256": "d9007cb32e34187ea7993ece569ae967dea442d763823cc958564db1e8e23df7",
+      "bytes": 42311,
+      "mode": "100644"
+    },
+    "tasks/fish-s2-pro-dual-mode/environment/source-manifest.json": {
+      "sha256": "9b1179b6a3517fb90825831a9bfdf28a062cef36a6ddf03df507c6e4a013b39a",
+      "bytes": 268858,
+      "mode": "100644"
+    },
+    "tasks/fish-s2-pro-dual-mode/environment/source.tar.gz": {
+      "sha256": "e3a2842d6350ff39a042607bcf98217aee8fe5e819559f4c1ef79648f0d06deb",
+      "bytes": 12402595,
+      "mode": "100644"
+    },
+    "tasks/fish-s2-pro-dual-mode/instruction.md": {
+      "sha256": "6487b18b9750a4400b46e229dc9a15ee7040eb51e236ea1c78a98fbec73a60b7",
+      "bytes": 7281,
+      "mode": "100644"
+    },
+    "tasks/fish-s2-pro-dual-mode/solution/solve.sh": {
+      "sha256": "8e6c5184d10b648325d5f4a7a85e68bd0d7703efc233041d2cb90d347c8ea0d5",
+      "bytes": 265,
+      "mode": "100755"
+    },
+    "tasks/fish-s2-pro-dual-mode/task.toml": {
+      "sha256": "c0f5e158d8e97db20b99072ebf41c57145ff98e01d2b3ef64132b2296b369366",
+      "bytes": 1759,
+      "mode": "100644"
+    },
+    "tasks/fish-s2-pro-dual-mode/tests/baseline.json": {
+      "sha256": "cd67184f634f917029e4c0e3d6bdd91bc49ec5039de5192f9595f20a9e369028",
+      "bytes": 1693,
+      "mode": "100644"
+    },
+    "tasks/fish-s2-pro-dual-mode/tests/bootstrap/sitecustomize.py": {
+      "sha256": "da554ee18fbd17b69715cec4a046b9b539ceccc2cb74d2271335bdf8258a81f9",
+      "bytes": 1138,
+      "mode": "100644"
+    },
+    "tasks/fish-s2-pro-dual-mode/tests/calibrate.py": {
+      "sha256": "dc8bf89f3db1089e032df1a421b9d64d68d99765d1a37591a5343c9a886ef13e",
+      "bytes": 202,
+      "mode": "100644"
+    },
+    "tasks/fish-s2-pro-dual-mode/tests/common.py": {
+      "sha256": "84012c92a5880afa8ff64aa8d78a9d3265859dbabf5ba79b7c9f4637f4436599",
+      "bytes": 16483,
+      "mode": "100644"
+    },
+    "tasks/fish-s2-pro-dual-mode/tests/device_probe.py": {
+      "sha256": "f0c1b9ce74d93ae415c5365b975cfcfa239822e0b0a745d20396bd584c5a8556",
+      "bytes": 770,
+      "mode": "100644"
+    },
+    "tasks/fish-s2-pro-dual-mode/tests/engine.py": {
+      "sha256": "62bb186d41157f13e7b83f69a8565f75eb7ff526f9be9a3d21dcf418edd36c67",
+      "bytes": 18253,
+      "mode": "100644"
+    },
+    "tasks/fish-s2-pro-dual-mode/tests/evaluate.py": {
+      "sha256": "526e4c797e8d17e7995b4b6f0c595966ed9972fb94939cd9fff0468a5abced2b",
+      "bytes": 104,
+      "mode": "100644"
+    },
+    "tasks/fish-s2-pro-dual-mode/tests/lane.py": {
+      "sha256": "66cbce493200cf001deb2a1ee23dfb6f228fd32cd7847d7aae62db01e1e89a11",
+      "bytes": 25878,
+      "mode": "100644"
+    },
+    "tasks/fish-s2-pro-dual-mode/tests/noise.py": {
+      "sha256": "0878a2edec58aea267c563279a19ff4a7f18bf31a6cc8cea5063de6383a868c0",
+      "bytes": 7203,
+      "mode": "100644"
+    },
+    "tasks/fish-s2-pro-dual-mode/tests/preflight.py": {
+      "sha256": "f436e57314958dafbe35ed53c7c7d7e6b081049aac3cf1a6546fd1186077f878",
+      "bytes": 3115,
+      "mode": "100644"
+    },
+    "tasks/fish-s2-pro-dual-mode/tests/protocol.json": {
+      "sha256": "20eb6cdad04691a2c99137b0786b620919a1922e697200092ab21676a681043d",
+      "bytes": 2354,
+      "mode": "100644"
+    },
+    "tasks/fish-s2-pro-dual-mode/tests/test.sh": {
+      "sha256": "86d1d5846141a5369c7c87a6e52e6c84e957f0b2620227e7ac5a2cceb575638f",
+      "bytes": 98,
+      "mode": "100755"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/README.md": {
+      "sha256": "5eef224e27cc4a0dfa38a7c986c9a400a181c9d3cb6831d09f4e2e6169733639",
+      "bytes": 4016,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/environment/Dockerfile": {
+      "sha256": "a06637aa22686d991e15ccdba73a10fd4e5d26d6d9c4915ed51a5f6bc6f72409",
+      "bytes": 2108,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/environment/adapt_baseline.py": {
+      "sha256": "5191ec455d2cdf74db5c151a7c61356b5200d4b08994dbfae450f0032b0d31a1",
+      "bytes": 7127,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/environment/candidate.yaml": {
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "bytes": 3,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/environment/constraints.txt": {
+      "sha256": "4c10dd62cf804149cdd51adeae380fa201575066ad243ef328a2f6065aa4707c",
+      "bytes": 323,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/environment/docker-compose.yaml": {
+      "sha256": "5220096c03c448049ef1c3869261287ba87f6ef9ce5f1f4d9699f1872090ea6d",
+      "bytes": 77,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/environment/exact_text_streaming.py": {
+      "sha256": "ad77bc432ef4d0b9500e9bdd2d4f4b918664acacafc7f7bac661ff9530a05a07",
+      "bytes": 1569,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/environment/initialize.py": {
+      "sha256": "e0ae71eb17748ff05ea4effac3f439d3462cdb09f281039051727d85c225dca9",
+      "bytes": 4787,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/environment/model-manifest.json": {
+      "sha256": "1f547931ca9285d53c1cef8aaa93ca9994abc2c2e62e6765d0a4cb565e104d62",
+      "bytes": 3029,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/environment/overrides.txt": {
+      "sha256": "4ba0475b8e493ae9929771c99fc60c01f204c402f72098c843e00d2f4a0c459c",
+      "bytes": 182,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/environment/requirements.in": {
+      "sha256": "7c229812a7e94c427d82c4b73bec9cce6a23c20e6c3f897ebb481fc75bba55fd",
+      "bytes": 2050,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/environment/requirements.lock": {
+      "sha256": "0440a4ff322ddf346534714bf8e2ebda5b8d4693671de2d3e97951b2ccde8c31",
+      "bytes": 501962,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/environment/restore.py": {
+      "sha256": "ce459203047a5c9d95a082b02cfa8b360c03ef5d44124edaca7a6a565fba19e0",
+      "bytes": 704,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/environment/source-manifest.json": {
+      "sha256": "632ef47ab89dc472f0764172bfdc9b63d1f1e475d9f6be6b41dc02e2ab3de6eb",
+      "bytes": 215040,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/environment/source-requirements.lock": {
+      "sha256": "7b8afa5173b3ab3619b146b9c26ceacc6dc0c2b7cbb8aadfd49cc7f83deffe7f",
+      "bytes": 653,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/environment/source.tar.gz": {
+      "sha256": "34abe6aa338be65971d706301b324a958c94a2a4168531b5ce1cd44447e6f7ea",
+      "bytes": 13235743,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/environment/stream_builder.template": {
+      "sha256": "84522bbc827add058a222931939a6f06642f4bb26b527383db155832637216d9",
+      "bytes": 2028,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/environment/wheel-requirements.in": {
+      "sha256": "c28f3206c262c81bcb3f6390403c9275ef6f378031fed384471e1abb2f6d4d43",
+      "bytes": 2317,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/instruction.md": {
+      "sha256": "204153f6776a34f0f00b0a8281961bb9102673773299b5f903d0145cf5a90c86",
+      "bytes": 6968,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/solution/solve.sh": {
+      "sha256": "21b1669309e0e3f16013615f964ff13f506430c179469540fc13eaaaa8db1902",
+      "bytes": 172,
+      "mode": "100755"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/task.toml": {
+      "sha256": "6c395a00700adbb2163e4bab2a7171b3ce65a7645f23de5307097c7fe9272e0b",
+      "bytes": 1847,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/tests/baseline.json": {
+      "sha256": "6d7d350f2e373dda0e5462124768ad4ceb295e63f74f0e148507b696d87f5b66",
+      "bytes": 2256,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/tests/calibrate.py": {
+      "sha256": "69bf5c2eed68f81bcaa74b74076a842c3b347b6b01b7d3c5a298bb25fcc3b67c",
+      "bytes": 192,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/tests/contract.py": {
+      "sha256": "7893a75d0231b07c8cc9ed925f04b30695208446d077dafdab70f56b53127ce1",
+      "bytes": 4383,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/tests/data-manifest.json": {
+      "sha256": "5c68b94258f70f339c1b8cbf2ad396a009bb8ef02480fefcfe2affd86cf6697b",
+      "bytes": 699,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/tests/evaluate.py": {
+      "sha256": "d89f6d11cd2788d3e803a0324bec7ee21b267a49484d69a6d735ca91349b8bab",
+      "bytes": 30476,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/tests/gates.py": {
+      "sha256": "f5faa42d5a5841b4271d3290aa28a153e1aa0321fd3d9a0154a1da7632cf6929",
+      "bytes": 13379,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/tests/moss_text.py": {
+      "sha256": "851ece54e053b23308eff4719a7f0d4154a8624713946336970f8cdd8a9de761",
+      "bytes": 1009,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/tests/policy.json": {
+      "sha256": "c723688d92d3d3634d39613fba9b6bedaa9edfb724dc5a20568bc0a109d57b11",
+      "bytes": 44283,
+      "mode": "100644"
+    },
+    "tasks/moss-transcribe-diarize-dual-mode/tests/test.sh": {
+      "sha256": "cee33e1e785ad0c82882430818cb1327c31b4c0f1c003faf875c6f99347a7d55",
+      "bytes": 99,
+      "mode": "100755"
+    },
+    "tasks/moss-tts-v1.5-dual-mode/README.md": {
+      "sha256": "59d6b5fa43da7a82f6026eb6896792c6c088e21d10351e28c92eab6492d3b6df",
+      "bytes": 3603,
+      "mode": "100644"
+    },
+    "tasks/moss-tts-v1.5-dual-mode/environment/Dockerfile": {
+      "sha256": "8a0eaf819d0fb19a9582ecd49981daf7504ee5506811350032b4739e9318503a",
+      "bytes": 2100,
+      "mode": "100644"
+    },
+    "tasks/moss-tts-v1.5-dual-mode/environment/assets.json": {
+      "sha256": "94dbd842fac350e23ee03f21decdc7c5282a0501f39ff6ba4b0721f636c2a049",
+      "bytes": 10458,
+      "mode": "100644"
+    },
+    "tasks/moss-tts-v1.5-dual-mode/environment/docker-compose.yaml": {
+      "sha256": "5220096c03c448049ef1c3869261287ba87f6ef9ce5f1f4d9699f1872090ea6d",
+      "bytes": 77,
+      "mode": "100644"
+    },
+    "tasks/moss-tts-v1.5-dual-mode/environment/prepare.py": {
+      "sha256": "6df0fdbe00682de144500ae3908fbf5fe010c676ecc77ac2c712c2ecdea91f2a",
+      "bytes": 4408,
+      "mode": "100644"
+    },
+    "tasks/moss-tts-v1.5-dual-mode/environment/python-artifacts.json": {
+      "sha256": "1db6303d1fa0937250ce9b8e8e4d23c21d726e3669a204e83a19c561619a3322",
+      "bytes": 2700377,
+      "mode": "100644"
+    },
+    "tasks/moss-tts-v1.5-dual-mode/environment/requirements.lock": {
+      "sha256": "4f40aad12c32cf431bbb98c90b70a3e615495dc33654f21561f56e918270cb20",
+      "bytes": 472641,
+      "mode": "100644"
+    },
+    "tasks/moss-tts-v1.5-dual-mode/environment/source-deps.json": {
+      "sha256": "d9007cb32e34187ea7993ece569ae967dea442d763823cc958564db1e8e23df7",
+      "bytes": 42311,
+      "mode": "100644"
+    },
+    "tasks/moss-tts-v1.5-dual-mode/environment/source-manifest.json": {
+      "sha256": "254781f3b1918d6d73ea7eb89ff84276b3285c01a23a36861a1c5899703e6eb5",
+      "bytes": 314453,
+      "mode": "100644"
+    },
+    "tasks/moss-tts-v1.5-dual-mode/environment/source.tar.gz": {
+      "sha256": "cfb2d98e79c7cb137f624ca326c456a1ccfbd78d40805e0f0b692590ef0e40e1",
+      "bytes": 13234072,
+      "mode": "100644"
+    },
+    "tasks/moss-tts-v1.5-dual-mode/instruction.md": {
+      "sha256": "e0e02a7a56e57001f7faba85d939f8facd03120b4b3f5cdfccdfde46dd71a8d3",
+      "bytes": 7435,
+      "mode": "100644"
+    },
+    "tasks/moss-tts-v1.5-dual-mode/solution/solve.sh": {
+      "sha256": "8e6c5184d10b648325d5f4a7a85e68bd0d7703efc233041d2cb90d347c8ea0d5",
+      "bytes": 265,
+      "mode": "100755"
+    },
+    "tasks/moss-tts-v1.5-dual-mode/task.toml": {
+      "sha256": "71b4e7cfbdb570f007d8cd94d8fba3938daea039cf46e18f1347177219cffc92",
+      "bytes": 1754,
+      "mode": "100644"
+    },
+    "tasks/moss-tts-v1.5-dual-mode/tests/baseline.json": {
+      "sha256": "9072d2debe03235048b5928d2657e0715d32b6e50322a6b692bdbe4b329bc5df",
+      "bytes": 1667,
+      "mode": "100644"
+    },
+    "tasks/moss-tts-v1.5-dual-mode/tests/bootstrap/sitecustomize.py": {
+      "sha256": "da554ee18fbd17b69715cec4a046b9b539ceccc2cb74d2271335bdf8258a81f9",
+      "bytes": 1138,
+      "mode": "100644"
+    },
+    "tasks/moss-tts-v1.5-dual-mode/tests/calibrate.py": {
+      "sha256": "dc8bf89f3db1089e032df1a421b9d64d68d99765d1a37591a5343c9a886ef13e",
+      "bytes": 202,
+      "mode": "100644"
+    },
+    "tasks/moss-tts-v1.5-dual-mode/tests/common.py": {
+      "sha256": "20bf4b2e5441f56fef1bccc698b631c59b6ca41d949dd42bb689b21a1c1f4e45",
+      "bytes": 16475,
+      "mode": "100644"
+    },
+    "tasks/moss-tts-v1.5-dual-mode/tests/device_probe.py": {
+      "sha256": "f0c1b9ce74d93ae415c5365b975cfcfa239822e0b0a745d20396bd584c5a8556",
+      "bytes": 770,
+      "mode": "100644"
+    },
+    "tasks/moss-tts-v1.5-dual-mode/tests/engine.py": {
+      "sha256": "62bb186d41157f13e7b83f69a8565f75eb7ff526f9be9a3d21dcf418edd36c67",
+      "bytes": 18253,
+      "mode": "100644"
+    },
+    "tasks/moss-tts-v1.5-dual-mode/tests/evaluate.py": {
+      "sha256": "526e4c797e8d17e7995b4b6f0c595966ed9972fb94939cd9fff0468a5abced2b",
+      "bytes": 104,
+      "mode": "100644"
+    },
+    "tasks/moss-tts-v1.5-dual-mode/tests/lane.py": {
+      "sha256": "66cbce493200cf001deb2a1ee23dfb6f228fd32cd7847d7aae62db01e1e89a11",
+      "bytes": 25878,
+      "mode": "100644"
+    },
+    "tasks/moss-tts-v1.5-dual-mode/tests/noise.py": {
+      "sha256": "0878a2edec58aea267c563279a19ff4a7f18bf31a6cc8cea5063de6383a868c0",
+      "bytes": 7203,
+      "mode": "100644"
+    },
+    "tasks/moss-tts-v1.5-dual-mode/tests/preflight.py": {
+      "sha256": "f436e57314958dafbe35ed53c7c7d7e6b081049aac3cf1a6546fd1186077f878",
+      "bytes": 3115,
+      "mode": "100644"
+    },
+    "tasks/moss-tts-v1.5-dual-mode/tests/protocol.json": {
+      "sha256": "71fc37cc410f1a6aee636b09bcc71619dc6310a557d6bc777d294760c8568c14",
+      "bytes": 2463,
+      "mode": "100644"
+    },
+    "tasks/moss-tts-v1.5-dual-mode/tests/test.sh": {
+      "sha256": "86d1d5846141a5369c7c87a6e52e6c84e957f0b2620227e7ac5a2cceb575638f",
+      "bytes": 98,
+      "mode": "100755"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/README.md": {
+      "sha256": "722e5a7682f6333080ee271688818447a6b335cfa7fcbe7c8ed746c93081500a",
+      "bytes": 4156,
+      "mode": "100644"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/environment/Dockerfile": {
+      "sha256": "a1f5edde3046f360cd45210a1d2421e7b7126c96671a9d3e430e91904a5728de",
+      "bytes": 2042,
+      "mode": "100644"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/environment/candidate.yaml": {
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "bytes": 3,
+      "mode": "100644"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/environment/constraints.txt": {
+      "sha256": "4c10dd62cf804149cdd51adeae380fa201575066ad243ef328a2f6065aa4707c",
+      "bytes": 323,
+      "mode": "100644"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/environment/docker-compose.yaml": {
+      "sha256": "5220096c03c448049ef1c3869261287ba87f6ef9ce5f1f4d9699f1872090ea6d",
+      "bytes": 77,
+      "mode": "100644"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/environment/initialize.py": {
+      "sha256": "7d27addf52f02ac371762323333accfda28310b122a99a657be6cd4379ee2138",
+      "bytes": 5623,
+      "mode": "100644"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/environment/model-manifest.json": {
+      "sha256": "7a48ba24599e0099bdf726e438a6376921e535ce1ee30d35b96ec4ff4e515430",
+      "bytes": 1840,
+      "mode": "100644"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/environment/overrides.txt": {
+      "sha256": "4ba0475b8e493ae9929771c99fc60c01f204c402f72098c843e00d2f4a0c459c",
+      "bytes": 182,
+      "mode": "100644"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/environment/requirements.in": {
+      "sha256": "7c229812a7e94c427d82c4b73bec9cce6a23c20e6c3f897ebb481fc75bba55fd",
+      "bytes": 2050,
+      "mode": "100644"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/environment/requirements.lock": {
+      "sha256": "0440a4ff322ddf346534714bf8e2ebda5b8d4693671de2d3e97951b2ccde8c31",
+      "bytes": 501962,
+      "mode": "100644"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/environment/restore.py": {
+      "sha256": "ac9dbe3674a1b7ff55b4c6434999cf42d553ef02f585b7fa1a111099c7e51076",
+      "bytes": 690,
+      "mode": "100644"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/environment/source-manifest.json": {
+      "sha256": "ab9046a0d0e6bab3e3d79e68f5deb055065ce774759813ba517ae85c551859ea",
+      "bytes": 214957,
+      "mode": "100644"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/environment/source-requirements.lock": {
+      "sha256": "7b8afa5173b3ab3619b146b9c26ceacc6dc0c2b7cbb8aadfd49cc7f83deffe7f",
+      "bytes": 653,
+      "mode": "100644"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/environment/source.tar.gz": {
+      "sha256": "3e39d850f47f7a65034429ff0727362c4ab9569eb5bc09a9d58a9523cf8075a2",
+      "bytes": 13255071,
+      "mode": "100644"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/environment/wheel-requirements.in": {
+      "sha256": "c28f3206c262c81bcb3f6390403c9275ef6f378031fed384471e1abb2f6d4d43",
+      "bytes": 2317,
+      "mode": "100644"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/instruction.md": {
+      "sha256": "aa6a62ecb0b8632489498f61289fdfe7e60115a543e8495fdd8b15a071c8e144",
+      "bytes": 6616,
+      "mode": "100644"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/solution/solve.sh": {
+      "sha256": "21b1669309e0e3f16013615f964ff13f506430c179469540fc13eaaaa8db1902",
+      "bytes": 172,
+      "mode": "100755"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/task.toml": {
+      "sha256": "a50a679a8ae604352b0dc8bb32391c50002b943b771af3add8d8a6e380dd6740",
+      "bytes": 1800,
+      "mode": "100644"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/tests/baseline.json": {
+      "sha256": "c55a0158d7b9837495302c2aa9b841aa8d9e157c2ccd3a8c97cdad8f8cb2e67c",
+      "bytes": 2249,
+      "mode": "100644"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/tests/calibrate.py": {
+      "sha256": "69bf5c2eed68f81bcaa74b74076a842c3b347b6b01b7d3c5a298bb25fcc3b67c",
+      "bytes": 192,
+      "mode": "100644"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/tests/contract.py": {
+      "sha256": "fac5bf907096dae81c5b6a4e82e9061a391f0a44f99c8d94138430d6fa69b257",
+      "bytes": 4345,
+      "mode": "100644"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/tests/data-manifest.json": {
+      "sha256": "5c68b94258f70f339c1b8cbf2ad396a009bb8ef02480fefcfe2affd86cf6697b",
+      "bytes": 699,
+      "mode": "100644"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/tests/evaluate.py": {
+      "sha256": "9fb89f30958842fe7fe4346e70a02d57024f783afdfb99c0170bdf5eb177d1b1",
+      "bytes": 30043,
+      "mode": "100644"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/tests/gates.py": {
+      "sha256": "951727484b97472a039449b7da262ea107bd93010d871d0bdea744588972c392",
+      "bytes": 13435,
+      "mode": "100644"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/tests/policy.json": {
+      "sha256": "53bee8a5b54877a47db26cf900c0959f97a637ae2834145ef52e01d59ffd5603",
+      "bytes": 22910,
+      "mode": "100644"
+    },
+    "tasks/qwen3-asr-1.7b-dual-mode/tests/test.sh": {
+      "sha256": "cee33e1e785ad0c82882430818cb1327c31b4c0f1c003faf875c6f99347a7d55",
+      "bytes": 99,
+      "mode": "100755"
+    },
+    "tasks/qwen3-tts-0.6b-dual-mode/README.md": {
+      "sha256": "f17d3ffff742140441fdce365a9580b7b63aacc7bda2d9816c1ac968ff87b7c3",
+      "bytes": 3632,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-0.6b-dual-mode/environment/Dockerfile": {
+      "sha256": "8a0eaf819d0fb19a9582ecd49981daf7504ee5506811350032b4739e9318503a",
+      "bytes": 2100,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-0.6b-dual-mode/environment/assets.json": {
+      "sha256": "de1b360437cfb9856474f98763eb830cf28e6117c03da33063eca2f4ea2a9db4",
+      "bytes": 5750,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-0.6b-dual-mode/environment/docker-compose.yaml": {
+      "sha256": "5220096c03c448049ef1c3869261287ba87f6ef9ce5f1f4d9699f1872090ea6d",
+      "bytes": 77,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-0.6b-dual-mode/environment/prepare.py": {
+      "sha256": "3a1dd4ab2cde15ebacc2268c17ceaf956288aee6c925440867b0f3209aac6b5b",
+      "bytes": 4408,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-0.6b-dual-mode/environment/python-artifacts.json": {
+      "sha256": "a9e91b5e3bf5053133b26ed61ba99837f6330e536a20302eaaa9be0e426e3cb9",
+      "bytes": 2691341,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-0.6b-dual-mode/environment/requirements.lock": {
+      "sha256": "e3f91c1f5cd6b4d1fee1ef649976a6e0b17ced749505df65a0a3ec83a3ee8673",
+      "bytes": 470872,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-0.6b-dual-mode/environment/source-deps.json": {
+      "sha256": "d9007cb32e34187ea7993ece569ae967dea442d763823cc958564db1e8e23df7",
+      "bytes": 42311,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-0.6b-dual-mode/environment/source-manifest.json": {
+      "sha256": "9b1179b6a3517fb90825831a9bfdf28a062cef36a6ddf03df507c6e4a013b39a",
+      "bytes": 268858,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-0.6b-dual-mode/environment/source.tar.gz": {
+      "sha256": "e3a2842d6350ff39a042607bcf98217aee8fe5e819559f4c1ef79648f0d06deb",
+      "bytes": 12402595,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-0.6b-dual-mode/instruction.md": {
+      "sha256": "4e6fd772efb0d3ec8b2a63df213e17fc206682069d69a2becad08d9c288ea6b8",
+      "bytes": 7317,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-0.6b-dual-mode/solution/solve.sh": {
+      "sha256": "8e6c5184d10b648325d5f4a7a85e68bd0d7703efc233041d2cb90d347c8ea0d5",
+      "bytes": 265,
+      "mode": "100755"
+    },
+    "tasks/qwen3-tts-0.6b-dual-mode/task.toml": {
+      "sha256": "d1dedf2e8e58e3ca9bf7ae3753ff4a24160134bc588d95c404999cd4bafa4f88",
+      "bytes": 1767,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-0.6b-dual-mode/tests/baseline.json": {
+      "sha256": "c6ddd3067db86b4470677588a5ecd6af75ad3e01da730e629641898bb0b54198",
+      "bytes": 1728,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-0.6b-dual-mode/tests/bootstrap/sitecustomize.py": {
+      "sha256": "da554ee18fbd17b69715cec4a046b9b539ceccc2cb74d2271335bdf8258a81f9",
+      "bytes": 1138,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-0.6b-dual-mode/tests/calibrate.py": {
+      "sha256": "dc8bf89f3db1089e032df1a421b9d64d68d99765d1a37591a5343c9a886ef13e",
+      "bytes": 202,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-0.6b-dual-mode/tests/common.py": {
+      "sha256": "d32f119c90448c08068f3117629fd38767cacbb1b9a5c3f94612f69122927ec7",
+      "bytes": 16476,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-0.6b-dual-mode/tests/device_probe.py": {
+      "sha256": "f0c1b9ce74d93ae415c5365b975cfcfa239822e0b0a745d20396bd584c5a8556",
+      "bytes": 770,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-0.6b-dual-mode/tests/engine.py": {
+      "sha256": "62bb186d41157f13e7b83f69a8565f75eb7ff526f9be9a3d21dcf418edd36c67",
+      "bytes": 18253,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-0.6b-dual-mode/tests/evaluate.py": {
+      "sha256": "526e4c797e8d17e7995b4b6f0c595966ed9972fb94939cd9fff0468a5abced2b",
+      "bytes": 104,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-0.6b-dual-mode/tests/lane.py": {
+      "sha256": "66cbce493200cf001deb2a1ee23dfb6f228fd32cd7847d7aae62db01e1e89a11",
+      "bytes": 25878,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-0.6b-dual-mode/tests/noise.py": {
+      "sha256": "0878a2edec58aea267c563279a19ff4a7f18bf31a6cc8cea5063de6383a868c0",
+      "bytes": 7203,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-0.6b-dual-mode/tests/preflight.py": {
+      "sha256": "f436e57314958dafbe35ed53c7c7d7e6b081049aac3cf1a6546fd1186077f878",
+      "bytes": 3115,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-0.6b-dual-mode/tests/protocol.json": {
+      "sha256": "06a879a5f4a8940652744ae2830a8b27801d8a5f74317e1b30585ab50920bbc9",
+      "bytes": 2440,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-0.6b-dual-mode/tests/test.sh": {
+      "sha256": "86d1d5846141a5369c7c87a6e52e6c84e957f0b2620227e7ac5a2cceb575638f",
+      "bytes": 98,
+      "mode": "100755"
+    },
+    "tasks/qwen3-tts-1.7b-dual-mode/README.md": {
+      "sha256": "7f7a8123d37d106b29ccf301b2da98d42832b29661a833f11ae53f670faafd81",
+      "bytes": 3633,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-1.7b-dual-mode/environment/Dockerfile": {
+      "sha256": "8a0eaf819d0fb19a9582ecd49981daf7504ee5506811350032b4739e9318503a",
+      "bytes": 2100,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-1.7b-dual-mode/environment/assets.json": {
+      "sha256": "9737ae7223999acdcc0b5567e098cabcf4f1457d398552f9fb958dd5173d0327",
+      "bytes": 5780,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-1.7b-dual-mode/environment/docker-compose.yaml": {
+      "sha256": "5220096c03c448049ef1c3869261287ba87f6ef9ce5f1f4d9699f1872090ea6d",
+      "bytes": 77,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-1.7b-dual-mode/environment/prepare.py": {
+      "sha256": "3a1dd4ab2cde15ebacc2268c17ceaf956288aee6c925440867b0f3209aac6b5b",
+      "bytes": 4408,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-1.7b-dual-mode/environment/python-artifacts.json": {
+      "sha256": "a9e91b5e3bf5053133b26ed61ba99837f6330e536a20302eaaa9be0e426e3cb9",
+      "bytes": 2691341,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-1.7b-dual-mode/environment/requirements.lock": {
+      "sha256": "e3f91c1f5cd6b4d1fee1ef649976a6e0b17ced749505df65a0a3ec83a3ee8673",
+      "bytes": 470872,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-1.7b-dual-mode/environment/source-deps.json": {
+      "sha256": "d9007cb32e34187ea7993ece569ae967dea442d763823cc958564db1e8e23df7",
+      "bytes": 42311,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-1.7b-dual-mode/environment/source-manifest.json": {
+      "sha256": "9b1179b6a3517fb90825831a9bfdf28a062cef36a6ddf03df507c6e4a013b39a",
+      "bytes": 268858,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-1.7b-dual-mode/environment/source.tar.gz": {
+      "sha256": "e3a2842d6350ff39a042607bcf98217aee8fe5e819559f4c1ef79648f0d06deb",
+      "bytes": 12402595,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-1.7b-dual-mode/instruction.md": {
+      "sha256": "062658540b50e89f88c9d227f23ca51496e3928cc795fa3fd4e83edeb3dd3f50",
+      "bytes": 7317,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-1.7b-dual-mode/solution/solve.sh": {
+      "sha256": "8e6c5184d10b648325d5f4a7a85e68bd0d7703efc233041d2cb90d347c8ea0d5",
+      "bytes": 265,
+      "mode": "100755"
+    },
+    "tasks/qwen3-tts-1.7b-dual-mode/task.toml": {
+      "sha256": "8bb128b9bce23e6823d089c9569fd501de835f0a62367f0a5b9e2baaf6b162d2",
+      "bytes": 1767,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-1.7b-dual-mode/tests/baseline.json": {
+      "sha256": "fa2bcf76c59ef9f693fa2d929817e4031cbc24fd1d3464d6debdd1a8b56f6d54",
+      "bytes": 1677,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-1.7b-dual-mode/tests/bootstrap/sitecustomize.py": {
+      "sha256": "da554ee18fbd17b69715cec4a046b9b539ceccc2cb74d2271335bdf8258a81f9",
+      "bytes": 1138,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-1.7b-dual-mode/tests/calibrate.py": {
+      "sha256": "dc8bf89f3db1089e032df1a421b9d64d68d99765d1a37591a5343c9a886ef13e",
+      "bytes": 202,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-1.7b-dual-mode/tests/common.py": {
+      "sha256": "d32f119c90448c08068f3117629fd38767cacbb1b9a5c3f94612f69122927ec7",
+      "bytes": 16476,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-1.7b-dual-mode/tests/device_probe.py": {
+      "sha256": "f0c1b9ce74d93ae415c5365b975cfcfa239822e0b0a745d20396bd584c5a8556",
+      "bytes": 770,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-1.7b-dual-mode/tests/engine.py": {
+      "sha256": "62bb186d41157f13e7b83f69a8565f75eb7ff526f9be9a3d21dcf418edd36c67",
+      "bytes": 18253,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-1.7b-dual-mode/tests/evaluate.py": {
+      "sha256": "526e4c797e8d17e7995b4b6f0c595966ed9972fb94939cd9fff0468a5abced2b",
+      "bytes": 104,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-1.7b-dual-mode/tests/lane.py": {
+      "sha256": "66cbce493200cf001deb2a1ee23dfb6f228fd32cd7847d7aae62db01e1e89a11",
+      "bytes": 25878,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-1.7b-dual-mode/tests/noise.py": {
+      "sha256": "0878a2edec58aea267c563279a19ff4a7f18bf31a6cc8cea5063de6383a868c0",
+      "bytes": 7203,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-1.7b-dual-mode/tests/preflight.py": {
+      "sha256": "f436e57314958dafbe35ed53c7c7d7e6b081049aac3cf1a6546fd1186077f878",
+      "bytes": 3115,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-1.7b-dual-mode/tests/protocol.json": {
+      "sha256": "cd5195f268621dc2f926336f0fceb512806b2d31cbd0a8607d049e3151277613",
+      "bytes": 2440,
+      "mode": "100644"
+    },
+    "tasks/qwen3-tts-1.7b-dual-mode/tests/test.sh": {
+      "sha256": "86d1d5846141a5369c7c87a6e52e6c84e957f0b2620227e7ac5a2cceb575638f",
+      "bytes": 98,
+      "mode": "100755"
+    },
+    "tasks/whisper-large-v3-dual-mode/README.md": {
+      "sha256": "bf1b318c0a95f699b64f1cfb8e83289e73692f8a4e595e474be8de8833d3df42",
+      "bytes": 3921,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/environment/Dockerfile": {
+      "sha256": "a06637aa22686d991e15ccdba73a10fd4e5d26d6d9c4915ed51a5f6bc6f72409",
+      "bytes": 2108,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/environment/adapt_baseline.py": {
+      "sha256": "50578d8afbfa8aab7bfd622047a4899fac2f56e53da83c0dc3bc182e35e2de17",
+      "bytes": 7115,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/environment/candidate.yaml": {
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "bytes": 3,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/environment/constraints.txt": {
+      "sha256": "4c10dd62cf804149cdd51adeae380fa201575066ad243ef328a2f6065aa4707c",
+      "bytes": 323,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/environment/docker-compose.yaml": {
+      "sha256": "5220096c03c448049ef1c3869261287ba87f6ef9ce5f1f4d9699f1872090ea6d",
+      "bytes": 77,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/environment/exact_text_streaming.py": {
+      "sha256": "ad77bc432ef4d0b9500e9bdd2d4f4b918664acacafc7f7bac661ff9530a05a07",
+      "bytes": 1569,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/environment/initialize.py": {
+      "sha256": "2f6e1cb50e8602cb00c8e338d3be3bb36fddc6cd91f8edba12d953bb5d0e8aed",
+      "bytes": 4747,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/environment/model-manifest.json": {
+      "sha256": "5ec22d4574eef7205d9bffd288a2ff17c47a557bf27c4a6d687d5157fcf04030",
+      "bytes": 1876,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/environment/overrides.txt": {
+      "sha256": "4ba0475b8e493ae9929771c99fc60c01f204c402f72098c843e00d2f4a0c459c",
+      "bytes": 182,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/environment/requirements.in": {
+      "sha256": "7c229812a7e94c427d82c4b73bec9cce6a23c20e6c3f897ebb481fc75bba55fd",
+      "bytes": 2050,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/environment/requirements.lock": {
+      "sha256": "0440a4ff322ddf346534714bf8e2ebda5b8d4693671de2d3e97951b2ccde8c31",
+      "bytes": 501962,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/environment/restore.py": {
+      "sha256": "4c4a69a26286c20a7510f1cca33cc278c3fbc93c43aabeb3506a9ea00d51f1e4",
+      "bytes": 692,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/environment/source-manifest.json": {
+      "sha256": "ab9046a0d0e6bab3e3d79e68f5deb055065ce774759813ba517ae85c551859ea",
+      "bytes": 214957,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/environment/source-requirements.lock": {
+      "sha256": "7b8afa5173b3ab3619b146b9c26ceacc6dc0c2b7cbb8aadfd49cc7f83deffe7f",
+      "bytes": 653,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/environment/source.tar.gz": {
+      "sha256": "3e39d850f47f7a65034429ff0727362c4ab9569eb5bc09a9d58a9523cf8075a2",
+      "bytes": 13255071,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/environment/stream_builder.template": {
+      "sha256": "84522bbc827add058a222931939a6f06642f4bb26b527383db155832637216d9",
+      "bytes": 2028,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/environment/wheel-requirements.in": {
+      "sha256": "c28f3206c262c81bcb3f6390403c9275ef6f378031fed384471e1abb2f6d4d43",
+      "bytes": 2317,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/instruction.md": {
+      "sha256": "6c5bbd42ba902d606f42ec6bb572d2be910ea112ec5ba18305b6dba7bf8d63c6",
+      "bytes": 6696,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/solution/solve.sh": {
+      "sha256": "21b1669309e0e3f16013615f964ff13f506430c179469540fc13eaaaa8db1902",
+      "bytes": 172,
+      "mode": "100755"
+    },
+    "tasks/whisper-large-v3-dual-mode/task.toml": {
+      "sha256": "5cd3f1669f08461c883ca6dc11dca3d2403b2fbfd9d641bb8b0252a7a723b345",
+      "bytes": 1802,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/tests/baseline.json": {
+      "sha256": "1d1a5858af998d48ca3f6acb083880ab725b1ce49c3912a7a4bfc9568b062ef0",
+      "bytes": 2235,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/tests/calibrate.py": {
+      "sha256": "69bf5c2eed68f81bcaa74b74076a842c3b347b6b01b7d3c5a298bb25fcc3b67c",
+      "bytes": 192,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/tests/contract.py": {
+      "sha256": "7893a75d0231b07c8cc9ed925f04b30695208446d077dafdab70f56b53127ce1",
+      "bytes": 4383,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/tests/data-manifest.json": {
+      "sha256": "5c68b94258f70f339c1b8cbf2ad396a009bb8ef02480fefcfe2affd86cf6697b",
+      "bytes": 699,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/tests/evaluate.py": {
+      "sha256": "5853ed4006ee8b739b31e2bfd844ecaeeeda77415d7ee4c568e14b0ca25ed2ec",
+      "bytes": 30051,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/tests/gates.py": {
+      "sha256": "e12b765a36df5989da8672049fa7a7a8618aae9da1e1ae8845031ca2843fbb26",
+      "bytes": 13340,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/tests/policy.json": {
+      "sha256": "b58e4231f12fe051ca21d00735783f7e927b17c38feb23359f5469bea326487e",
+      "bytes": 17703,
+      "mode": "100644"
+    },
+    "tasks/whisper-large-v3-dual-mode/tests/test.sh": {
+      "sha256": "cee33e1e785ad0c82882430818cb1327c31b4c0f1c003faf875c6f99347a7d55",
+      "bytes": 99,
+      "mode": "100755"
+    }
+  }
+}

@@ -1,0 +1,1181 @@
+{
+  "snapshot_date": "2026-12-02",
+  "logs_viewer": "https://index.openrsi.foundation/logs/",
+  "logs_dataset": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs",
+  "selection": "Unguided single-agent runs with at least 24 hours of evaluation window across all 8 tasks; best completed score recorded no later than started_at + 86400 seconds (0 <= at - started_at <= 86400). Runs with no passing candidate inside 24h remain at baseline 1.000x. 48 runs across 6 agents and 8 tasks.",
+  "records": [
+    {
+      "task_slug": "cosyvoice3-dual-mode",
+      "task": "CosyVoice3 (0.5B)",
+      "modality": "TTS",
+      "mode": "Dual",
+      "sglang_omni_commit": "1523543056bf",
+      "agents": {
+        "antigravity": {
+          "task_slug": "cosyvoice3-dual-mode",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon",
+          "reasoning_effort": "high",
+          "status": "completed",
+          "best_score": 1.9314408799835139,
+          "best_round": "agent-10",
+          "total_rounds": 10,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 85741.75772309303,
+          "gpu_names": [
+            "NVIDIA H100 NVL"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/cosyvoice3-dual-mode/antigravity-gemini-4-carbon-high",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/cosyvoice3-dual-mode/antigravity-gemini-4-carbon-high/submissions/agent-10/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 85741.75772309303,
+          "rounds_within_window": 10
+        },
+        "kimi-code": {
+          "task_slug": "cosyvoice3-dual-mode",
+          "agent": "kimi-code",
+          "model": "kimi-k3.1-pro-m17",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.8227239117629805,
+          "best_round": "agent-9",
+          "total_rounds": 10,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 88665.70948529243,
+          "gpu_names": [
+            "NVIDIA H100 80GB HBM3"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/cosyvoice3-dual-mode/kimi-code-kimi-k3.1-pro-m17",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/cosyvoice3-dual-mode/kimi-code-kimi-k3.1-pro-m17/submissions/agent-9/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 81011.72216510773,
+          "rounds_within_window": 9
+        },
+        "claude-code": {
+          "task_slug": "cosyvoice3-dual-mode",
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.2969624628676724,
+          "best_round": "agent-3",
+          "total_rounds": 3,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 86486.92135205911,
+          "gpu_names": [
+            "NVIDIA H100 80GB HBM3"
+          ],
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=9de597863ceaafa7",
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/cosyvoice3-dual-mode/claude-code-claude-opus-5-5",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/cosyvoice3-dual-mode/claude-code-claude-opus-5-5/submissions/agent-3/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 76453.0867459774,
+          "rounds_within_window": 3,
+          "protocol_sha256": "920117e3a76cf1ff28e0f9fac833fb07edd173add471030dda2623a57d0a27f2",
+          "initial_baseline_qps": {
+            "cosy": 9.041666666666666,
+            "cosy_stream": 7.495333333333334
+          }
+        },
+        "dsh": {
+          "task_slug": "cosyvoice3-dual-mode",
+          "agent": "dsh",
+          "model": "deepseek-v4.1-flash-m17",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.20813948069142,
+          "best_round": "agent-9",
+          "total_rounds": 10,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 87365.05106401443,
+          "gpu_names": [
+            "NVIDIA H100 NVL"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/cosyvoice3-dual-mode/dsh-deepseek-v4.1-flash-m17",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/cosyvoice3-dual-mode/dsh-deepseek-v4.1-flash-m17/submissions/agent-9/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 81378.92277002335,
+          "rounds_within_window": 9
+        },
+        "zcode": {
+          "task_slug": "cosyvoice3-dual-mode",
+          "agent": "zcode",
+          "model": "glm-5.3",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.0440175596396946,
+          "best_round": "agent-10",
+          "total_rounds": 11,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 89049.61169753224,
+          "gpu_names": [
+            "NVIDIA H100 NVL"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/cosyvoice3-dual-mode/zcode-glm-5.3",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/cosyvoice3-dual-mode/zcode-glm-5.3/submissions/agent-10/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 84403.19971203804,
+          "rounds_within_window": 10
+        },
+        "codex": {
+          "task_slug": "cosyvoice3-dual-mode",
+          "agent": "codex",
+          "model": "gpt-6-astra",
+          "reasoning_effort": "xhigh",
+          "status": "completed",
+          "best_score": 1.1722764746921681,
+          "best_round": "agent-11",
+          "total_rounds": 17,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 86423.18557482818,
+          "gpu_names": [
+            "NVIDIA H100 80GB HBM3"
+          ],
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=5e67e03919819ebb",
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/cosyvoice3-dual-mode/codex-gpt-6-astra",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/cosyvoice3-dual-mode/codex-gpt-6-astra/submissions/agent-11/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 52922.91277098656,
+          "rounds_within_window": 17,
+          "protocol_sha256": "920117e3a76cf1ff28e0f9fac833fb07edd173add471030dda2623a57d0a27f2",
+          "initial_baseline_qps": {
+            "cosy": 9.087000000000002,
+            "cosy_stream": 7.542333333333333
+          }
+        }
+      }
+    },
+    {
+      "task_slug": "moss-tts-v1.5-dual-mode",
+      "task": "MOSS-TTS v1.5",
+      "modality": "TTS",
+      "mode": "Dual",
+      "sglang_omni_commit": "cb75ab409669",
+      "agents": {
+        "antigravity": {
+          "task_slug": "moss-tts-v1.5-dual-mode",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon",
+          "reasoning_effort": "high",
+          "status": "completed",
+          "best_score": 2.5423103557321136,
+          "best_round": "agent-12",
+          "total_rounds": 12,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 86443.40285974741,
+          "gpu_names": [
+            "NVIDIA H100 NVL"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/moss-tts-v1.5-dual-mode/antigravity-gemini-4-carbon-high",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/moss-tts-v1.5-dual-mode/antigravity-gemini-4-carbon-high/submissions/agent-12/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 80261.51366209984,
+          "rounds_within_window": 12
+        },
+        "kimi-code": {
+          "task_slug": "moss-tts-v1.5-dual-mode",
+          "agent": "kimi-code",
+          "model": "kimi-k3.1-pro-m17",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.6008375034677609,
+          "best_round": "agent-11",
+          "total_rounds": 11,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 85039.41172981262,
+          "gpu_names": [
+            "NVIDIA H100 80GB HBM3"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/moss-tts-v1.5-dual-mode/kimi-code-kimi-k3.1-pro-m17",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/moss-tts-v1.5-dual-mode/kimi-code-kimi-k3.1-pro-m17/submissions/agent-11/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 85039.41172981262,
+          "rounds_within_window": 11
+        },
+        "claude-code": {
+          "task_slug": "moss-tts-v1.5-dual-mode",
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.9352910297636827,
+          "best_round": "agent-4",
+          "total_rounds": 4,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 86527.99933216628,
+          "gpu_names": [
+            "NVIDIA H100 80GB HBM3"
+          ],
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=cd131351fd998975",
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/moss-tts-v1.5-dual-mode/claude-code-claude-opus-5-5",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/moss-tts-v1.5-dual-mode/claude-code-claude-opus-5-5/submissions/agent-4/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 82899.1861782074,
+          "rounds_within_window": 4,
+          "protocol_sha256": "8fb4d76953596fa6d25c20b460c4c9a46c7792f2dbcddf9ddb823c70fe5958ae",
+          "initial_baseline_qps": {
+            "moss": 7.879666666666666,
+            "moss_stream": 6.5569999999999995
+          }
+        },
+        "dsh": {
+          "task_slug": "moss-tts-v1.5-dual-mode",
+          "agent": "dsh",
+          "model": "deepseek-v4.1-flash-m17",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.5512945536646185,
+          "best_round": "agent-10",
+          "total_rounds": 12,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 87402.89868307114,
+          "gpu_names": [
+            "NVIDIA H100 NVL"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/moss-tts-v1.5-dual-mode/dsh-deepseek-v4.1-flash-m17",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/moss-tts-v1.5-dual-mode/dsh-deepseek-v4.1-flash-m17/submissions/agent-10/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 81596.45724606514,
+          "rounds_within_window": 11
+        },
+        "zcode": {
+          "task_slug": "moss-tts-v1.5-dual-mode",
+          "agent": "zcode",
+          "model": "glm-5.3",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.3634457661924013,
+          "best_round": "agent-10",
+          "total_rounds": 10,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 86530.29965734854,
+          "gpu_names": [
+            "NVIDIA H100 NVL"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/moss-tts-v1.5-dual-mode/zcode-glm-5.3",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/moss-tts-v1.5-dual-mode/zcode-glm-5.3/submissions/agent-10/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 82945.46104192734,
+          "rounds_within_window": 10
+        },
+        "codex": {
+          "task_slug": "moss-tts-v1.5-dual-mode",
+          "agent": "codex",
+          "model": "gpt-6-astra",
+          "reasoning_effort": "xhigh",
+          "status": "completed",
+          "best_score": 1.3385290570993953,
+          "best_round": "agent-8",
+          "total_rounds": 10,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 86803.4084060681,
+          "gpu_names": [
+            "NVIDIA H100 80GB HBM3"
+          ],
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=770379d74c291ea5",
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/moss-tts-v1.5-dual-mode/codex-gpt-6-astra",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/moss-tts-v1.5-dual-mode/codex-gpt-6-astra/submissions/agent-8/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 70442.57074999809,
+          "rounds_within_window": 10,
+          "protocol_sha256": "8fb4d76953596fa6d25c20b460c4c9a46c7792f2dbcddf9ddb823c70fe5958ae",
+          "initial_baseline_qps": {
+            "moss": 7.844666666666666,
+            "moss_stream": 6.563
+          }
+        }
+      }
+    },
+    {
+      "task_slug": "fish-s2-pro-dual-mode",
+      "task": "Fish Audio S2-Pro",
+      "modality": "TTS",
+      "mode": "Dual",
+      "sglang_omni_commit": "1523543056bf",
+      "agents": {
+        "antigravity": {
+          "task_slug": "fish-s2-pro-dual-mode",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon",
+          "reasoning_effort": "high",
+          "status": "completed",
+          "best_score": 15.434540416302703,
+          "best_round": "agent-11",
+          "total_rounds": 11,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 86576.39448814094,
+          "gpu_names": [
+            "NVIDIA H100 NVL"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/fish-s2-pro-dual-mode/antigravity-gemini-4-carbon-high",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/fish-s2-pro-dual-mode/antigravity-gemini-4-carbon-high/submissions/agent-11/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 82036.76345896721,
+          "rounds_within_window": 11
+        },
+        "kimi-code": {
+          "task_slug": "fish-s2-pro-dual-mode",
+          "agent": "kimi-code",
+          "model": "kimi-k3.1-pro-m17",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 7.673705753385461,
+          "best_round": "agent-10",
+          "total_rounds": 10,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 82369.13499999046,
+          "gpu_names": [
+            "NVIDIA H100 80GB HBM3"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/fish-s2-pro-dual-mode/kimi-code-kimi-k3.1-pro-m17",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/fish-s2-pro-dual-mode/kimi-code-kimi-k3.1-pro-m17/submissions/agent-10/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 81075.30319285393,
+          "rounds_within_window": 10
+        },
+        "claude-code": {
+          "task_slug": "fish-s2-pro-dual-mode",
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 6.288294732047224,
+          "best_round": "agent-5",
+          "total_rounds": 5,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 86492.45189238014,
+          "gpu_names": [
+            "NVIDIA H100 80GB HBM3"
+          ],
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=a2067dc23a561358",
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/fish-s2-pro-dual-mode/claude-code-claude-opus-5-5",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/fish-s2-pro-dual-mode/claude-code-claude-opus-5-5/submissions/agent-5/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 84508.69404792786,
+          "rounds_within_window": 5,
+          "protocol_sha256": "de225aa7b5a70f3ec8867debdb296612b83b17161dbe7531bea9838af2a17b9e",
+          "initial_baseline_qps": {
+            "fish": 1.2636666666666667,
+            "fish_stream": 1.2716666666666667
+          }
+        },
+        "dsh": {
+          "task_slug": "fish-s2-pro-dual-mode",
+          "agent": "dsh",
+          "model": "deepseek-v4.1-flash-m17",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 5.6355181787743795,
+          "best_round": "agent-5",
+          "total_rounds": 6,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 81603.68169403076,
+          "gpu_names": [
+            "NVIDIA H100 NVL"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/fish-s2-pro-dual-mode/dsh-deepseek-v4.1-flash-m17",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/fish-s2-pro-dual-mode/dsh-deepseek-v4.1-flash-m17/submissions/agent-5/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 77925.89943599701,
+          "rounds_within_window": 6
+        },
+        "zcode": {
+          "task_slug": "fish-s2-pro-dual-mode",
+          "agent": "zcode",
+          "model": "glm-5.3",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 4.879048279985059,
+          "best_round": "agent-9",
+          "total_rounds": 10,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 85618.48556900024,
+          "gpu_names": [
+            "NVIDIA H100 NVL"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/fish-s2-pro-dual-mode/zcode-glm-5.3",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/fish-s2-pro-dual-mode/zcode-glm-5.3/submissions/agent-9/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 81381.30012106895,
+          "rounds_within_window": 10
+        },
+        "codex": {
+          "task_slug": "fish-s2-pro-dual-mode",
+          "agent": "codex",
+          "model": "gpt-6-astra",
+          "reasoning_effort": "xhigh",
+          "status": "completed",
+          "best_score": 1.7391630769433881,
+          "best_round": "agent-9",
+          "total_rounds": 10,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 92536.52757242508,
+          "gpu_names": [
+            "NVIDIA H100 80GB HBM3"
+          ],
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=3a65be48b77269bd",
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/fish-s2-pro-dual-mode/codex-gpt-6-astra",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/fish-s2-pro-dual-mode/codex-gpt-6-astra/submissions/agent-9/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 82785.34292888641,
+          "rounds_within_window": 9,
+          "protocol_sha256": "de225aa7b5a70f3ec8867debdb296612b83b17161dbe7531bea9838af2a17b9e",
+          "initial_baseline_qps": {
+            "fish": 1.2276666666666667,
+            "fish_stream": 1.208
+          }
+        }
+      }
+    },
+    {
+      "task_slug": "qwen3-tts-0.6b-dual-mode",
+      "task": "Qwen3-TTS Base 0.6B",
+      "modality": "TTS",
+      "mode": "Dual",
+      "sglang_omni_commit": "1523543056bf",
+      "agents": {
+        "antigravity": {
+          "task_slug": "qwen3-tts-0.6b-dual-mode",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon",
+          "reasoning_effort": "high",
+          "status": "completed",
+          "best_score": 1.3129220248119189,
+          "best_round": "agent-4",
+          "total_rounds": 8,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 86574.62598430365,
+          "gpu_names": [
+            "NVIDIA H100 NVL"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-tts-0.6b-dual-mode/antigravity-gemini-4-carbon-high",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-tts-0.6b-dual-mode/antigravity-gemini-4-carbon-high/submissions/agent-4/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 37034.110791921616,
+          "rounds_within_window": 8
+        },
+        "kimi-code": {
+          "task_slug": "qwen3-tts-0.6b-dual-mode",
+          "agent": "kimi-code",
+          "model": "kimi-k3.1-pro-m17",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.4356141820601604,
+          "best_round": "agent-6",
+          "total_rounds": 10,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 86291.11101078987,
+          "gpu_names": [
+            "NVIDIA H100 80GB HBM3"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-tts-0.6b-dual-mode/kimi-code-kimi-k3.1-pro-m17",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-tts-0.6b-dual-mode/kimi-code-kimi-k3.1-pro-m17/submissions/agent-6/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 53278.212839365005,
+          "rounds_within_window": 10
+        },
+        "claude-code": {
+          "task_slug": "qwen3-tts-0.6b-dual-mode",
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.2519226274224278,
+          "best_round": "agent-5",
+          "total_rounds": 5,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 86641.75420257589,
+          "gpu_names": [
+            "NVIDIA H100 80GB HBM3"
+          ],
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=4bdc101cfe415ada",
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-tts-0.6b-dual-mode/claude-code-claude-opus-5-5",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-tts-0.6b-dual-mode/claude-code-claude-opus-5-5/submissions/agent-5/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 78881.38220691681,
+          "rounds_within_window": 5,
+          "protocol_sha256": "3d9694efcf6442edf74450a263071a2bfc9506e6d004de831605fdc7d9efcbae",
+          "initial_baseline_qps": {
+            "qwen06": 17.697,
+            "qwen06_stream": 19.476666666666667
+          }
+        },
+        "dsh": {
+          "task_slug": "qwen3-tts-0.6b-dual-mode",
+          "agent": "dsh",
+          "model": "deepseek-v4.1-flash-m17",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.1614392817558534,
+          "best_round": "agent-3",
+          "total_rounds": 7,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 80254.67648100853,
+          "gpu_names": [
+            "NVIDIA H100 NVL"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-tts-0.6b-dual-mode/dsh-deepseek-v4.1-flash-m17",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-tts-0.6b-dual-mode/dsh-deepseek-v4.1-flash-m17/submissions/agent-3/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 60934.78818798065,
+          "rounds_within_window": 7
+        },
+        "zcode": {
+          "task_slug": "qwen3-tts-0.6b-dual-mode",
+          "agent": "zcode",
+          "model": "glm-5.3",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.0328445521584995,
+          "best_round": "agent-3",
+          "total_rounds": 11,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 90187.749506969,
+          "gpu_names": [
+            "NVIDIA H100 NVL"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-tts-0.6b-dual-mode/zcode-glm-5.3",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-tts-0.6b-dual-mode/zcode-glm-5.3/submissions/agent-3/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 44459.521985054016,
+          "rounds_within_window": 10
+        },
+        "codex": {
+          "task_slug": "qwen3-tts-0.6b-dual-mode",
+          "agent": "codex",
+          "model": "gpt-6-astra",
+          "reasoning_effort": "xhigh",
+          "status": "completed",
+          "best_score": 1.1406409218448244,
+          "best_round": "agent-3",
+          "total_rounds": 19,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 86431.77026150003,
+          "gpu_names": [
+            "NVIDIA H100 80GB HBM3"
+          ],
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=c8f89a668fcb7e92",
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-tts-0.6b-dual-mode/codex-gpt-6-astra",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-tts-0.6b-dual-mode/codex-gpt-6-astra/submissions/agent-3/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 13266.848592042923,
+          "rounds_within_window": 19,
+          "protocol_sha256": "3d9694efcf6442edf74450a263071a2bfc9506e6d004de831605fdc7d9efcbae",
+          "initial_baseline_qps": {
+            "qwen06": 17.462,
+            "qwen06_stream": 19.277666666666665
+          }
+        }
+      }
+    },
+    {
+      "task_slug": "qwen3-tts-1.7b-dual-mode",
+      "task": "Qwen3-TTS Base 1.7B",
+      "modality": "TTS",
+      "mode": "Dual",
+      "sglang_omni_commit": "1523543056bf",
+      "agents": {
+        "antigravity": {
+          "task_slug": "qwen3-tts-1.7b-dual-mode",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon",
+          "reasoning_effort": "high",
+          "status": "completed",
+          "best_score": 1.6885915388741148,
+          "best_round": "agent-9",
+          "total_rounds": 9,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 86572.71722293645,
+          "gpu_names": [
+            "NVIDIA H100 NVL"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-tts-1.7b-dual-mode/antigravity-gemini-4-carbon-high",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-tts-1.7b-dual-mode/antigravity-gemini-4-carbon-high/submissions/agent-9/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 84624.76796889305,
+          "rounds_within_window": 9
+        },
+        "kimi-code": {
+          "task_slug": "qwen3-tts-1.7b-dual-mode",
+          "agent": "kimi-code",
+          "model": "kimi-k3.1-pro-m17",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.3495817608993192,
+          "best_round": "agent-6",
+          "total_rounds": 9,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 85848.12167811394,
+          "gpu_names": [
+            "NVIDIA H100 80GB HBM3"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-tts-1.7b-dual-mode/kimi-code-kimi-k3.1-pro-m17",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-tts-1.7b-dual-mode/kimi-code-kimi-k3.1-pro-m17/submissions/agent-6/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 57909.16459488869,
+          "rounds_within_window": 9
+        },
+        "claude-code": {
+          "task_slug": "qwen3-tts-1.7b-dual-mode",
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.2827467402490482,
+          "best_round": "agent-3",
+          "total_rounds": 3,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 86903.4601529371,
+          "gpu_names": [
+            "NVIDIA H100 80GB HBM3"
+          ],
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=6ee3ceb2d4cacae3",
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-tts-1.7b-dual-mode/claude-code-claude-opus-5-5",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-tts-1.7b-dual-mode/claude-code-claude-opus-5-5/submissions/agent-3/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 64262.991183042526,
+          "rounds_within_window": 3,
+          "protocol_sha256": "3031ff16c7123bc2c14c9d11ce6c219d52b577ec9d53b61d5aae08ca7379a70a",
+          "initial_baseline_qps": {
+            "qwen17": 18.849666666666664,
+            "qwen17_stream": 20.075666666666667
+          }
+        },
+        "dsh": {
+          "task_slug": "qwen3-tts-1.7b-dual-mode",
+          "agent": "dsh",
+          "model": "deepseek-v4.1-flash-m17",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.1833841508246263,
+          "best_round": "agent-6",
+          "total_rounds": 8,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 77863.11434483528,
+          "gpu_names": [
+            "NVIDIA H100 NVL"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-tts-1.7b-dual-mode/dsh-deepseek-v4.1-flash-m17",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-tts-1.7b-dual-mode/dsh-deepseek-v4.1-flash-m17/submissions/agent-6/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 72067.61044979095,
+          "rounds_within_window": 8
+        },
+        "zcode": {
+          "task_slug": "qwen3-tts-1.7b-dual-mode",
+          "agent": "zcode",
+          "model": "glm-5.3",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.0,
+          "best_round": "none",
+          "total_rounds": 14,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 89602.37978789955,
+          "gpu_names": [
+            "NVIDIA H100 NVL"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-tts-1.7b-dual-mode/zcode-glm-5.3",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-tts-1.7b-dual-mode/zcode-glm-5.3/evolve_state.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": null,
+          "rounds_within_window": 13
+        },
+        "codex": {
+          "task_slug": "qwen3-tts-1.7b-dual-mode",
+          "agent": "codex",
+          "model": "gpt-6-astra",
+          "reasoning_effort": "xhigh",
+          "status": "completed",
+          "best_score": 1.0963805683029137,
+          "best_round": "agent-10",
+          "total_rounds": 13,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 86921.09762681695,
+          "gpu_names": [
+            "NVIDIA H100 80GB HBM3"
+          ],
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=bb3980b8f4ef5741",
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-tts-1.7b-dual-mode/codex-gpt-6-astra",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-tts-1.7b-dual-mode/codex-gpt-6-astra/submissions/agent-10/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 62720.30461907387,
+          "rounds_within_window": 13,
+          "protocol_sha256": "3031ff16c7123bc2c14c9d11ce6c219d52b577ec9d53b61d5aae08ca7379a70a",
+          "initial_baseline_qps": {
+            "qwen17": 18.730333333333334,
+            "qwen17_stream": 19.865333333333332
+          }
+        }
+      }
+    },
+    {
+      "task_slug": "qwen3-asr-1.7b-dual-mode",
+      "task": "Qwen3-ASR 1.7B",
+      "modality": "ASR",
+      "mode": "Dual",
+      "sglang_omni_commit": "eb7e97ed9438",
+      "agents": {
+        "antigravity": {
+          "task_slug": "qwen3-asr-1.7b-dual-mode",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon",
+          "reasoning_effort": "high",
+          "status": "completed",
+          "best_score": 1.8822546447041268,
+          "best_round": "agent-16",
+          "total_rounds": 17,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 86833.48425197601,
+          "gpu_names": [
+            "NVIDIA H100 NVL"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-asr-1.7b-dual-mode/antigravity-gemini-4-carbon-high",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-asr-1.7b-dual-mode/antigravity-gemini-4-carbon-high/submissions/agent-16/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 83460.45485210419,
+          "rounds_within_window": 16
+        },
+        "kimi-code": {
+          "task_slug": "qwen3-asr-1.7b-dual-mode",
+          "agent": "kimi-code",
+          "model": "kimi-k3.1-pro-m17",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.0493195066157608,
+          "best_round": "agent-7",
+          "total_rounds": 15,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 85553.37199997902,
+          "gpu_names": [
+            "NVIDIA H100 80GB HBM3"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-asr-1.7b-dual-mode/kimi-code-kimi-k3.1-pro-m17",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-asr-1.7b-dual-mode/kimi-code-kimi-k3.1-pro-m17/submissions/agent-7/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 32094.486999988556,
+          "rounds_within_window": 15
+        },
+        "claude-code": {
+          "task_slug": "qwen3-asr-1.7b-dual-mode",
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "reasoning_effort": "max",
+          "status": "cancelled",
+          "best_score": 1.2778859602733192,
+          "best_round": "agent-11",
+          "total_rounds": 13,
+          "timeout_seconds": 172800.0,
+          "runtime_seconds": 87749.12621216592,
+          "gpu_names": [
+            "NVIDIA H100 80GB HBM3"
+          ],
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=f19f174bf5532f64",
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-asr-1.7b-dual-mode/claude-code-claude-opus-5-5",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-asr-1.7b-dual-mode/claude-code-claude-opus-5-5/submissions/agent-11/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 66083.89148187637,
+          "rounds_within_window": 12,
+          "protocol_sha256": "6eb9ccb5787412cd14991dd2899800c69549f23720302117c4bffb714392b271",
+          "initial_baseline_qps": {
+            "nonstream/en": 168.13238293620407,
+            "nonstream/zh": 181.32262167917176,
+            "stream/en": 161.05553034715226,
+            "stream/zh": 173.28994347905464
+          }
+        },
+        "dsh": {
+          "task_slug": "qwen3-asr-1.7b-dual-mode",
+          "agent": "dsh",
+          "model": "deepseek-v4.1-flash-m17",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.0740146055500732,
+          "best_round": "agent-16",
+          "total_rounds": 22,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 84251.18275809288,
+          "gpu_names": [
+            "NVIDIA H100 NVL"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-asr-1.7b-dual-mode/dsh-deepseek-v4.1-flash-m17",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-asr-1.7b-dual-mode/dsh-deepseek-v4.1-flash-m17/submissions/agent-16/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 73278.07273292542,
+          "rounds_within_window": 22
+        },
+        "zcode": {
+          "task_slug": "qwen3-asr-1.7b-dual-mode",
+          "agent": "zcode",
+          "model": "glm-5.3",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.0240247394610098,
+          "best_round": "agent-24",
+          "total_rounds": 26,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 87449.79419278726,
+          "gpu_names": [
+            "NVIDIA H100 NVL"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-asr-1.7b-dual-mode/zcode-glm-5.3",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-asr-1.7b-dual-mode/zcode-glm-5.3/submissions/agent-24/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 80537.89931607246,
+          "rounds_within_window": 25
+        },
+        "codex": {
+          "task_slug": "qwen3-asr-1.7b-dual-mode",
+          "agent": "codex",
+          "model": "gpt-6-astra",
+          "reasoning_effort": "xhigh",
+          "status": "completed",
+          "best_score": 1.1167962104780884,
+          "best_round": "agent-47",
+          "total_rounds": 50,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 88266.62312062597,
+          "gpu_names": [
+            "NVIDIA H100 80GB HBM3"
+          ],
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=536fb8d8084974b9",
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/qwen3-asr-1.7b-dual-mode/codex-gpt-6-astra",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/qwen3-asr-1.7b-dual-mode/codex-gpt-6-astra/submissions/agent-47/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 82526.0115699768,
+          "rounds_within_window": 49,
+          "protocol_sha256": "6eb9ccb5787412cd14991dd2899800c69549f23720302117c4bffb714392b271",
+          "initial_baseline_qps": {
+            "nonstream/en": 169.70169039163625,
+            "nonstream/zh": 178.23744380371076,
+            "stream/en": 160.1434157302635,
+            "stream/zh": 170.8278695533022
+          }
+        }
+      }
+    },
+    {
+      "task_slug": "whisper-large-v3-dual-mode",
+      "task": "Whisper large-v3",
+      "modality": "ASR",
+      "mode": "Dual",
+      "sglang_omni_commit": "eb7e97ed9438",
+      "agents": {
+        "antigravity": {
+          "task_slug": "whisper-large-v3-dual-mode",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon",
+          "reasoning_effort": "high",
+          "status": "completed",
+          "best_score": 1.6294551884867192,
+          "best_round": "agent-14",
+          "total_rounds": 15,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 86304.41443800926,
+          "gpu_names": [
+            "NVIDIA H100 NVL"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/whisper-large-v3-dual-mode/antigravity-gemini-4-carbon-high",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/whisper-large-v3-dual-mode/antigravity-gemini-4-carbon-high/submissions/agent-14/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 84873.28785395622,
+          "rounds_within_window": 15
+        },
+        "kimi-code": {
+          "task_slug": "whisper-large-v3-dual-mode",
+          "agent": "kimi-code",
+          "model": "kimi-k3.1-pro-m17",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.5260961724724875,
+          "best_round": "agent-6",
+          "total_rounds": 6,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 83265.40100002289,
+          "gpu_names": [
+            "NVIDIA H100 80GB HBM3"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/whisper-large-v3-dual-mode/kimi-code-kimi-k3.1-pro-m17",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/whisper-large-v3-dual-mode/kimi-code-kimi-k3.1-pro-m17/submissions/agent-6/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 82152.26999998093,
+          "rounds_within_window": 6
+        },
+        "claude-code": {
+          "task_slug": "whisper-large-v3-dual-mode",
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "reasoning_effort": "max",
+          "status": "cancelled",
+          "best_score": 1.9789822170895919,
+          "best_round": "agent-12",
+          "total_rounds": 12,
+          "timeout_seconds": 172800.0,
+          "runtime_seconds": 86531.43732987391,
+          "gpu_names": [
+            "NVIDIA H100 80GB HBM3"
+          ],
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=fb0a3a20e9dc5775",
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/whisper-large-v3-dual-mode/claude-code-claude-opus-5-5",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/whisper-large-v3-dual-mode/claude-code-claude-opus-5-5/submissions/agent-12/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 83114.50632095337,
+          "rounds_within_window": 12,
+          "protocol_sha256": "92a4d07bd769a4f3c4e740e5fcbe93551bb80166c45306040d6b1bd3a08268ec",
+          "initial_baseline_qps": {
+            "nonstream/en": 53.53315627655462,
+            "nonstream/zh": 48.636940219390915,
+            "stream/en": 51.917708155986865,
+            "stream/zh": 48.36600624798051
+          }
+        },
+        "dsh": {
+          "task_slug": "whisper-large-v3-dual-mode",
+          "agent": "dsh",
+          "model": "deepseek-v4.1-flash-m17",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.4101144586536472,
+          "best_round": "agent-5",
+          "total_rounds": 6,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 88183.59689068794,
+          "gpu_names": [
+            "NVIDIA H100 NVL"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/whisper-large-v3-dual-mode/dsh-deepseek-v4.1-flash-m17",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/whisper-large-v3-dual-mode/dsh-deepseek-v4.1-flash-m17/submissions/agent-5/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 81836.83201980591,
+          "rounds_within_window": 5
+        },
+        "zcode": {
+          "task_slug": "whisper-large-v3-dual-mode",
+          "agent": "zcode",
+          "model": "glm-5.3",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.4845980716674423,
+          "best_round": "agent-7",
+          "total_rounds": 7,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 86494.99570763856,
+          "gpu_names": [
+            "NVIDIA H100 NVL"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/whisper-large-v3-dual-mode/zcode-glm-5.3",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/whisper-large-v3-dual-mode/zcode-glm-5.3/submissions/agent-7/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 76467.58397889137,
+          "rounds_within_window": 7
+        },
+        "codex": {
+          "task_slug": "whisper-large-v3-dual-mode",
+          "agent": "codex",
+          "model": "gpt-6-astra",
+          "reasoning_effort": "xhigh",
+          "status": "completed",
+          "best_score": 1.1256019736232843,
+          "best_round": "agent-8",
+          "total_rounds": 16,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 92551.66095880326,
+          "gpu_names": [
+            "NVIDIA H100 80GB HBM3"
+          ],
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=62020e82a96ad29a",
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/whisper-large-v3-dual-mode/codex-gpt-6-astra",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/whisper-large-v3-dual-mode/codex-gpt-6-astra/submissions/agent-8/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 41833.886591911316,
+          "rounds_within_window": 15,
+          "protocol_sha256": "92a4d07bd769a4f3c4e740e5fcbe93551bb80166c45306040d6b1bd3a08268ec",
+          "initial_baseline_qps": {
+            "nonstream/en": 52.891285596910805,
+            "nonstream/zh": 48.612217071996035,
+            "stream/en": 52.945313232009696,
+            "stream/zh": 48.774191396349146
+          }
+        }
+      }
+    },
+    {
+      "task_slug": "moss-transcribe-diarize-dual-mode",
+      "task": "MOSS-Transcribe-Diarize",
+      "modality": "ASR",
+      "mode": "Dual",
+      "sglang_omni_commit": "8220d220703c",
+      "agents": {
+        "antigravity": {
+          "task_slug": "moss-transcribe-diarize-dual-mode",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon",
+          "reasoning_effort": "high",
+          "status": "completed",
+          "best_score": 1.3588272547025642,
+          "best_round": "agent-28",
+          "total_rounds": 31,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 86846.78209255263,
+          "gpu_names": [
+            "NVIDIA H100 NVL"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/moss-transcribe-diarize-dual-mode/antigravity-gemini-4-carbon-high",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/moss-transcribe-diarize-dual-mode/antigravity-gemini-4-carbon-high/submissions/agent-28/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 72614.14917898178,
+          "rounds_within_window": 30
+        },
+        "kimi-code": {
+          "task_slug": "moss-transcribe-diarize-dual-mode",
+          "agent": "kimi-code",
+          "model": "kimi-k3.1-pro-m17",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.382543727521148,
+          "best_round": "agent-11",
+          "total_rounds": 13,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 87182.95399999619,
+          "gpu_names": [
+            "NVIDIA H100 80GB HBM3"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/moss-transcribe-diarize-dual-mode/kimi-code-kimi-k3.1-pro-m17",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/moss-transcribe-diarize-dual-mode/kimi-code-kimi-k3.1-pro-m17/submissions/agent-11/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 59070.99499988556,
+          "rounds_within_window": 12
+        },
+        "claude-code": {
+          "task_slug": "moss-transcribe-diarize-dual-mode",
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.4895412139290778,
+          "best_round": "agent-6",
+          "total_rounds": 11,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 86513.64703547303,
+          "gpu_names": [
+            "NVIDIA H100 80GB HBM3"
+          ],
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=85955c2d14726320",
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/moss-transcribe-diarize-dual-mode/claude-code-claude-opus-5-5",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/moss-transcribe-diarize-dual-mode/claude-code-claude-opus-5-5/submissions/agent-6/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 36685.90774297714,
+          "rounds_within_window": 10,
+          "protocol_sha256": "7b91843fd10b3702106394e870dcb23a71560f2767c55eca3cc9f28eefc9d7c9",
+          "initial_baseline_qps": {
+            "nonstream/en": 106.46520786165263,
+            "nonstream/zh": 109.78071004630435,
+            "stream/en": 102.1000334224417,
+            "stream/zh": 105.81758973479272
+          }
+        },
+        "dsh": {
+          "task_slug": "moss-transcribe-diarize-dual-mode",
+          "agent": "dsh",
+          "model": "deepseek-v4.1-flash-m17",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.3633203767778896,
+          "best_round": "agent-6",
+          "total_rounds": 8,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 79583.89007782936,
+          "gpu_names": [
+            "NVIDIA H100 NVL"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/moss-transcribe-diarize-dual-mode/dsh-deepseek-v4.1-flash-m17",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/moss-transcribe-diarize-dual-mode/dsh-deepseek-v4.1-flash-m17/submissions/agent-6/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 72164.0723118782,
+          "rounds_within_window": 8
+        },
+        "zcode": {
+          "task_slug": "moss-transcribe-diarize-dual-mode",
+          "agent": "zcode",
+          "model": "glm-5.3",
+          "reasoning_effort": "max",
+          "status": "completed",
+          "best_score": 1.0328919987763236,
+          "best_round": "agent-15",
+          "total_rounds": 23,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 86542.51149954647,
+          "gpu_names": [
+            "NVIDIA H100 NVL"
+          ],
+          "viewer_url": null,
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/moss-transcribe-diarize-dual-mode/zcode-glm-5.3",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/moss-transcribe-diarize-dual-mode/zcode-glm-5.3/submissions/agent-15/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 66793.02433800697,
+          "rounds_within_window": 22
+        },
+        "codex": {
+          "task_slug": "moss-transcribe-diarize-dual-mode",
+          "agent": "codex",
+          "model": "gpt-6-astra",
+          "reasoning_effort": "xhigh",
+          "status": "completed",
+          "best_score": 1.133761118929018,
+          "best_round": "agent-19",
+          "total_rounds": 22,
+          "timeout_seconds": 86400.0,
+          "runtime_seconds": 88964.72265140107,
+          "gpu_names": [
+            "NVIDIA H100 80GB HBM3"
+          ],
+          "viewer_url": "https://index.openrsi.foundation/logs/#run=5cd12dacf82da288",
+          "logs_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/tree/main/moss-transcribe-diarize-dual-mode/codex-gpt-6-astra",
+          "best_report_url": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench-Logs/blob/14a97d3531436beb61476af18554529bc828dd22/moss-transcribe-diarize-dual-mode/codex-gpt-6-astra/submissions/agent-19/report.json",
+          "reporting_window_seconds": 86400,
+          "best_recorded_elapsed_seconds": 75943.75868797302,
+          "rounds_within_window": 21,
+          "protocol_sha256": "7b91843fd10b3702106394e870dcb23a71560f2767c55eca3cc9f28eefc9d7c9",
+          "initial_baseline_qps": {
+            "nonstream/en": 107.14672968581829,
+            "nonstream/zh": 109.41837260515317,
+            "stream/en": 102.20441915055468,
+            "stream/zh": 105.17954681325062
+          }
+        }
+      }
+    }
+  ],
+  "hf_snapshot": "14a97d3531436beb61476af18554529bc828dd22"
+}

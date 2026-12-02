@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the code repository when using this benchmark."
+title: OpenRSI-AI-Infra-Bench
+authors:
+  - family-names: Li
+    given-names: Zhuofeng
+  - family-names: Tian
+    given-names: Aaron
+  - family-names: Feng
+    given-names: Yichen
+  - family-names: Zhang
+    given-names: Haoxiang
+  - family-names: Wei
+    given-names: Kangda
+  - family-names: Yu
+    given-names: Simon
+  - family-names: Fu
+    given-names: Tianfu
+  - family-names: Chai
+    given-names: Wenhao
+  - family-names: Jiang
+    given-names: Fengqing
+  - family-names: Han
+    given-names: Xinyang
+  - family-names: Li
+    given-names: Cara
+  - family-names: Liang
+    given-names: Shujia
+  - family-names: Li
+    given-names: Yuetai
+  - family-names: Zhao
+    given-names: Chenyang
+date-released: 2026-11-18
+repository-code: https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench
+url: https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench

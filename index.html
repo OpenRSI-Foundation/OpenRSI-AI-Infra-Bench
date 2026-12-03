@@ -643,7 +643,8 @@ dialog.modal::backdrop { background: var(--scrim); }
 
 footer { padding-block: 48px; margin-top: 64px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--ink-3); }
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.people { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; color: var(--ink-2); margin-top: 8px; }
+.people { font-size: 14px; line-height: 1.7; color: var(--ink-2); margin-top: 8px; }
+.people a { white-space: nowrap; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1020px) {
@@ -896,9 +897,10 @@ resolve, tell me exactly what is needed.</pre>
 <pre id="bib">@software{li2026openrsiaiinfrabench,
   title  = {{OpenRSI-AI-Infra-Bench}},
   author = {Li, Zhuofeng and Tian, Aaron and Feng, Yichen and Zhang, Haoxiang and
-            Wei, Kangda and Yu, Simon and Fu, Tianfu and Chai, Wenhao and
-            Jiang, Fengqing and Han, Xinyang and Li, Cara and Liang, Shujia and
-            Li, Yuetai and Zhao, Chenyang},
+            Wei, Kangda and Yu, Simon and Jiang, Sicong and Chai, Wenhao and
+            Jiang, Fengqing and Chen, Yixiong and Nie, Allen and Fu, Tianfu and
+            Han, Xinyang and Li, Cara and Liang, Shujia and Li, Yuetai and
+            Zhang, Yu and Zhao, Chenyang},
   year   = {2026},
   url    = {https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench}
 }</pre>
@@ -940,7 +942,26 @@ resolve, tell me exactly what is needed.</pre>
   <div class="wrap">
     <div>
       <div>Built by the <a href="https://github.com/OpenRSI-Foundation">OpenRSI Foundation</a> with the <a href="https://github.com/sgl-project/sglang-omni">SGLang-Omni</a> community.</div>
-      <div class="people">Zhuofeng Li · Aaron Tian · Yichen Feng · Haoxiang Zhang · Kangda Wei · Simon Yu · Tianfu Fu · Wenhao Chai · Fengqing Jiang · Xinyang Han · Cara Li · Shujia Liang · Yuetai Li · Chenyang Zhao</div>
+      <div class="people">
+        <a href="https://zhuofeng-li.github.io/">Zhuofeng Li</a> ·
+        <a href="https://github.com/db-ol">Aaron Tian</a> ·
+        <a href="https://yichenfeng.me/">Yichen Feng</a> ·
+        <a href="https://github.com/IsaacGHX">Haoxiang Zhang</a> ·
+        <a href="https://weikangda.github.io/kangda.github.io/">Kangda Wei</a> ·
+        <a href="https://github.com/simonucl">Simon Yu</a> ·
+        <a href="https://sicongjiang.com/">Sicong Jiang</a> ·
+        <a href="https://wenhaochai.com/">Wenhao Chai</a> ·
+        <a href="https://fqjiang.work/">Fengqing Jiang</a> ·
+        <a href="https://schuture.github.io/">Yixiong Chen</a> ·
+        <a href="https://anie.me/">Allen Nie</a> ·
+        <a href="https://aclanthology.org/people/tianfu-fu/">Tianfu Fu</a> ·
+        <a href="https://davidhanx.github.io/">Xinyang Han</a> ·
+        <a href="https://caralinotes.com/">Cara Li</a> ·
+        <a href="https://vincentcaptain.github.io/">Shujia Liang</a> ·
+        <a href="https://yuetl9.github.io/">Yuetai Li</a> ·
+        <a href="https://yuz9yuz.github.io/">Yu Zhang</a> ·
+        <a href="https://github.com/zhaochenyang20">Chenyang Zhao</a>
+      </div>
     </div>
     <div id="snapshot" class="mono"></div>
   </div>

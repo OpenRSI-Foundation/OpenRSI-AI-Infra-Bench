@@ -236,11 +236,7 @@ body::before {
   border-radius: var(--r-sheet);
   box-shadow: var(--shadow-sheet);
 }
-.sheet.ruled { isolation: isolate; }
-/* Grid drawn as crisp SVG lines: a CSS gradient grid smears every other line when the card sits at a fractional y. */
-.sheet.ruled > svg.rule-grid { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; z-index: -1; pointer-events: none; border-radius: inherit; }
-.rule-grid path { stroke: var(--grid); stroke-width: 1; fill: none; shape-rendering: crispEdges; }
-.sheet.ruled.legacy-grid {
+.sheet.ruled {
   background-image:
     linear-gradient(var(--grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid) 1px, transparent 1px);
@@ -1031,12 +1027,6 @@ resolve, tell me exactly what is needed.</pre>
     return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
   };
   const fx = (v) => `${v.toFixed(3)}×`;
-  // Crisp 16px notebook grid (horizontal + vertical lines, half-pixel aligned, snapped by shape-rendering).
-  const RULE_GRID = (() => {
-    let d = "";
-    for (let k = 1; k * 16 <= 2400; k++) d += `M0 ${k * 16 - 0.5}H2400M${k * 16 - 0.5} 0V2400`;
-    return `<svg class="rule-grid" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
-  })();
   // SVG presentation attributes cannot resolve var(); move those into style="".
   const svgVars = (str) => str.replace(/<(\w+)([^<>]*?)(\/?)>/g, (m, tag, attrs, close) => {
     const st = [];
@@ -1701,7 +1691,7 @@ resolve, tell me exactly what is needed.</pre>
         </div>
         <div class="dl-patterns">${u.pats.map((pi) => {
           const p = PATTERNS[pi];
-          return `<article class="sheet ruled pcard">${RULE_GRID}<h4><button class="pcard-open" type="button" data-pattern="${pi}" aria-haspopup="dialog">${esc(p.title)}</button><small>${esc(p.sub)}</small></h4>${schematic(p, `${opts.id}-${task}-${pi}`)}<p>${esc(p.text)}</p><span class="more">Compare before and after</span></article>`;
+          return `<article class="sheet ruled pcard"><h4><button class="pcard-open" type="button" data-pattern="${pi}" aria-haspopup="dialog">${esc(p.title)}</button><small>${esc(p.sub)}</small></h4>${schematic(p, `${opts.id}-${task}-${pi}`)}<p>${esc(p.text)}</p><span class="more">Compare before and after</span></article>`;
         }).join("")}</div>`;
     }
     // The schematics animate once, the first time this panel scrolls into view.

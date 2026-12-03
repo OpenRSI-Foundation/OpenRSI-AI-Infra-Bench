@@ -249,7 +249,9 @@ body::before {
 .replay-title { font-family: var(--f-mono); font-size: 12.5px; color: var(--ink-3); line-height: 1.5; }
 .replay-title b { color: var(--ink); font-weight: 600; }
 .replay-score { text-align: right; line-height: 1; }
+.replay-score .big-row { display: inline-flex; align-items: baseline; justify-content: flex-end; gap: 6px; }
 .replay-score .big { font-family: var(--f-display); font-size: 44px; font-weight: 750; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.replay-score .unit { font: 600 14px/1 var(--f-display); letter-spacing: -.01em; color: var(--ink-3); }
 .replay-score .lbl { font-size: 12px; color: var(--ink-3); margin-top: 4px; }
 .replay canvas { display: block; width: 100%; height: 250px; margin-top: 8px; }
 .ticker {
@@ -663,8 +665,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   .tile.tall .sizes { flex-direction: column; align-items: flex-start; gap: 4px; }
   .replay { padding: 14px 14px 12px; }
   .replay-head { flex-direction: column; gap: 6px; }
-  .replay-score { text-align: left; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .replay-score { text-align: left; display: flex; align-items: baseline; gap: 8px 10px; flex-wrap: wrap; }
+  .replay-score .big-row { justify-content: flex-start; gap: 5px; }
   .replay-score .big { font-size: 32px; }
+  .replay-score .unit { font-size: 13px; }
   .replay-score .lbl { margin-top: 0; }
   .replay canvas { height: 210px; }
   .replay-foot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
@@ -749,7 +753,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <figure class="sheet ruled replay" id="replay" aria-label="Animated replay of an agent's 24-hour trace">
         <div class="replay-head">
           <div class="replay-title" id="rp-title"></div>
-          <div class="replay-score"><div class="big" id="rp-score">1.000×</div><div class="lbl" id="rp-clock">best verified · 00:00 into the run</div></div>
+          <div class="replay-score"><div class="big-row"><span class="big" id="rp-score">1.000×</span><span class="unit">speedup</span></div><div class="lbl" id="rp-clock">best verified · 00:00 into the run</div></div>
         </div>
         <canvas id="rp-canvas" aria-hidden="true"></canvas>
         <div class="ticker" id="rp-ticker" aria-live="off"></div>

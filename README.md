@@ -155,7 +155,7 @@ Replace `cosyvoice3-dual-mode` with any [task slug](#tasks) to run a different b
 
 <a id="contributors"></a>
 
-## 🤝 Core Contributors
+## 🤝 Contributors
 
 <table>
   <tr>

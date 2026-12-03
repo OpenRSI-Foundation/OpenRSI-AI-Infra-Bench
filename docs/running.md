@@ -145,7 +145,7 @@ rsi-harness visualize   # opens http://127.0.0.1:8000
 To inspect or download the **48 published single-agent runs across 6 coding agents**:
 
 - **24-hour aligned benchmark results & audit:** [`results/README.md`](../results/README.md) · [`results/24h-audit.json`](../results/24h-audit.json)
-- **Full-run records & interactive Logs Viewer links:** [`results/archive.md`](../results/archive.md) · [index.openrsi.foundation/logs](https://index.openrsi.foundation/logs/)
+- **Full-run records & interactive Logs Viewer links:** [`results/archive.md`](../results/archive.md) · [AI Infra Bench Logs](https://index.openrsi.foundation/logs/ai-infra-bench/)
 - **Raw uncompressed files on Hugging Face** (pinned benchmark snapshot `14a97d353143`):
 
 ```bash

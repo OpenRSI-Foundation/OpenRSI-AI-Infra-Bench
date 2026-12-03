@@ -1,0 +1,89 @@
+{
+ "version": 1,
+ "source": {
+  "repo": "sgl-project/sglang",
+  "tag": "v0.5.23",
+  "revision": "297e54fd105e974cdf401e5b4d20253a22c16f90"
+ },
+ "client": {
+  "repo": "SemiAnalysisAI/InferenceX",
+  "revision": "0f7a53fc64452798b31edd4c7ea97c7214197b46",
+  "spec": "video-generation/specs/h3-v2.yaml",
+  "base_set": "release-v2"
+ },
+ "model": {
+  "id": "MiniMaxAI/MiniMax-H3",
+  "revision": "42ed227ee7df40d41602854ae760620d6eb651fe"
+ },
+ "gpus": 2,
+ "server": {
+  "port": 30283,
+  "argv": [
+   "serve",
+   "--model-type",
+   "diffusion",
+   "--model-path",
+   "@SNAPSHOT@",
+   "--model-id",
+   "MiniMaxAI/MiniMax-H3",
+   "--revision",
+   "42ed227ee7df40d41602854ae760620d6eb651fe",
+   "--model-variant",
+   "fl2va",
+   "--num-gpus",
+   "2",
+   "--ulysses-degree",
+   "1",
+   "--tp-size",
+   "2",
+   "--encoder-parallel",
+   "auto",
+   "--warmup-resolutions",
+   "1344x768",
+   "--disable-conditioning-cache",
+   "--performance-mode",
+   "speed",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "30283",
+   "--enable-torch-compile",
+   "false",
+   "--dit-cpu-offload",
+   "false"
+  ],
+  "health_timeout_seconds": 1800,
+  "request_timeout_seconds": 900,
+  "stop_timeout_seconds": 120
+ },
+ "cases": [
+  "pottery-wheel",
+  "forest-deer",
+  "watch-turntable",
+  "window-portrait",
+  "horse-meadow"
+ ],
+ "sets": {
+  "main": "main",
+  "probes": [
+   "probe2",
+   "probe6"
+  ],
+  "near_reference": {
+   "probe2": "cal2-s010",
+   "probe6": "cal6-s010"
+  }
+ },
+ "thresholds": {
+  "mean_allowance_db": 2.0,
+  "audio_mean_allowance_db": 2.0,
+  "min_mean_psnr_db": 15.0,
+  "step_rate_tolerance": 0.03,
+  "fixed_time_tolerance_s": 0.5
+ },
+ "pins": {
+  "source_manifest_sha256": "43293f4e178dcacc8501f0b1bc5eadbe9947099175d36e449857ee47692a1937",
+  "client_manifest_sha256": "1c1aa47d67bef056ac87ab8ab08a66f98acd232f2e05f3fdb3398a2ec08ab546",
+  "assets_sha256": "4643159d58e5765444f3a5323b27ebc55c314fd05df165114703f9333687ebf5"
+ }
+}

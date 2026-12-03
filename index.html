@@ -753,7 +753,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <figure class="sheet ruled replay" id="replay" aria-label="Animated replay of an agent's 24-hour trace">
         <div class="replay-head">
           <div class="replay-title" id="rp-title"></div>
-          <div class="replay-score"><div class="big-row"><span class="big" id="rp-score">1.000×</span><span class="unit">speedup</span></div><div class="lbl" id="rp-clock">best verified · 00:00 into the run</div></div>
+          <div class="replay-score"><div class="big-row"><span class="big" id="rp-score">1.000×</span> <span class="unit"><span id="rp-gain" aria-hidden="true" hidden>↗ </span>speedup</span></div><div class="lbl" id="rp-clock">best verified · 00:00 into the run</div></div>
         </div>
         <canvas id="rp-canvas" aria-hidden="true"></canvas>
         <div class="ticker" id="rp-ticker" aria-live="off"></div>
@@ -1372,7 +1372,8 @@ resolve, tell me exactly what is needed.</pre>
       ["qwen3-asr-1.7b-dual-mode", "codex"],
     ].map(([t, a]) => runOf(t, a)).filter(Boolean);
     let idx = 0, t0 = performance.now(), visible = true, raf = 0;
-    const SWEEP = 15000, HOLD = 3000;
+    const SWEEP = 15000, HOLD = 3000, MAX_INTRO = 800;
+    let firstGain, introMs, sweepMs;
 
     const chips = $("#rp-chips");
     picks.forEach((r, i) => {
@@ -1383,6 +1384,10 @@ resolve, tell me exactly what is needed.</pre>
     });
     function sync() {
       const r = picks[idx], a = AGENTS[r.agent];
+      // Compress only the wait for the first verified gain. Later events keep their original pace.
+      firstGain = r.subs24.find(s => valid(s) && s.score > 1)?.t ?? 0;
+      introMs = Math.min(MAX_INTRO, firstGain / DAY * SWEEP);
+      sweepMs = introMs + (DAY - firstGain) / DAY * SWEEP;
       [...chips.children].forEach((c, i) => c.setAttribute("aria-pressed", String(i === idx)));
       $("#rp-title").innerHTML = `<b>${r.task}</b><br>${a.label} · ${a.harness} · ${r.effort} · ${a.gpu}`;
     }
@@ -1472,14 +1477,17 @@ resolve, tell me exactly what is needed.</pre>
 
     function frame(now, force) {
       if (!visible && !force) { raf = 0; return; }
-      let el = now - t0;
-      if (REDUCED) el = SWEEP;
-      if (el > SWEEP + HOLD) { idx = (idx + 1) % picks.length; t0 = now; sync(); el = 0; }
+      let el = REDUCED ? sweepMs : now - t0;
+      if (el > sweepMs + HOLD) { idx = (idx + 1) % picks.length; t0 = now; sync(); el = 0; }
       const r = picks[idx];
-      const play = Math.min(DAY, (el / SWEEP) * DAY);
+      let play = DAY;
+      if (el < introMs) play = firstGain * el / introMs;
+      else if (el < sweepMs) play = firstGain + (el - introMs) / SWEEP * DAY;
       const b = draw(r, play);
       $("#rp-score").textContent = fx(b);
-      $("#rp-score").style.color = r.bestT != null && b === r.best && play >= r.bestT ? css("--amber") : "";
+      const atBest = r.bestT != null && b === r.best && play >= r.bestT;
+      $("#rp-score").style.color = atBest ? css("--amber") : "";
+      $("#rp-gain").hidden = !(atBest && b > 1);
       $("#rp-clock").textContent = `best verified · ${hhmm(play)} into the run`;
       ticker(r, play, now);
       if (!REDUCED && visible) raf = requestAnimationFrame(frame);

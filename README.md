@@ -159,22 +159,28 @@ Replace `cosyvoice3-dual-mode` with any [task slug](#tasks) to run a different b
 
 <table>
   <tr>
-    <td align="center" width="14.29%"><a href="https://zhuofeng-li.github.io/"><strong>Zhuofeng Li</strong></a></td>
-    <td align="center" width="14.29%"><a href="https://github.com/db-ol"><strong>Aaron Tian</strong></a></td>
-    <td align="center" width="14.29%"><a href="https://yichenfeng.me/"><strong>Yichen Feng</strong></a></td>
-    <td align="center" width="14.29%"><a href="https://github.com/IsaacGHX"><strong>Haoxiang Zhang</strong></a></td>
-    <td align="center" width="14.29%"><a href="https://weikangda.github.io/kangda.github.io/"><strong>Kangda Wei</strong></a></td>
-    <td align="center" width="14.29%"><a href="https://github.com/simonucl"><strong>Simon Yu</strong></a></td>
-    <td align="center" width="14.29%"><a href="https://aclanthology.org/people/tianfu-fu/"><strong>Tianfu Fu</strong></a></td>
+    <td align="center"><a href="https://zhuofeng-li.github.io/"><strong>Zhuofeng Li</strong></a><br><a href="https://x.com/zhuofengli96475">@zhuofengli96475</a></td>
+    <td align="center"><a href="https://github.com/db-ol"><strong>Aaron Tian</strong></a><br><a href="https://x.com/AaronTian_CI">@AaronTian_CI</a></td>
+    <td align="center"><a href="https://yichenfeng.me/"><strong>Yichen Feng</strong></a><br><a href="https://x.com/YichenFeng_">@YichenFeng_</a></td>
+    <td align="center"><a href="https://github.com/IsaacGHX"><strong>Haoxiang Zhang</strong></a><br><a href="https://x.com/GhxIsaac">@GhxIsaac</a></td>
+    <td align="center"><a href="https://weikangda.github.io/kangda.github.io/"><strong>Kangda Wei</strong></a><br><a href="https://x.com/wei_kangda">@wei_kangda</a></td>
+    <td align="center"><a href="https://github.com/simonucl"><strong>Simon Yu</strong></a><br><a href="https://x.com/simon_ycl">@simon_ycl</a></td>
   </tr>
   <tr>
-    <td align="center" width="14.29%"><a href="https://wenhaochai.com/"><strong>Wenhao Chai</strong></a></td>
-    <td align="center" width="14.29%"><a href="https://fqjiang.work/"><strong>Fengqing Jiang</strong></a></td>
-    <td align="center" width="14.29%"><a href="https://davidhanx.github.io/"><strong>Xinyang Han</strong></a></td>
-    <td align="center" width="14.29%"><a href="https://caralinotes.com/"><strong>Cara Li</strong></a></td>
-    <td align="center" width="14.29%"><a href="https://vincentcaptain.github.io/"><strong>Shujia Liang</strong></a></td>
-    <td align="center" width="14.29%"><a href="https://yuetl9.github.io/"><strong>Yuetai Li</strong></a></td>
-    <td align="center" width="14.29%"><a href="https://github.com/zhaochenyang20"><strong>Chenyang Zhao</strong></a></td>
+    <td align="center"><a href="https://sicongjiang.com/"><strong>Sicong Jiang</strong></a><br><a href="https://x.com/SicongJiang25">@SicongJiang25</a></td>
+    <td align="center"><a href="https://wenhaochai.com/"><strong>Wenhao Chai</strong></a><br><a href="https://x.com/wenhaocha1">@wenhaocha1</a></td>
+    <td align="center"><a href="https://fqjiang.work/"><strong>Fengqing Jiang</strong></a><br><a href="https://x.com/fengqing_jiang">@fengqing_jiang</a></td>
+    <td align="center"><strong>Yixiong Chen</strong><br><a href="https://x.com/YixiongChen9175">@YixiongChen9175</a></td>
+    <td align="center"><a href="https://anie.me/"><strong>Allen Nie</strong></a><br><a href="https://x.com/allenainie">@allenainie</a></td>
+    <td align="center"><a href="https://aclanthology.org/people/tianfu-fu/"><strong>Tianfu Fu</strong></a><br><a href="https://x.com/TianfuF">@TianfuF</a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://yuz9yuz.github.io/"><strong>Yu Zhang</strong></a><br><a href="https://x.com/yuz9yuz">@yuz9yuz</a></td>
+    <td align="center"><a href="https://davidhanx.github.io/"><strong>Xinyang Han</strong></a><br><a href="https://x.com/David_Han66">@David_Han66</a></td>
+    <td align="center"><a href="https://caralinotes.com/"><strong>Cara Li</strong></a><br><a href="https://x.com/CaraLi72918">@CaraLi72918</a></td>
+    <td align="center"><a href="https://vincentcaptain.github.io/"><strong>Shujia Liang</strong></a><br><a href="https://x.com/nathan_sj_stem">@nathan_sj_stem</a></td>
+    <td align="center"><a href="https://yuetl9.github.io/"><strong>Yuetai Li</strong></a><br><a href="https://x.com/yuetai12575">@yuetai12575</a></td>
+    <td align="center"><a href="https://github.com/zhaochenyang20"><strong>Chenyang Zhao</strong></a><br><a href="https://x.com/GenAI_is_real">@GenAI_is_real</a></td>
   </tr>
 </table>
 
@@ -194,8 +200,9 @@ Please cite the code repository when using this benchmark.
 @software{li2026openrsiaiinfrabench,
   title  = {{OpenRSI-AI-Infra-Bench}},
   author = {Li, Zhuofeng and Tian, Aaron and Feng, Yichen and Zhang, Haoxiang and
-            Wei, Kangda and Yu, Simon and Fu, Tianfu and Chai, Wenhao and
-            Jiang, Fengqing and Han, Xinyang and Li, Cara and Liang, Shujia and
+            Wei, Kangda and Yu, Simon and Jiang, Sicong and Chai, Wenhao and
+            Jiang, Fengqing and Chen, Yixiong and Nie, Allen and Fu, Tianfu and
+            Zhang, Yu and Han, Xinyang and Li, Cara and Liang, Shujia and
             Li, Yuetai and Zhao, Chenyang},
   year   = {2026},
   url    = {https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench}

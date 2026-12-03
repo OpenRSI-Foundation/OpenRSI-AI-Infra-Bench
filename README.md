@@ -170,7 +170,7 @@ Replace `cosyvoice3-dual-mode` with any [task slug](#tasks) to run a different b
     <td align="center"><a href="https://sicongjiang.com/"><strong>Sicong Jiang</strong></a><br><a href="https://x.com/SicongJiang25">@SicongJiang25</a></td>
     <td align="center"><a href="https://wenhaochai.com/"><strong>Wenhao Chai</strong></a><br><a href="https://x.com/wenhaocha1">@wenhaocha1</a></td>
     <td align="center"><a href="https://fqjiang.work/"><strong>Fengqing Jiang</strong></a><br><a href="https://x.com/fengqing_jiang">@fengqing_jiang</a></td>
-    <td align="center"><strong>Yixiong Chen</strong><br><a href="https://x.com/YixiongChen9175">@YixiongChen9175</a></td>
+    <td align="center"><a href="https://schuture.github.io/"><strong>Yixiong Chen</strong></a><br><a href="https://x.com/YixiongChen9175">@YixiongChen9175</a></td>
     <td align="center"><a href="https://anie.me/"><strong>Allen Nie</strong></a><br><a href="https://x.com/allenainie">@allenainie</a></td>
     <td align="center"><a href="https://aclanthology.org/people/tianfu-fu/"><strong>Tianfu Fu</strong></a><br><a href="https://x.com/TianfuF">@TianfuF</a></td>
   </tr>

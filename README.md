@@ -175,11 +175,11 @@ Replace `cosyvoice3-dual-mode` with any [task slug](#tasks) to run a different b
     <td align="center"><a href="https://aclanthology.org/people/tianfu-fu/"><strong>Tianfu Fu</strong></a></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://yuz9yuz.github.io/"><strong>Yu Zhang</strong></a></td>
     <td align="center"><a href="https://davidhanx.github.io/"><strong>Xinyang Han</strong></a></td>
     <td align="center"><a href="https://caralinotes.com/"><strong>Cara Li</strong></a></td>
     <td align="center"><a href="https://vincentcaptain.github.io/"><strong>Shujia Liang</strong></a></td>
     <td align="center"><a href="https://yuetl9.github.io/"><strong>Yuetai Li</strong></a></td>
+    <td align="center"><a href="https://yuz9yuz.github.io/"><strong>Yu Zhang</strong></a></td>
     <td align="center"><a href="https://github.com/zhaochenyang20"><strong>Chenyang Zhao</strong></a></td>
   </tr>
 </table>
@@ -202,8 +202,8 @@ Please cite the code repository when using this benchmark.
   author = {Li, Zhuofeng and Tian, Aaron and Feng, Yichen and Zhang, Haoxiang and
             Wei, Kangda and Yu, Simon and Jiang, Sicong and Chai, Wenhao and
             Jiang, Fengqing and Chen, Yixiong and Nie, Allen and Fu, Tianfu and
-            Zhang, Yu and Han, Xinyang and Li, Cara and Liang, Shujia and
-            Li, Yuetai and Zhao, Chenyang},
+            Han, Xinyang and Li, Cara and Liang, Shujia and Li, Yuetai and
+            Zhang, Yu and Zhao, Chenyang},
   year   = {2026},
   url    = {https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench}
 }

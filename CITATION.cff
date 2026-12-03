@@ -27,8 +27,6 @@ authors:
     given-names: Allen
   - family-names: Fu
     given-names: Tianfu
-  - family-names: Zhang
-    given-names: Yu
   - family-names: Han
     given-names: Xinyang
   - family-names: Li
@@ -37,6 +35,8 @@ authors:
     given-names: Shujia
   - family-names: Li
     given-names: Yuetai
+  - family-names: Zhang
+    given-names: Yu
   - family-names: Zhao
     given-names: Chenyang
 date-released: 2026-11-18

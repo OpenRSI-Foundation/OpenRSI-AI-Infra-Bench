@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [How it works](../docs/how-it-works.md) · [Evaluation](../docs/evaluation.md) · [Running guide](../docs/running.md) · [Upstream results](../docs/upstream-results.md) · [24h results](../results/README.md)
 
-The suite contains **8 Harbor 1.4 tasks: 5 TTS and 3 ASR / diarization tasks**, covering 8 model checkpoints across 7 families. Every task evaluates streaming and non-streaming serving. Reference B₀ measurements use one NVIDIA H100 80GB HBM3 GPU. See the [running guide](../docs/running.md) for setup and [per-agent launch commands](../docs/running.md#5-run-a-coding-agent).
+The suite contains **9 Harbor 1.4 tasks: 5 TTS, 3 ASR / diarization and 1 video generation task**, covering 9 model checkpoints across 8 families. Every speech task evaluates streaming and non-streaming serving, and its reference B₀ measurements use one NVIDIA H100 80GB HBM3 GPU. The [video generation task](#video-generation) uses two. See the [running guide](../docs/running.md) for setup and [per-agent launch commands](../docs/running.md#5-run-a-coding-agent).
 
 | Task package | Model checkpoint | SGLang-Omni base commit |
 | :--- | :--- | :--- |
@@ -14,6 +14,14 @@ The suite contains **8 Harbor 1.4 tasks: 5 TTS and 3 ASR / diarization tasks**, 
 | [`qwen3-asr-1.7b-dual-mode`](./qwen3-asr-1.7b-dual-mode/) | [`Qwen3-ASR-1.7B`](https://huggingface.co/Qwen/Qwen3-ASR-1.7B) | [`eb7e97ed`](https://github.com/sgl-project/sglang-omni/tree/eb7e97ed9438ef4e4352656aec6170aeeb90966f) |
 | [`whisper-large-v3-dual-mode`](./whisper-large-v3-dual-mode/) | [`openai/whisper-large-v3`](https://huggingface.co/openai/whisper-large-v3) | [`eb7e97ed`](https://github.com/sgl-project/sglang-omni/tree/eb7e97ed9438ef4e4352656aec6170aeeb90966f) |
 | [`moss-transcribe-diarize-dual-mode`](./moss-transcribe-diarize-dual-mode/) | [`MOSS-Transcribe-Diarize`](https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize) | [`8220d220`](https://github.com/sgl-project/sglang-omni/tree/8220d220703cf8d8f5c5d9a2cde00b5ed13717b8) |
+
+### Video generation
+
+`minimax-h3-video` optimizes [SGLang](https://github.com/sgl-project/sglang) itself rather than SGLang-Omni: the latency of one 5-second clip with sound on two H100 GPUs. Its Judge measures the stock source in the same run, so it ships no precalibrated B₀, and it has no agent results yet.
+
+| Task package | Model checkpoint | SGLang base commit |
+| :--- | :--- | :--- |
+| [`minimax-h3-video`](./minimax-h3-video/) | [`MiniMax-H3`](https://huggingface.co/MiniMaxAI/MiniMax-H3) | [`297e54fd`](https://github.com/sgl-project/sglang/tree/297e54fd105e974cdf401e5b4d20253a22c16f90) |
 
 Each package includes pinned source, model assets and dependencies, the agent's instructions, and an isolated evaluator. See its README for workload details and reference throughput.
 

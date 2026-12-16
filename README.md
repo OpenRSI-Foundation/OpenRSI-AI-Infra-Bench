@@ -95,7 +95,7 @@ All six agents are ranked by their geometric mean across all 8 tasks, taking eac
 
 OpenRSI-AI-Infra-Bench targets omni model serving optimization in **SGLang-Omni**: improve both streaming and non-streaming throughput without degrading quality, latency, or streaming continuity. Its **8 tasks across 7 model families** cover core speech models for text-to-speech, recognition, and diarization. Each task is **self-contained and ready to run**, with pinned code, dependencies, model assets, and evaluators, plus reference throughput and GPU calibration instructions. See the [running guide](docs/running.md) for setup and [per-agent launch commands](docs/running.md#5-run-a-coding-agent).
 
-| Task package | Model checkpoint | SGLang-Omni base commit |
+| Task package | Model checkpoint | Base commit (SGLang-Omni unless noted) |
 | :--- | :--- | :--- |
 | [`cosyvoice3-dual-mode`](tasks/cosyvoice3-dual-mode/) | [`Fun-CosyVoice3-0.5B-2512`](https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512) | [`15235430`](https://github.com/sgl-project/sglang-omni/tree/1523543056bf334bc2f4d69db23aad0a002cedf2) |
 | [`moss-tts-v1.5-dual-mode`](tasks/moss-tts-v1.5-dual-mode/) | [`MOSS-TTS-v1.5`](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5) | [`cb75ab40`](https://github.com/sgl-project/sglang-omni/tree/cb75ab409669a6ab672fa42421b41b11af2fe263) |
@@ -105,6 +105,9 @@ OpenRSI-AI-Infra-Bench targets omni model serving optimization in **SGLang-Omni*
 | [`qwen3-asr-1.7b-dual-mode`](tasks/qwen3-asr-1.7b-dual-mode/) | [`Qwen3-ASR-1.7B`](https://huggingface.co/Qwen/Qwen3-ASR-1.7B) | [`eb7e97ed`](https://github.com/sgl-project/sglang-omni/tree/eb7e97ed9438ef4e4352656aec6170aeeb90966f) |
 | [`whisper-large-v3-dual-mode`](tasks/whisper-large-v3-dual-mode/) | [`openai/whisper-large-v3`](https://huggingface.co/openai/whisper-large-v3) | [`eb7e97ed`](https://github.com/sgl-project/sglang-omni/tree/eb7e97ed9438ef4e4352656aec6170aeeb90966f) |
 | [`moss-transcribe-diarize-dual-mode`](tasks/moss-transcribe-diarize-dual-mode/) | [`MOSS-Transcribe-Diarize`](https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize) | [`8220d220`](https://github.com/sgl-project/sglang-omni/tree/8220d220703cf8d8f5c5d9a2cde00b5ed13717b8) |
+| [`unlimited-ocr-2-dual-mode`](tasks/unlimited-ocr-2-dual-mode/) | [`Unlimited-OCR-2`](https://huggingface.co/baidu/Unlimited-OCR-2) | [`168f85b3`](https://github.com/sgl-project/sglang/tree/168f85b3a1d85935da845cef2dd7fdd777329db1) (SGLang) |
+
+The document OCR task `unlimited-ocr-2-dual-mode` is a ninth task on mainline SGLang. It has no agent runs yet, so the leaderboard covers the 8 speech tasks.
 
 <p align="center">
   <picture>

@@ -1,0 +1,5 @@
+{
+  "python/sglang/srt/configs/unlimited_ocr.py": ["_V2_MAX_CROPS", "dynamic_preprocess", "format_messages_v2"],
+  "python/sglang/srt/multimodal/processors/unlimited_ocr.py": ["_IMAGE_MODE_PRESETS", "_DEFAULT_MODE"],
+  "python/sglang/srt/multimodal/processors/unlimited_ocr_v2.py": ["_CROP_MODE_ALIAS", "_resolve_mode_v2"]
+}

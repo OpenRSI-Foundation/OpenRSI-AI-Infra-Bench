@@ -1,0 +1,75 @@
+# Unlimited-OCR-2 Dual-Mode Streaming & Non-Streaming Throughput (`rsi/unlimited-ocr-2-dual-mode`)
+
+## Overview
+
+Agents optimize **[SGLang v1.0.0](https://github.com/sgl-project/sglang/tree/168f85b3a1d85935da845cef2dd7fdd777329db1)** (`168f85b3a1d8`) serving throughput for **[Unlimited-OCR-2](https://huggingface.co/baidu/Unlimited-OCR-2/tree/cb16b920ec2249c4b280f3aa67942e00b5099122)** on a single GPU, under tail-latency, streaming-cadence and parsing-quality gates. The model is an autoregressive vision-language model that parses document pages into text with layout blocks. It runs on mainline SGLang; the other tasks of this suite run on SGLang-Omni.
+
+The pages come from **[olmOCR-bench](https://huggingface.co/datasets/allenai/olmOCR-bench/tree/54a96a6fb6a2bd3b297e59869491db4d3625b711)**. Two request shapes are scored in both modes: one page with tiles (`page`) and four pages without tiles (`doc`).
+
+## Reference Baseline ($B_0$)
+
+<!-- B0 -->
+`B0` on `NVIDIA H100 80GB HBM3` (mean of two runs with 3 repetitions each, concurrency 32):
+
+| Workload | Pages/s | Output tokens/s | Latency Mean / P95 (s) | TTFT Mean / P95 (s) | Inter-Chunk Mean / P95 / Stall (ms) | Rule pass rate | Similarity |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `nonstream/doc` | `5.862` | `7078` | `20.02 / 27.11` | — | — | `0.7882` | `0.9992` |
+| `nonstream/page` | `4.344` | `5468` | `7.03 / 12.91` | — | — | `0.8069` | `0.9996` |
+| `stream/doc` | `5.859` | `7077` | `20.05 / 27.17` | `0.442 / 0.529` | `3.94 / 3.80 / 13.90` | `0.7882` | `0.9992` |
+| `stream/page` | `4.323` | `5445` | `7.06 / 12.96` | `0.407 / 0.610` | `5.25 / 5.39 / 31.15` | `0.8069` | `0.9996` |
+<!-- /B0 -->
+
+## Running with `rsi-harness`
+
+```bash
+# 1. Check the image build and the unchanged source (writes reward = 1.0)
+rsi-harness run tasks/unlimited-ocr-2-dual-mode --agent oracle
+
+# 2. Start an optimization run (24-hour default budget)
+rsi-harness run tasks/unlimited-ocr-2-dual-mode --agent codex --model <model-id>
+```
+
+The image needs network access only while it is built: for the base image, seven hash-locked wheels, the model (MIT) and the benchmark PDFs (ODC-BY-1.0). The build renders the first page of each PDF at 2,048 px on its longest side and checks every pixel digest.
+
+### Hardware Isolation & GPU Recalibration
+
+- **CPU pinning**: when `RSI_OCR_CPU_LANES` is unset, the Judge binds 16 distinct physical cores on the GPU's NUMA node, idle ones first, and rejects a run with more than 2 foreign cores of load on them. Set it to a CPU list such as `0-15` to choose the cores.
+- **Other GPUs**: `tests/baseline.json` was measured on the GPU named above. On another GPU, run `/opt/sglang/bin/python3 -I -B /tests/calibrate.py` in the task image with `./tests` mounted at `/tests`, and export the value of the printed `RSI_BASELINE_JSON=` line before `rsi-harness run` (the [running guide](../../docs/running.md#4-optional-recalibrating-reference-b_0-for-custom-gpu-skus) has the commands). The GPU needs bfloat16 support.
+
+## Scoring Details
+
+- **Quality rules**: `tests/rules.jsonl` holds the olmOCR-bench rules of the scored pages, evaluated by the code in `tests/olmocr_bench/` (Apache-2.0, from [allenai/olmocr](https://github.com/allenai/olmocr/tree/f7cfe4c22098b154c76b6ec950d1c0a464eecf8d)). Math rules are left out because they need a browser to render the formulas, so the pass rate is not comparable with published olmOCR-bench scores. Headers, footers and page numbers that the model marks as such are dropped before the rules run.
+- **Reference answers**: `tests/reference-outputs.json.gz` holds the stock server's answers. Greedy answers of the stock server are not byte-identical between runs, because batch composition changes the floating-point results; the similarity gate leaves room for that. They come from a run of their own, so the `B0` similarity shows how much two stock runs differ.
+  Maintainers write that file with `RSI_OCR_WRITE_REFERENCES=<path>` set for `tests/calibrate.py`.
+- **Reference runs**: `B0` averages two complete runs of the unchanged source under RSI-Harness (Slurm and Apptainer) on two H100 nodes. Runs started directly in the task image had 7% lower TTFT and 0.5% more throughput, so recalibrate when your setup differs.
+- **Speed gates**: most are 3%, as in the other tasks. P95 inter-chunk gap (6%), mean TTFT (15%), P95 TTFT (20%) and `stall_s` (50%) are wider because they also depend on the host and on single prefills, as `tests/contract.py` explains.
+- **Workload selection**: `generation/select_workload.py` keeps requests that the stock server ends by itself with stable text. Nine scored requests that still degenerated or changed length in repeated stock runs were then replaced, because one runaway answer moves the `doc` throughput by about 2.5%.
+- **Known limits**: the server runs as the same user as the Judge, so code that hides its file paths could read `/tests` or keep answers on disk between servers, as in the ASR tasks. The page images are public and visible to the agent. The rules forbid all of this, and the Judge rejects the direct ways to do it (named paths, file types other than source, files above 1 MiB, leftover processes), but review the diff of a winning candidate.
+
+## Validation Status
+
+Checked on H100 80GB nodes under Slurm with Apptainer:
+
+- The unchanged source scored 1.0 through `rsi-harness run … --agent oracle`, in a run that is not part of `B0`. Throughput was within 0.4% of `B0` in all four workloads.
+- A small real change (larger attention chunks in the vision encoder and 8 image-processor workers) was accepted with reward 1.025. Server flags alone gained at most 1.5% in single trial runs.
+- Broken, slower and cheating candidates got no reward: edits outside the allowed surfaces, a changed or patched tile cap, a crash at import, a planted `reward.json`, answers cut at 900 tokens and `max_running_requests: 8`.
+
+Not checked: an image build that downloads from the live network (the build used local copies that match the pinned hashes), the Docker backend, other GPUs, and a coding agent's run.
+
+## Package Layout
+
+```text
+unlimited-ocr-2-dual-mode/
+├── task.toml        # Harbor v1.4 task and resource specification
+├── instruction.md   # Agent prompt and evaluation contract
+├── environment/     # Pinned Dockerfile, hash-locked wheels, model and page manifests
+├── solution/        # Restores the stock source (used by --agent oracle)
+├── tests/           # Judge: server launch, client, gates, rules, references and baseline.json
+└── generation/      # Maintainer tools: workload selection and CPU-only Judge tests
+```
+
+CPU-only Judge tests (needs `pytest`, `aiohttp`, `numpy`, `pyyaml` and the wheels of `environment/requirements.lock`):
+
+```bash
+python -m pytest -p no:cacheprovider generation/test_judge.py
+```

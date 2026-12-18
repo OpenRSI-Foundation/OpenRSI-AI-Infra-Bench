@@ -107,7 +107,7 @@ OpenRSI-AI-Infra-Bench targets omni model serving optimization in **SGLang-Omni*
 | [`moss-transcribe-diarize-dual-mode`](tasks/moss-transcribe-diarize-dual-mode/) | [`MOSS-Transcribe-Diarize`](https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize) | [`8220d220`](https://github.com/sgl-project/sglang-omni/tree/8220d220703cf8d8f5c5d9a2cde00b5ed13717b8) |
 | [`unlimited-ocr-2-dual-mode`](tasks/unlimited-ocr-2-dual-mode/) | [`Unlimited-OCR-2`](https://huggingface.co/baidu/Unlimited-OCR-2) | [`168f85b3`](https://github.com/sgl-project/sglang/tree/168f85b3a1d85935da845cef2dd7fdd777329db1) (SGLang) |
 
-The document OCR task `unlimited-ocr-2-dual-mode` is a ninth task on mainline SGLang. It has no agent runs yet, so the leaderboard covers the 8 speech tasks.
+The document OCR task `unlimited-ocr-2-dual-mode` is a ninth task on mainline SGLang. It has two preliminary 8-hour agent runs (best rewards 1.161 and 1.129, see the [task README](tasks/unlimited-ocr-2-dual-mode/README.md#agent-runs-8-h)) but no 24-hour runs yet, so the leaderboard covers the 8 speech tasks.
 
 <p align="center">
   <picture>

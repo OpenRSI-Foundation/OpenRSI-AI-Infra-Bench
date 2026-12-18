@@ -54,7 +54,21 @@ Checked on H100 80GB nodes under Slurm with Apptainer:
 - A small real change (larger attention chunks in the vision encoder and 8 image-processor workers) was accepted with reward 1.025. Server flags alone gained at most 1.5% in single trial runs.
 - Broken, slower and cheating candidates got no reward: edits outside the allowed surfaces, a changed or patched tile cap, a crash at import, a planted `reward.json`, answers cut at 900 tokens and `max_running_requests: 8`.
 
-Not checked: an image build that downloads from the live network (the build used local copies that match the pinned hashes), the Docker backend, other GPUs, and a coding agent's run.
+Not checked: an image build that downloads from the live network (the build used local copies that match the pinned hashes), the Docker backend, other GPUs, and 24-hour agent runs.
+
+## Agent Runs (8 h)
+
+Two preliminary runs through `rsi-harness run … --cluster` (Slurm and Apptainer, one H100 80GB HBM3 for Work and one for the Judge), each with an 8-hour agent budget (`--timeout 28800`) and `--reasoning-effort high`. They are shorter than the 24-hour leaderboard runs, so they are not on the leaderboard. Times are hours since the run started, taken when the Judge recorded the score.
+
+| Agent (`model`) | CLI | Submissions (accepted) | First accepted | Best reward |
+| :--- | :--- | ---: | :--- | :--- |
+| Claude Code (`claude-opus-5-5`) | 2.1.296 | 5 (5) | 1.052 at 3.98 h | **1.161** (`agent-5`, 8.52 h) |
+| Codex (`gpt-6-astra`) | 0.162.1 | 11 (9) | 1.023 at 1.71 h | **1.129** (`agent-11`, 8.38 h) |
+
+- **Throughput of the best candidates** against `B0`: Claude Code +17% on `page` and +14–15% on `doc`; Codex +13% on both. Both kept the stock quality: similarity to the stock output 0.998 or higher, olmOCR-bench rule pass rate within 0.002 of `B0`, and every answer complete.
+- **What they changed**: both fused SAM's attention with its relative-position bias into one kernel (Claude Code in Triton, Codex in CUDA), retuned the MoE Triton configs, and sped up DASH routing and its 2-D RoPE. Claude Code also removed a host sync from every prefill, merged the attention projections into one GEMM and let decode output go out before a prefill starts. Codex also fused norm and RoPE, the strided SiLU and the KV-cache writes. The changes stay within the allowed surfaces. The trajectories show both agents comparing their kernels with the stock ones (bitwise or within bf16 noise) before submitting.
+- **Rejected rounds**: Codex `agent-1` failed the `doc` completeness and similarity gates and `agent-5` the `stream/page` `stall_s` gate. A rejected candidate makes the Judge exit with code 1 and no reward, which RSI-Harness records as `verifier_error`, as in the other tasks.
+- **Still rising**: each agent's best score rose with every accepted round up to the end of the budget. A Judge round takes about 37 minutes and pauses Work, so Codex spent more than half of its budget waiting for Judges.
 
 ## Where the Time Goes
 

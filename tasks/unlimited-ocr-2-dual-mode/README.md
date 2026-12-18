@@ -56,6 +56,22 @@ Checked on H100 80GB nodes under Slurm with Apptainer:
 
 Not checked: an image build that downloads from the live network (the build used local copies that match the pinned hashes), the Docker backend, other GPUs, and a coding agent's run.
 
+## Where the Time Goes
+
+GPU time of the unchanged server in one scored pass of each kind, from Nsight Systems on an H100 (stream mode; the trace slowed `page` by about 6% and `doc` by 2%):
+
+| Pass | Decode (CUDA graphs) | Vision encoder | LM prefill | GPU idle |
+| :--- | ---: | ---: | ---: | ---: |
+| `page` (93.4 s) | 59.5 s (64%) | 16.3 s (17%) | 5.2 s (6%) | 11.9 s (13%) |
+| `doc` (66.3 s) | 57.0 s (86%) | 4.2 s (6%) | 1.6 s (2%) | 3.3 s (5%) |
+
+- Decode runs at about 28 requests per step and takes 3.4–3.6 ms per step at 32 requests. Reading the weights the step needs takes about 1.6–1.8 ms at the H100's memory bandwidth. Half of the step is the MoE layers, within about 1.3× of their own memory bound; the rest is sparse attention and many small kernels.
+- Each page is prefilled on its own while the other requests wait. Almost all idle time comes right after these prefills, so the prefill path (vision, LM prefill and the idle time around them) is about 35% of a `page` pass. The vision time is mostly SAM's attention with a relative-position bias, which runs on a generic kernel.
+- After the last request is sent, the pass waits for the slowest ones: 7 s in `page` and 15 s in `doc`. The client's fixed concurrency sets this; faster small-batch decode shortens it.
+- Speculative decoding is rejected for this model in `srt/arg_groups`, which is outside the allowed surfaces, and the checkpoint has no MTP weights.
+
+Our estimate from these numbers: hiding the prefill path and fusing decode's small kernels gives roughly 1.3×; the decode memory bound and a fully hidden prefill put the ceiling near 2×.
+
 ## Package Layout
 
 ```text

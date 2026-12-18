@@ -919,8 +919,8 @@
       "mode": "100755"
     },
     "tasks/unlimited-ocr-2-dual-mode/README.md": {
-      "sha256": "693719806fc7b7da994cfc576e37fe1eaa6fb400d749025099f5816da6c5e50a",
-      "bytes": 6863,
+      "sha256": "858b045495cc6ecbb4cb98c0f8337e92507d7d58d07e81b6414bb3d3d2f0cd75",
+      "bytes": 8488,
       "mode": "100644"
     },
     "tasks/unlimited-ocr-2-dual-mode/environment/Dockerfile": {

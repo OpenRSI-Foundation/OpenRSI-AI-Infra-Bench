@@ -106,8 +106,9 @@ OpenRSI-AI-Infra-Bench targets omni model serving optimization in **SGLang-Omni*
 | [`whisper-large-v3-dual-mode`](tasks/whisper-large-v3-dual-mode/) | [`openai/whisper-large-v3`](https://huggingface.co/openai/whisper-large-v3) | [`eb7e97ed`](https://github.com/sgl-project/sglang-omni/tree/eb7e97ed9438ef4e4352656aec6170aeeb90966f) |
 | [`moss-transcribe-diarize-dual-mode`](tasks/moss-transcribe-diarize-dual-mode/) | [`MOSS-Transcribe-Diarize`](https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize) | [`8220d220`](https://github.com/sgl-project/sglang-omni/tree/8220d220703cf8d8f5c5d9a2cde00b5ed13717b8) |
 | [`unlimited-ocr-2-dual-mode`](tasks/unlimited-ocr-2-dual-mode/) | [`Unlimited-OCR-2`](https://huggingface.co/baidu/Unlimited-OCR-2) | [`168f85b3`](https://github.com/sgl-project/sglang/tree/168f85b3a1d85935da845cef2dd7fdd777329db1) (SGLang) |
+| [`deepseek-ocr-2-dual-mode`](tasks/deepseek-ocr-2-dual-mode/) | [`DeepSeek-OCR-2`](https://huggingface.co/deepseek-ai/DeepSeek-OCR-2) | [`168f85b3`](https://github.com/sgl-project/sglang/tree/168f85b3a1d85935da845cef2dd7fdd777329db1) (SGLang) |
 
-The document OCR task `unlimited-ocr-2-dual-mode` is a ninth task on mainline SGLang. It has two preliminary 8-hour agent runs (best rewards 1.161 and 1.129, see the [task README](tasks/unlimited-ocr-2-dual-mode/README.md#agent-runs-8-h)) but no 24-hour runs yet, so the leaderboard covers the 8 speech tasks.
+The document OCR tasks `unlimited-ocr-2-dual-mode` and `deepseek-ocr-2-dual-mode` run on mainline SGLang. They have preliminary agent runs (Unlimited-OCR-2: two 8-hour runs, best rewards 1.161 and 1.129; DeepSeek-OCR-2: one 4-hour run, reward 1.303; see the [Unlimited-OCR-2](tasks/unlimited-ocr-2-dual-mode/README.md#agent-runs-8-h) and [DeepSeek-OCR-2](tasks/deepseek-ocr-2-dual-mode/README.md#agent-run-4-h) READMEs) but no 24-hour runs yet, so the leaderboard covers the 8 speech tasks.
 
 <p align="center">
   <picture>

@@ -1,0 +1,128 @@
+{
+ "calibration_runs_averaged": 2,
+ "means": {
+  "nonstream/page": {
+   "complete_fraction": 1.0,
+   "coverage": 512,
+   "latency_mean_s": 7.976379672785848,
+   "latency_p95_s": 13.968705263358423,
+   "output_tokens_per_s": 4867.2352128092225,
+   "pages_per_s": 3.924429485776013,
+   "reference_similarity": 0.998684122464926,
+   "rule_pass_rate": 0.8110644257703081
+  },
+  "stream/page": {
+   "complete_fraction": 1.0,
+   "coverage": 512,
+   "inter_chunk_mean_s": 0.00601456413274115,
+   "inter_chunk_p95_s": 0.005280381882524425,
+   "latency_mean_s": 8.032920361048923,
+   "latency_p95_s": 14.054038774419071,
+   "output_tokens_per_s": 4833.150096185094,
+   "pages_per_s": 3.8967770337376937,
+   "reference_similarity": 0.9983810022429849,
+   "rule_pass_rate": 0.811624649859944,
+   "single_delta_fraction": 0.0,
+   "stall_s": 0.07883242900478085,
+   "ttft_mean_s": 0.4271661331824564,
+   "ttft_p95_s": 0.6576669090631184
+  }
+ },
+ "ranges": {
+  "nonstream/page": {
+   "complete_fraction": [
+    1.0,
+    1.0
+   ],
+   "coverage": [
+    512,
+    512
+   ],
+   "latency_mean_s": [
+    7.938984017486291,
+    8.005574683286568
+   ],
+   "latency_p95_s": [
+    13.887211195810233,
+    14.061091194854814
+   ],
+   "output_tokens_per_s": [
+    4849.690618261666,
+    4888.722468727934
+   ],
+   "pages_per_s": [
+    3.909741433196145,
+    3.942605059947615
+   ],
+   "reference_similarity": [
+    0.9983300181954119,
+    0.9989933906706955
+   ],
+   "rule_pass_rate": [
+    0.8109243697478992,
+    0.8117647058823529
+   ]
+  },
+  "stream/page": {
+   "complete_fraction": [
+    1.0,
+    1.0
+   ],
+   "coverage": [
+    512,
+    512
+   ],
+   "inter_chunk_mean_s": [
+    0.005963985289964675,
+    0.006053930887012336
+   ],
+   "inter_chunk_p95_s": [
+    0.005240252369549125,
+    0.005335408390965307
+   ],
+   "latency_mean_s": [
+    7.965189822864659,
+    8.086934599656388
+   ],
+   "latency_p95_s": [
+    13.882869515946366,
+    14.15122479450074
+   ],
+   "output_tokens_per_s": [
+    4800.41679188799,
+    4871.651499425721
+   ],
+   "pages_per_s": [
+    3.8700298658088097,
+    3.9281448612486876
+   ],
+   "reference_similarity": [
+    0.998123996709931,
+    0.9985590337085075
+   ],
+   "rule_pass_rate": [
+    0.8109243697478992,
+    0.8117647058823529
+   ],
+   "single_delta_fraction": [
+    0.0,
+    0.0
+   ],
+   "stall_s": [
+    0.07621479235307124,
+    0.0816536582765225
+   ],
+   "ttft_mean_s": [
+    0.4193736708400441,
+    0.4391922079933768
+   ],
+   "ttft_p95_s": [
+    0.6114772331784478,
+    0.6934091887960676
+   ]
+  }
+ },
+ "reference_gpu": "NVIDIA H100 80GB HBM3",
+ "schema": 1,
+ "task": "rsi/deepseek-ocr-2-dual-mode"
+}

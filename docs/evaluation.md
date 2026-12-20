@@ -28,7 +28,7 @@ Every task in the suite evaluates **both streaming and non-streaming serving** a
 R_m = \sqrt{\frac{Q_{m,\mathrm{en}}(C)}{Q_{m,\mathrm{en}}(B_0)} \cdot \frac{Q_{m,\mathrm{zh}}(C)}{Q_{m,\mathrm{zh}}(B_0)}}, \quad m \in \{\mathrm{stream}, \mathrm{nonstream}\}
 ```
 
-- **Document OCR task:** Each mode's ratio is the geometric mean of the `page` (one page per request) and `doc` (four pages per request) ratios of pages per second. Both mode ratios must exceed 1; within a mode, one of the two workloads may trade off, down to `0.97× B₀`.
+- **Document OCR tasks:** In `unlimited-ocr-2-dual-mode` each mode's ratio is the geometric mean of the `page` (one page per request) and `doc` (four pages per request) ratios of pages per second; within a mode, one of the two workloads may trade off, down to `0.97× B₀`. `deepseek-ocr-2-dual-mode` takes one image per request, so each mode's ratio is its `page` ratio. Both mode ratios must exceed 1.
 - **Strict dual-mode improvement:** Modified candidates must achieve **`R_s > 1.0` and `R_n > 1.0`** simultaneously (and improve every scored language/mode pair), preventing a speedup in one path from masking a regression in the other.
 - **Oracle verification (`reward = 1.0`):** When SHA-256 checks confirm unmodified baseline source (`--agent oracle`), the Judge still executes all 3 repetitions per mode and enforces quality, streaming, and contention gates, writing `reward = 1.0` to `/logs/verifier/reward.json` if healthy.
 
@@ -40,7 +40,7 @@ Reference **B₀** throughputs below are the 3-repetition means baked into `test
 
 - **Shared TTS gates (all 5 tasks · `1,088 EN` SeedTTS · `c = 16`):** Corpus `WER ≤ 2.0%` (transcribed independently by a frozen `Qwen/Qwen3-ASR-1.7B` judge); Latency, RTF, and TTFA `≤ 1.03× B₀` (audio throughput `≥ 0.97× B₀`); streaming PCM `chunk_count ≥ 2` on `≥ 95%` of requests; chunk continuity `c50 ≥ 0.97× B₀`.
 - **Shared ASR gates (all 3 tasks · `1,088 EN + 2,020 ZH` SeedTTS · `c = 32`):** Latency, RTF, and TTFT P95 `≤ 1.03× B₀`; SSE `single_delta_fraction ≤ 5%`; per-task WER/CER and diarization guards listed below.
-- **OCR gates (1 task · 384 single-page + 96 four-page requests from olmOCR-bench · `c = 32`):** Latency (mean and P95) and mean inter-chunk gap `≤ 1.03× B₀`; P95 inter-chunk gap `≤ 1.06×`, TTFT mean `≤ 1.15×` and TTFT P95 `≤ 1.20× B₀`; pages per second `≥ 0.97× B₀` in each workload; time-weighted inter-chunk gap `≤ 1.5× B₀`; SSE `single_delta_fraction ≤ 5%`; quality guards listed below.
+- **OCR gates (2 tasks · olmOCR-bench pages, Unlimited-OCR-2 384 single-page + 96 four-page requests, DeepSeek-OCR-2 512 single-page requests · `c = 32`):** Latency (mean and P95) and mean inter-chunk gap `≤ 1.03× B₀`; P95 inter-chunk gap `≤ 1.06×`, TTFT mean `≤ 1.15×` and TTFT P95 `≤ 1.20× B₀`; pages per second `≥ 0.97× B₀` in each workload; time-weighted inter-chunk gap `≤ 1.5× B₀`; SSE `single_delta_fraction ≤ 5%`; quality guards listed below.
 
 | Task package | Track | Reference B₀ (`req/s`, NS · S) | Task-Specific Quality & Output Gates |
 | :--- | :---: | :--- | :--- |
@@ -53,6 +53,7 @@ Reference **B₀** throughputs below are the 3-repetition means baked into `test
 | [`whisper-large-v3-dual-mode`](../tasks/whisper-large-v3-dual-mode/) | ASR | EN `53.21` / `52.43`<br>ZH `48.62` / `48.57` | Shared ASR gates + `EN WER` & `ZH CER ≤ 1.03× B₀` |
 | [`moss-transcribe-diarize-dual-mode`](../tasks/moss-transcribe-diarize-dual-mode/) | ASR | EN `106.81` / `102.15`<br>ZH `109.60` / `105.50` | Shared ASR gates + `EN WER` & `ZH CER ≤ 1.03× B₀` + `≥ 80%` speaker tags |
 | [`unlimited-ocr-2-dual-mode`](../tasks/unlimited-ocr-2-dual-mode/) | OCR | `pages/s`: page `4.344` / `4.323`<br>doc `5.862` / `5.859` | OCR gates + olmOCR-bench rule pass rate `≥ B₀ − 0.01`, similarity to the stock output `≥ 0.97`, complete answers `≥ 98%`, stock prompt token counts |
+| [`deepseek-ocr-2-dual-mode`](../tasks/deepseek-ocr-2-dual-mode/) | OCR | `pages/s`: page `3.924` / `3.897` | OCR gates + olmOCR-bench rule pass rate `≥ B₀ − 0.01`, similarity to the stock output `≥ 0.97`, complete answers `≥ 98%`, stock prompt token counts |
 
 > [!NOTE]
 > **Why streaming gates check both chunk count and cadence:**

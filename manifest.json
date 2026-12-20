@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
   "repository": "OpenRSI-Foundation/OpenRSI-AI-Infra-Bench",
-  "task_count": 9,
+  "task_count": 10,
   "files": {
     "tasks/cosyvoice3-dual-mode/README.md": {
       "sha256": "f7bfb6988437fd25162af195f91f37ed1d6cbe9a6b01ac33df7a7fb9a5151692",
@@ -127,6 +127,176 @@
       "sha256": "86d1d5846141a5369c7c87a6e52e6c84e957f0b2620227e7ac5a2cceb575638f",
       "bytes": 98,
       "mode": "100755"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/README.md": {
+      "sha256": "df6178140794a79d7d3048cae998d7b0bcf534a7df91a905386b48b27fa51e8f",
+      "bytes": 9645,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/environment/Dockerfile": {
+      "sha256": "0b796b9f0567136bff4d7d95cb430afb31bdbfe8cfd649b9faac8773ada2f22d",
+      "bytes": 902,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/environment/candidate.yaml": {
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "bytes": 3,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/environment/data-manifest.json": {
+      "sha256": "14eae7d11284c9501858fc0e516e05ea85ad0225a9bcc1c36d647671a722f558",
+      "bytes": 318404,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/environment/docker-compose.yaml": {
+      "sha256": "5220096c03c448049ef1c3869261287ba87f6ef9ce5f1f4d9699f1872090ea6d",
+      "bytes": 77,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/environment/model-manifest.json": {
+      "sha256": "2ac5c2d92e34149f54d875c5e1adeb9bb06fd64cc1ff3af16dffbe7e16c64f61",
+      "bytes": 1514,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/environment/prepare.py": {
+      "sha256": "5fa10e69cc6453cda7058b67beaa0205ea350524f6bede283e43f2aefc1bf951",
+      "bytes": 4520,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/environment/requirements.lock": {
+      "sha256": "7ce5e3ea308b8c9b5c165b937b37aa34105bba1b544cc6ba64611781fd485617",
+      "bytes": 16115,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/environment/restore.py": {
+      "sha256": "42f6d3e6a41212233b612dce51489a3d8a470ec5534f0bdb9519500aa420f602",
+      "bytes": 707,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/environment/surfaces.json": {
+      "sha256": "9c0d4385777acb26923b2ebb32bf694bef41a0b370733f5d05eb78a20cfbfbc9",
+      "bytes": 556,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/generation/select_workload.py": {
+      "sha256": "5673886f405df3f4a90ec160781a2cae430b0462fdd95861c14a5047c7567ed5",
+      "bytes": 4408,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/generation/test_judge.py": {
+      "sha256": "81beecb56b1e3493d038693a3068017e189cab01043fe996a1d147465c858abe",
+      "bytes": 30968,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/instruction.md": {
+      "sha256": "cbd3134e5389d265df5ce11595422d559bc2b5ee6674506bd640fbba95471dd2",
+      "bytes": 8312,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/solution/solve.sh": {
+      "sha256": "2af8675d4f4e9e105aeb1eb3842a80681d51ad5a460d55725d41160a5a3e2f8d",
+      "bytes": 165,
+      "mode": "100755"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/task.toml": {
+      "sha256": "8cc248deda29abca25c4c8b156ced2fb0ca978064aaaa8eaca3cd65ba71a6140",
+      "bytes": 1910,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/tests/baseline.json": {
+      "sha256": "b9e7173a296b52c4bedaa1acadc31e03273bb871f7cc82384a83d1181179ac70",
+      "bytes": 2622,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/tests/calibrate.py": {
+      "sha256": "3f14f7de4239892977a55946de576cf69290b729c6e1119c9513796387b5860e",
+      "bytes": 202,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/tests/client.py": {
+      "sha256": "4f85db13581df117f09bda7a4814d3cd6b104f28fbd4d7f2736be7dcc3a6ddaf",
+      "bytes": 8608,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/tests/contract.py": {
+      "sha256": "e41874827ea8c4c8d3a9646871bb9d4ff4e9d62aae508b6751b3a5c20ef45396",
+      "bytes": 6944,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/tests/errors.py": {
+      "sha256": "cfa669348701a4c52cac7da317b80571f12112ef2e698001189e7ed297adc8c4",
+      "bytes": 1571,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/tests/evaluate.py": {
+      "sha256": "2885e8f152f0881cdcbda088474466347364336c55a14f670bcf1bb5f0e97d8f",
+      "bytes": 13254,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/tests/gates.py": {
+      "sha256": "ceb75fd48902f9a21794faece8722c69d9df1aaae0f139d51f2ee44e6ec6c8f0",
+      "bytes": 10307,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/tests/hardware.py": {
+      "sha256": "26d0abbbab9097efb571b528a7974da55bbca56a269cbd153dd522fc79106d71",
+      "bytes": 9515,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/tests/olmocr_bench/LICENSE": {
+      "sha256": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3",
+      "bytes": 11359,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/tests/olmocr_bench/__init__.py": {
+      "sha256": "f6284a533af3ae070e5655c0bb7ba526f643900a2f8e7d9c6c5ce641850b39ae",
+      "bytes": 48,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/tests/olmocr_bench/rules.py": {
+      "sha256": "d74f9945701685c029f6ee86fa25318e4a0b91a7b9abe296997b1868289cafe4",
+      "bytes": 18379,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/tests/olmocr_bench/table_parsing.py": {
+      "sha256": "da1d9cabf2fed1dc8549b6cdcffc38f73914857f396cf90958aa4e76c18680e3",
+      "bytes": 16989,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/tests/policy.json": {
+      "sha256": "66fd93a18ea0558a24b40159be0a180805cd883a2728ec0f968a6ab189911a31",
+      "bytes": 272,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/tests/quality.py": {
+      "sha256": "90375a8588a9ebb664a376d120ba7cd4ef832ab16720cf45dc4b5e6f92d944eb",
+      "bytes": 2929,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/tests/reference-outputs.json.gz": {
+      "sha256": "e9a26268a152a821f76f65e9130d23b866e692d2e348b0e8695ee39d3d2b8dd9",
+      "bytes": 779763,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/tests/rules.jsonl": {
+      "sha256": "e68c121132f4fc39d0d60eaddbb00250dcc2a87caf084f2ca42dc1634a4c35a4",
+      "bytes": 401943,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/tests/service.py": {
+      "sha256": "82ec2fd97cd3ec673bc291d50538c586ba51d981c21158a7404b3a5b7ed4ed8f",
+      "bytes": 6327,
+      "mode": "100644"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/tests/test.sh": {
+      "sha256": "86d1d5846141a5369c7c87a6e52e6c84e957f0b2620227e7ac5a2cceb575638f",
+      "bytes": 98,
+      "mode": "100755"
+    },
+    "tasks/deepseek-ocr-2-dual-mode/tests/workload.json": {
+      "sha256": "3a591f2adc1567e45dad6063a46373140546468184ec7d6c002f06e7a124bc2a",
+      "bytes": 34794,
+      "mode": "100644"
     },
     "tasks/fish-s2-pro-dual-mode/README.md": {
       "sha256": "aa43f2b05512fad9c2bdb1b6467329bb63c0d330aefe65ad82bf7aec318b9657",

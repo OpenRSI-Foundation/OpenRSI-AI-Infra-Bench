@@ -15,6 +15,7 @@ The suite contains **9 Harbor 1.4 tasks: 5 TTS, 3 ASR / diarization and 1 docume
 | [`whisper-large-v3-dual-mode`](./whisper-large-v3-dual-mode/) | [`openai/whisper-large-v3`](https://huggingface.co/openai/whisper-large-v3) | [`eb7e97ed`](https://github.com/sgl-project/sglang-omni/tree/eb7e97ed9438ef4e4352656aec6170aeeb90966f) |
 | [`moss-transcribe-diarize-dual-mode`](./moss-transcribe-diarize-dual-mode/) | [`MOSS-Transcribe-Diarize`](https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize) | [`8220d220`](https://github.com/sgl-project/sglang-omni/tree/8220d220703cf8d8f5c5d9a2cde00b5ed13717b8) |
 | [`unlimited-ocr-2-dual-mode`](./unlimited-ocr-2-dual-mode/) | [`Unlimited-OCR-2`](https://huggingface.co/baidu/Unlimited-OCR-2) | [`168f85b3`](https://github.com/sgl-project/sglang/tree/168f85b3a1d85935da845cef2dd7fdd777329db1) (SGLang) |
+| [`deepseek-ocr-2-dual-mode`](./deepseek-ocr-2-dual-mode/) | [`DeepSeek-OCR-2`](https://huggingface.co/deepseek-ai/DeepSeek-OCR-2) | [`168f85b3`](https://github.com/sgl-project/sglang/tree/168f85b3a1d85935da845cef2dd7fdd777329db1) (SGLang) |
 
 Each package includes pinned source, model assets and dependencies, the agent's instructions, and an isolated evaluator. See its README for workload details and reference throughput.
 

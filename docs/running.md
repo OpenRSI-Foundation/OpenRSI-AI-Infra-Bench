@@ -14,7 +14,7 @@ Every directory under [`tasks/`](../tasks/) is a standalone Harbor 1.4 package (
 - **Compute per run:** 1 exclusive NVIDIA GPU (**H100 80GB HBM3** used for reference B₀; 80 GB+ VRAM recommended), 16 idle physical (non-SMT) CPU cores on the GPU's NUMA node, 128 GiB host RAM, and ~200 GiB free SSD storage.
 - **Network:** Model weights and SeedTTS evaluation splits are downloaded and SHA-256-verified during `docker build`; both Work and Judge containers execute offline (`allow_internet = false`).
 
-Clone the repository and verify all 9 task manifests, file modes, and Python/JSON/TOML/shell syntax locally (CPU-only, `< 1s`):
+Clone the repository and verify all 10 task manifests, file modes, and Python/JSON/TOML/shell syntax locally (CPU-only, `< 1s`):
 
 ```bash
 git clone https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench.git
@@ -25,7 +25,7 @@ python3 -B scripts/verify.py
 Expected output:
 
 ```text
-PASS: 9 task packages; 246 files match the source snapshot.
+PASS: 10 task packages; 280 files match the source snapshot.
 Checked hashes, executable modes, and Python/JSON/TOML/shell syntax. No GPU evaluation performed.
 ```
 
@@ -55,8 +55,9 @@ rsi-harness run tasks/cosyvoice3-dual-mode --agent oracle --gpus 0
 # Validate an ASR dual-mode task
 rsi-harness run tasks/qwen3-asr-1.7b-dual-mode --agent oracle --gpus 0
 
-# Validate the document OCR dual-mode task
+# Validate the document OCR dual-mode tasks
 rsi-harness run tasks/unlimited-ocr-2-dual-mode --agent oracle --gpus 0
+rsi-harness run tasks/deepseek-ocr-2-dual-mode --agent oracle --gpus 0
 ```
 
 ### Automatic CPU / NUMA Isolation
@@ -102,11 +103,11 @@ export RSI_BASELINE_JSON="$(sed -n 's/^RSI_BASELINE_JSON=//p' calibration.log)"
 
 ## 5. Run a Coding Agent
 
-After [installing RSI-Harness](#2-install-rsi-harness) and configuring credentials for your chosen agent (`--agent-auth local` reuses a host CLI login where supported, or pass `RSI_AGENT_API_KEY` / provider env vars as required by `RSI-Harness`), set `TASK_SLUG` to any of the 9 tasks and launch a **24-hour** (`86400` s in `task.toml`) run on **GPU 0**:
+After [installing RSI-Harness](#2-install-rsi-harness) and configuring credentials for your chosen agent (`--agent-auth local` reuses a host CLI login where supported, or pass `RSI_AGENT_API_KEY` / provider env vars as required by `RSI-Harness`), set `TASK_SLUG` to any of the 10 tasks and launch a **24-hour** (`86400` s in `task.toml`) run on **GPU 0**:
 
 - **TTS tasks:** `cosyvoice3-dual-mode`, `moss-tts-v1.5-dual-mode`, `fish-s2-pro-dual-mode`, `qwen3-tts-0.6b-dual-mode`, `qwen3-tts-1.7b-dual-mode`
 - **ASR tasks:** `qwen3-asr-1.7b-dual-mode`, `whisper-large-v3-dual-mode`, `moss-transcribe-diarize-dual-mode`
-- **OCR task:** `unlimited-ocr-2-dual-mode`
+- **OCR tasks:** `unlimited-ocr-2-dual-mode`, `deepseek-ocr-2-dual-mode`
 
 Change `--gpus 0` to select another GPU; each concurrent run needs an exclusive GPU. For GPU types other than the reference H100 80GB HBM3, [calibrate the initial baseline and set `RSI_BASELINE_JSON`](#4-optional-recalibrating-reference-b_0-for-custom-gpu-skus) before launching.
 

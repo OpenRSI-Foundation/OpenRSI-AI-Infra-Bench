@@ -93,7 +93,7 @@ All six agents are ranked by their geometric mean across all 8 tasks, taking eac
 
 ## 📦 Tasks
 
-OpenRSI-AI-Infra-Bench targets omni model serving optimization in **SGLang-Omni**: improve both streaming and non-streaming throughput without degrading quality, latency, or streaming continuity. Its **8 tasks across 7 model families** cover core speech models for text-to-speech, recognition, and diarization. Each task is **self-contained and ready to run**, with pinned code, dependencies, model assets, and evaluators, plus reference throughput and GPU calibration instructions. See the [running guide](docs/running.md) for setup and [per-agent launch commands](docs/running.md#5-run-a-coding-agent).
+OpenRSI-AI-Infra-Bench targets omni model serving optimization in **SGLang-Omni**: improve both streaming and non-streaming throughput without degrading quality, latency, or streaming continuity. Its **9 tasks across 7 model families** cover core speech models for text-to-speech, recognition, and diarization, and one omni model that answers in speech. Each task is **self-contained and ready to run**, with pinned code, dependencies, model assets, and evaluators, plus reference throughput and GPU calibration instructions. See the [running guide](docs/running.md) for setup and [per-agent launch commands](docs/running.md#5-run-a-coding-agent).
 
 | Task package | Model checkpoint | SGLang-Omni base commit |
 | :--- | :--- | :--- |
@@ -105,6 +105,9 @@ OpenRSI-AI-Infra-Bench targets omni model serving optimization in **SGLang-Omni*
 | [`qwen3-asr-1.7b-dual-mode`](tasks/qwen3-asr-1.7b-dual-mode/) | [`Qwen3-ASR-1.7B`](https://huggingface.co/Qwen/Qwen3-ASR-1.7B) | [`eb7e97ed`](https://github.com/sgl-project/sglang-omni/tree/eb7e97ed9438ef4e4352656aec6170aeeb90966f) |
 | [`whisper-large-v3-dual-mode`](tasks/whisper-large-v3-dual-mode/) | [`openai/whisper-large-v3`](https://huggingface.co/openai/whisper-large-v3) | [`eb7e97ed`](https://github.com/sgl-project/sglang-omni/tree/eb7e97ed9438ef4e4352656aec6170aeeb90966f) |
 | [`moss-transcribe-diarize-dual-mode`](tasks/moss-transcribe-diarize-dual-mode/) | [`MOSS-Transcribe-Diarize`](https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize) | [`8220d220`](https://github.com/sgl-project/sglang-omni/tree/8220d220703cf8d8f5c5d9a2cde00b5ed13717b8) |
+| [`qwen3-omni-dual-mode`](tasks/qwen3-omni-dual-mode/) | [`Qwen3-Omni-30B-A3B-Instruct`](https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct) | [`fa5ad40e`](https://github.com/sgl-project/sglang-omni/tree/fa5ad40e7925f0be63dfc11e8af206a79137c802) |
+
+The leaderboard covers the 8 speech tasks above it. `qwen3-omni-dual-mode` is new: it has been checked with oracle runs and one preliminary agent run (see its README), and has no 24-hour runs yet.
 
 <p align="center">
   <picture>

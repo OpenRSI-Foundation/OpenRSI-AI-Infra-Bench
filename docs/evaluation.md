@@ -38,6 +38,7 @@ R_m = \sqrt{\frac{Q_{m,\mathrm{en}}(C)}{Q_{m,\mathrm{en}}(B_0)} \cdot \frac{Q_{m
 Reference **B₀** throughputs below are the 3-repetition means baked into `tests/baseline.json`, measured on one **NVIDIA H100 80GB HBM3** GPU (`NS` = non-streaming, `S` = streaming):
 
 - **Shared TTS gates (all 5 tasks · `1,088 EN` SeedTTS · `c = 16`):** Corpus `WER ≤ 2.0%` (transcribed independently by a frozen `Qwen/Qwen3-ASR-1.7B` judge); Latency, RTF, and TTFA `≤ 1.03× B₀` (audio throughput `≥ 0.97× B₀`); streaming PCM `chunk_count ≥ 2` on `≥ 95%` of requests; chunk continuity `c50 ≥ 0.97× B₀`.
+- **Omni speech gates (`qwen3-omni-dual-mode` · first `1,024` of `1,088 EN` SeedTTS voice-clone prompts through `/v1/chat/completions` · `c = 16`):** Latency (mean, median, P95, P99) and mean RTF `≤ 1.03× B₀`, P95 RTF `≤ 1.06× B₀`, audio throughput `≥ 0.97× B₀`; on streaming, mean chunk gap `≤ 1.03×`, P95 chunk gap `≤ 1.06×`, first audio mean `≤ 1.10×` and P95 `≤ 1.15× B₀`, and `≥ 95%` of requests in more than one chunk. Quality is scored after all six servers by a stock `Qwen/Qwen3-ASR-1.7B` server and the stock UTMOS predictor, relative to B₀ because the model samples at temperature 0.7.
 - **Shared ASR gates (all 3 tasks · `1,088 EN + 2,020 ZH` SeedTTS · `c = 32`):** Latency, RTF, and TTFT P95 `≤ 1.03× B₀`; SSE `single_delta_fraction ≤ 5%`; per-task WER/CER and diarization guards listed below.
 
 | Task package | Track | Reference B₀ (`req/s`, NS · S) | Task-Specific Quality & Output Gates |
@@ -50,6 +51,7 @@ Reference **B₀** throughputs below are the 3-repetition means baked into `test
 | [`qwen3-asr-1.7b-dual-mode`](../tasks/qwen3-asr-1.7b-dual-mode/) | ASR | EN `168.92` / `160.60`<br>ZH `179.78` / `172.06` | Shared ASR gates + `EN WER ≤ 2.0%` & `ZH CER ≤ 2.0%` |
 | [`whisper-large-v3-dual-mode`](../tasks/whisper-large-v3-dual-mode/) | ASR | EN `53.21` / `52.43`<br>ZH `48.62` / `48.57` | Shared ASR gates + `EN WER` & `ZH CER ≤ 1.03× B₀` |
 | [`moss-transcribe-diarize-dual-mode`](../tasks/moss-transcribe-diarize-dual-mode/) | ASR | EN `106.81` / `102.15`<br>ZH `109.60` / `105.50` | Shared ASR gates + `EN WER` & `ZH CER ≤ 1.03× B₀` + `≥ 80%` speaker tags |
+| [`qwen3-omni-dual-mode`](../tasks/qwen3-omni-dual-mode/) | Omni | `17.88` NS · `17.84` S | Omni speech gates + `WER ≤ B₀ + 1 pt`, rows above 50% WER `≤ B₀ + 3`, UTMOS `≥ B₀ − 0.05` |
 
 > [!NOTE]
 > **Why streaming gates check both chunk count and cadence:**

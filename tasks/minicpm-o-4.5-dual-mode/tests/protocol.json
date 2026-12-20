@@ -1,0 +1,38 @@
+{
+  "task": "rsi/minicpm-o-4.5-dual-mode",
+  "model_path": "openbmb/MiniCPM-o-4_5",
+  "model_name": "minicpmo",
+  "server_args": [
+    "--thinker.factory.max_seq_len",
+    "8192",
+    "--thinker.engine.mem_fraction_static",
+    "0.55",
+    "--talker.engine.mem_fraction_static",
+    "0.15"
+  ],
+  "reference_audio_field": "audio.ref_audio",
+  "audio_format": [
+    24000,
+    1,
+    2
+  ],
+  "rows": 1024,
+  "warmup": 64,
+  "concurrency": 16,
+  "asr_concurrency": 32,
+  "max_above_50_rise": 5,
+  "margins": {
+    "audio_ttfp_mean_s": 0.1,
+    "audio_ttfp_p95_s": 0.15,
+    "rtf_p95": 0.08
+  },
+  "scorers": [
+    "utmos",
+    "similarity"
+  ],
+  "max_utmos_drop": 0.05,
+  "max_similarity_drop": 1.0,
+  "chunked_stream": false,
+  "wer_metric": "wer_below_50_corpus",
+  "max_wer_rise": 0.01
+}

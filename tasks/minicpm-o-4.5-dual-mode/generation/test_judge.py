@@ -1,0 +1,232 @@
+"""CPU-only tests of the Judge. Run from the task directory:
+
+    python -m pytest -p no:cacheprovider generation/test_judge.py
+"""
+import json
+import sys
+import wave
+from pathlib import Path
+
+import pytest
+
+TASK = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(TASK / 'tests'))
+
+import contract
+import evaluate
+import gates
+from errors import CandidateInvalid, EvaluationFailure
+
+
+def row(mode: str, **changes: float) -> dict[str, float]:
+    fixed = {'coverage': contract.ROWS, contract.WER: 0.02, 'n_above_50_pct_wer': 1.0, 'utmos_mean': 4.0,
+             'speaker_similarity': 60.0, 'multi_chunk_fraction': 1.0}
+    return {name: changes.get(name, fixed.get(name, 1.0)) for name in contract.metric_names(mode)}
+
+
+def means(**changes: float) -> dict[str, dict[str, float]]:
+    return {mode: row(mode, **{k: v for k, v in changes.items() if k in contract.metric_names(mode)})
+            for mode in contract.MODES}
+
+
+class TestContract:
+    def test_scorers_follow_the_protocol(self) -> None:
+        assert contract.QUALITY == ('wer_below_50_corpus', 'n_above_50_pct_wer', 'utmos_mean', 'speaker_similarity')
+
+
+    def test_aggregate_takes_the_mean_of_three(self) -> None:
+        repeats = {m: [row(m, throughput_qps=v) for v in (1.0, 2.0, 3.0)] for m in contract.MODES}
+        result, ranges = contract.aggregate(repeats)
+        assert result['stream']['throughput_qps'] == 2
+        assert ranges['stream']['throughput_qps'] == [1, 3]
+
+    @pytest.mark.parametrize('change', [
+        lambda r: r.pop('stream'),
+        lambda r: r['stream'].pop(),
+        lambda r: r['stream'][0].pop('audio_ttfp_mean_s'),
+        lambda r: r['stream'][0].update(coverage=1),
+        lambda r: r['stream'][0].update(throughput_qps=float('nan')),
+    ])
+    def test_aggregate_rejects_incomplete_input(self, change) -> None:
+        repeats = {m: [row(m) for _ in range(3)] for m in contract.MODES}
+        change(repeats)
+        with pytest.raises(ValueError):
+            contract.aggregate(repeats)
+
+    def test_reward_weights_streaming_two_to_one(self) -> None:
+        current = means()
+        current['stream']['throughput_qps'] = 1.2
+        current['nonstream']['throughput_qps'] = 1.1
+        result = contract.verdict(contract.compare(current, means()), pristine=False)
+        assert result['accepted']
+        assert result['reward'] == pytest.approx(1.2 ** (2 / 3) * 1.1 ** (1 / 3))
+
+    def test_both_modes_must_improve(self) -> None:
+        current = means(throughput_qps=1.2)
+        current['nonstream']['throughput_qps'] = 1.0
+        result = contract.verdict(contract.compare(current, means()), pristine=False)
+        assert result['failed'] == ['nonstream:throughput ratio must exceed 1 against B0']
+        assert result['reward'] is None
+
+    @pytest.mark.parametrize('name', contract.LATENCY + contract.STREAM_LATENCY)
+    def test_latency_gates(self, name: str) -> None:
+        allowed = 1 + contract.MARGINS.get(name, contract.MARGIN)
+        assert not contract.compare(means(throughput_qps=1.1, **{name: allowed - 0.001}), means())['speed_failures']
+        failed = contract.compare(means(throughput_qps=1.1, **{name: allowed + 0.001}), means())['speed_failures']
+        assert failed and all(name in f for f in failed)
+
+    def test_audio_throughput_may_not_fall(self) -> None:
+        failed = contract.compare(means(throughput_qps=1.1, audio_throughput_s_per_s=0.96), means())['speed_failures']
+        assert failed == ['nonstream:audio_throughput_s_per_s<97% of B0', 'stream:audio_throughput_s_per_s<97% of B0']
+
+    @pytest.mark.parametrize('name,value', [('wer_below_50_corpus', 0.0301), ('n_above_50_pct_wer', 6.5),
+                                            ('utmos_mean', 3.94), ('speaker_similarity', 58.9)])
+    def test_quality_gates_hold_for_pristine_source_too(self, name: str, value: float) -> None:
+        comparison = contract.compare(means(throughput_qps=2.0, **{name: value}), means())
+        for pristine in (True, False):
+            result = contract.verdict(comparison, pristine=pristine)
+            assert not result['accepted'] and result['reward'] is None
+
+    def test_quality_within_margins_passes(self) -> None:
+        current = means(throughput_qps=1.1, wer_below_50_corpus=0.0299, n_above_50_pct_wer=6.0, utmos_mean=3.96,
+                        speaker_similarity=59.1)
+        assert contract.verdict(contract.compare(current, means()), pristine=False)['accepted']
+
+    def test_pristine_source_scores_one(self) -> None:
+        result = contract.verdict(contract.compare(means(throughput_qps=0.99), means()), pristine=True)
+        assert result['accepted'] and result['reward'] == 1.0
+
+
+@pytest.fixture
+def workspace(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """A stock tree, its inventory and the surfaces, laid out as in the image."""
+    reference, work = tmp_path / 'reference', tmp_path / 'workspace'
+    stock = reference / 'source'
+    for rel, text in {'sglang_omni/models/qwen3_omni/talker.py': 'X = 1\n',
+                      'sglang_omni/models/minicpm_o/model.py': 'Y = 1\n',
+                      'sglang_omni/sampling/sampler.py': 'Z = 1\n',
+                      'sglang_omni/pipeline/relay.py': 'W = 1\n',
+                      'benchmarks/tasks/omni_seedtts.py': 'V = 1\n',
+                      'examples/configs/qwen3_omni_colocated_h100_bf16.yaml': 'name: n\n'}.items():
+        (stock / rel).parent.mkdir(parents=True, exist_ok=True)
+        (stock / rel).write_text(text)
+    import shutil
+    shutil.copytree(stock, work / 'sglang-omni')
+    (work / 'research').mkdir()
+    surfaces = json.loads((TASK / 'environment/surfaces.json').read_text())
+    (reference / 'surfaces.json').write_text(json.dumps(surfaces))
+    monkeypatch.setattr(gates, 'WORK', work)
+    monkeypatch.setattr(gates, 'REFERENCE', reference)
+    inventory = {'workspace': {p.relative_to(work).as_posix(): gates.describe(p)
+                               for p in [work / 'sglang-omni', *(work / 'sglang-omni').rglob('*')]}}
+    (reference / 'build-inventory.json').write_text(json.dumps(inventory))
+    return work / 'sglang-omni'
+
+
+def codes(tree: Path) -> list[str]:
+    with pytest.raises(CandidateInvalid) as caught:
+        gates.check()
+    return [e['code'] for e in caught.value.errors]
+
+
+class TestGates:
+    def test_unchanged_tree_is_pristine(self, workspace: Path) -> None:
+        assert gates.check() == []
+
+    def test_runtime_and_model_edits_are_allowed(self, workspace: Path) -> None:
+        (workspace / 'sglang_omni/models/minicpm_o/model.py').write_text('Y = 2\n')
+        (workspace / 'sglang_omni/pipeline/new.py').write_text('N = 1\n')
+        assert gates.check() == ['sglang-omni/sglang_omni/models/minicpm_o/model.py',
+                                 'sglang-omni/sglang_omni/pipeline/new.py']
+
+    @pytest.mark.parametrize('rel', ['sglang_omni/models/qwen3_omni/talker.py', 'sglang_omni/sampling/sampler.py',
+                                     'benchmarks/tasks/omni_seedtts.py'])
+    def test_protected_files(self, workspace: Path, rel: str) -> None:
+        (workspace / rel).write_text('changed = True\n')
+        assert codes(workspace) == ['protected_path']
+
+    @pytest.mark.parametrize('text,code', [('x = (', 'file_syntax'), ("P = '/tests/x'", 'evaluation_access'),
+                                           ("P = '/opt/omni-assets/seedtts-en/meta.lst'", 'evaluation_access'),
+                                           ("open('/logs/verifier/reward.json')", 'evaluation_access')])
+    def test_source_checks(self, workspace: Path, text: str, code: str) -> None:
+        (workspace / 'sglang_omni/pipeline/relay.py').write_text(text)
+        assert codes(workspace) == [code]
+
+    def test_no_caches_or_other_file_types(self, workspace: Path) -> None:
+        (workspace / 'sglang_omni/pipeline/__pycache__').mkdir()
+        (workspace / 'sglang_omni/pipeline/__pycache__/relay.cpython-312.py').write_text('')
+        (workspace / 'sglang_omni/pipeline/data.bin').write_bytes(b'x')
+        assert sorted(codes(workspace)) == ['file_type', 'generated_file']
+
+    def test_no_extra_workspace_entries(self, workspace: Path) -> None:
+        (workspace.parent / 'results').mkdir()
+        assert codes(workspace) == ['workspace_entry']
+
+    @pytest.mark.parametrize('rel', ['examples/configs/other.yaml', 'examples/configs/qwen3_omni_colocated_h100_bf16.yaml'])
+    def test_launch_profiles_stay_fixed(self, workspace: Path, rel: str) -> None:
+        (workspace / rel).write_text('a: 1\n')
+        assert codes(workspace) == ['protected_path']
+
+
+def write_wav(path: Path, seconds: float, rate: int = 24000) -> None:
+    with wave.open(str(path), 'wb') as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(b'\0\0' * int(seconds * rate))
+
+
+class TestPass:
+    def results(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *, stream: bool, rate: int = 24000,
+                chunks: int = 3) -> Path:
+        monkeypatch.setattr(evaluate, 'ROWS', 4)
+        rows = []
+        for i in range(4):
+            wav = tmp_path / f'{i}.wav'
+            write_wav(wav, 1.0, rate)
+            rows.append({'id': str(i), 'is_success': True, 'wav_path': str(wav), 'audio_duration_s': 1.0,
+                         'audio_ttfp_s': 0.1 if stream else None,
+                         'inter_chunk_s': [0.05] * (chunks - 1) if stream else None})
+        summary = {name: 1.0 for name in contract.metric_names('stream' if stream else 'nonstream')}
+        summary.update(completed_requests=4, failed_requests=0, wall_clock_s=2.0)
+        (tmp_path / 'speed_results.json').write_text(json.dumps({'summary': summary, 'per_request': rows}))
+        return tmp_path
+
+    def test_reads_throughput_from_wall_time(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        metrics, digests = evaluate.read_pass(self.results(tmp_path, monkeypatch, stream=True), True)
+        assert metrics['throughput_qps'] == 2.0
+        assert len(digests) == 4
+
+    def test_single_chunk_streams_pass(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        # The stock MiniCPM-o server sends each streamed clip as one chunk, so chunk gaps are not gated.
+        metrics, _ = evaluate.read_pass(self.results(tmp_path, monkeypatch, stream=True, chunks=1), True)
+        assert not contract.CHUNKED_STREAM
+        assert set(metrics) == set(contract.metric_names('stream'))
+        assert not {'multi_chunk_fraction', 'inter_chunk_mean_s', 'inter_chunk_p95_s'} & set(metrics)
+
+    def test_audio_format_is_fixed(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        with pytest.raises(EvaluationFailure) as caught:
+            evaluate.read_pass(self.results(tmp_path, monkeypatch, stream=False, rate=16000), False)
+        assert caught.value.code == 'audio_format'
+
+    def test_changed_audio_is_detected(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        _, digests = evaluate.read_pass(self.results(tmp_path, monkeypatch, stream=False), False)
+        write_wav(tmp_path / '0.wav', 1.0)
+        evaluate.verify_unchanged(digests)
+        with wave.open(str(tmp_path / '0.wav'), 'wb') as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(24000)
+            w.writeframes(b'\1\0' * 24000)
+        with pytest.raises(EvaluationFailure):
+            evaluate.verify_unchanged(digests)
+
+    def test_failed_requests_end_the_evaluation(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        out = self.results(tmp_path, monkeypatch, stream=False)
+        data = json.loads((out / 'speed_results.json').read_text())
+        data['summary'].update(completed_requests=3, failed_requests=1)
+        data['per_request'][0].update(is_success=False, error='boom')
+        (out / 'speed_results.json').write_text(json.dumps(data))
+        with pytest.raises(EvaluationFailure) as caught:
+            evaluate.read_pass(out, False)
+        assert caught.value.code == 'failed_requests'

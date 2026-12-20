@@ -919,8 +919,8 @@
       "mode": "100755"
     },
     "tasks/unlimited-ocr-2-dual-mode/README.md": {
-      "sha256": "dfdb9ca78ee7287648c78e6ccc1f7d13b233e26195cc01832976a44d4cdfbdce",
-      "bytes": 10615,
+      "sha256": "2b46a859077ba6b02b3cc4fa5f648ac7d1ec43a6312bdcaa73c6cfff6ed9ff25",
+      "bytes": 11031,
       "mode": "100644"
     },
     "tasks/unlimited-ocr-2-dual-mode/environment/Dockerfile": {
@@ -974,13 +974,13 @@
       "mode": "100644"
     },
     "tasks/unlimited-ocr-2-dual-mode/generation/test_judge.py": {
-      "sha256": "56dcc64506c3f96f345cea2e245c2435cdd802cbe7ae9a9cac7d8f66195f7e3b",
-      "bytes": 27826,
+      "sha256": "b97d5151f0284228ee45edad7ad351a7d310e16532adcd61ebe150dc81869220",
+      "bytes": 30238,
       "mode": "100644"
     },
     "tasks/unlimited-ocr-2-dual-mode/instruction.md": {
-      "sha256": "3afdbbe23b9a1e61f1a488a28a45eb012dbc379e37c5b9e3d24f430e8d703ffc",
-      "bytes": 8474,
+      "sha256": "aa5963c90746ef7ac0ab136f0b542089f39b6579a56736ee31a88fa523473eb1",
+      "bytes": 8678,
       "mode": "100644"
     },
     "tasks/unlimited-ocr-2-dual-mode/solution/solve.sh": {
@@ -1009,8 +1009,8 @@
       "mode": "100644"
     },
     "tasks/unlimited-ocr-2-dual-mode/tests/contract.py": {
-      "sha256": "bdebe36c0194ed83e1b83626857da6557c33cdff9f2f6c00787d8d85d99c1919",
-      "bytes": 5973,
+      "sha256": "c895f14706329c8c9d89a30ac7635dba314d2f2e97f23fd407a18dcb20df1d40",
+      "bytes": 6977,
       "mode": "100644"
     },
     "tasks/unlimited-ocr-2-dual-mode/tests/errors.py": {
@@ -1019,8 +1019,8 @@
       "mode": "100644"
     },
     "tasks/unlimited-ocr-2-dual-mode/tests/evaluate.py": {
-      "sha256": "686e09b68a3f9acd9354bff18e27ba15387858820e9743eeb67a10276dd46e71",
-      "bytes": 12327,
+      "sha256": "14abbd138359a76eeff4eedfb9b9f224078f1637dd79eff270d760a17df678cd",
+      "bytes": 13258,
       "mode": "100644"
     },
     "tasks/unlimited-ocr-2-dual-mode/tests/gates.py": {

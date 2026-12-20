@@ -32,6 +32,9 @@ def means(**changes: float) -> dict[str, dict[str, float]]:
             for key in contract.WORKLOADS}
 
 
+KEY = 'stream/doc'
+
+
 class TestContract:
     def test_aggregate_takes_the_mean_of_three(self) -> None:
         repeats = {k: [row(k, pages_per_s=v) for v in (1.0, 2.0, 3.0)] for k in contract.WORKLOADS}
@@ -95,6 +98,32 @@ class TestContract:
         for pristine in (True, False):
             result = contract.verdict(comparison, pristine=pristine)
             assert not result['accepted'] and result['reward'] is None
+
+    @pytest.mark.parametrize('name,first,expected', [
+        ('complete_fraction', 0.5, True), ('complete_fraction', 0.95, False),
+        ('reference_similarity', 0.5, True), ('reference_similarity', 0.92, False),
+        ('rule_pass_rate', 0.2, True), ('rule_pass_rate', 0.78, False),
+        ('single_delta_fraction', 0.2, True), ('single_delta_fraction', 0.1, False),
+    ])
+    def test_hopeless_quality_after_one_repetition(self, name: str, first: float, expected: bool) -> None:
+        key = KEY
+        repeats = {k: [] for k in contract.WORKLOADS}
+        repeats[key] = [row(key, **{name: first})]
+        failed = contract.hopeless_quality(repeats, means())
+        assert bool(failed) is expected and all(f.startswith(key + ':' + name) for f in failed)
+
+    def test_hopeless_quality_never_fires_for_passing_rows(self) -> None:
+        repeats = {k: [row(k, rule_pass_rate=0.8, reference_similarity=0.999, complete_fraction=1.0)] * n
+                   for n, k in zip((3, 1, 2, 3), contract.WORKLOADS)}
+        assert contract.hopeless_quality(repeats, means()) == []
+
+    def test_hopeless_quality_matches_the_final_gate(self) -> None:
+        key = KEY
+        repeats = {k: [row(k) for _ in range(3)] for k in contract.WORKLOADS}
+        for r in repeats[key]:
+            r['complete_fraction'] = 0.97
+        final = contract.quality_failures(key, contract.aggregate(repeats)[0][key], means()[key])
+        assert contract.hopeless_quality(repeats, means()) == final != []
 
     def test_pristine_source_scores_one_despite_slow_hardware(self) -> None:
         result = contract.verdict(contract.compare(means(pages_per_s=0.5), means()), pristine=True)
@@ -401,15 +430,18 @@ class TestHardware:
 
 
 class TestReward:
-    def run(self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, accepted: bool, planted: bool) -> tuple[int, Path]:
+    def run(self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, accepted: bool, planted: bool,
+            hopeless: list[str] | None = None) -> tuple[int, Path]:
         reward = tmp_path / 'verifier/reward.json'
         reward.parent.mkdir()
 
-        def run_all(*_: object) -> tuple[dict, dict]:
+        def run_all(*_: object) -> tuple[dict, dict, list[str]]:
             if planted:
                 reward.write_text('{"reward": 99}')
             value = 1.2 if accepted else 0.9
-            return {k: [row(k, pages_per_s=value)] * 3 for k in contract.WORKLOADS}, {}
+            if hopeless:
+                return {k: [row(k, pages_per_s=value)] if i == 0 else [] for i, k in enumerate(contract.WORKLOADS)}, {}, hopeless
+            return {k: [row(k, pages_per_s=value)] * 3 for k in contract.WORKLOADS}, {}, []
 
         for name, value in (('REWARD', reward), ('check', lambda: ({}, ['x'])), ('load_baseline', means),
                             ('load_workload', lambda: None), ('check_cuda', lambda: None), ('run_all', run_all),
@@ -429,6 +461,15 @@ class TestReward:
     def test_rejected(self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
         code, reward = self.run(monkeypatch, tmp_path, accepted=False, planted=False)
         assert code == 1 and not reward.exists()
+
+    def test_early_stop_writes_no_reward(self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path,
+                                         capsys: pytest.CaptureFixture[str]) -> None:
+        failed = [contract.WORKLOADS[0] + ':complete_fraction<0.98']
+        code, reward = self.run(monkeypatch, tmp_path, accepted=True, planted=False, hopeless=failed)
+        result = [json.loads(line) for line in capsys.readouterr().out.splitlines() if '"result"' in line][-1]
+        assert code == 1 and not reward.exists()
+        assert result['early_stop'] and result['failed'] == failed and result['reward'] is None
+        assert result['repetitions_done'][contract.WORKLOADS[0]] == 1
 
 
 class TestService:

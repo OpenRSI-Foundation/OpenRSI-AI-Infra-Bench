@@ -18,7 +18,7 @@ sys.path[:0] = [str(TESTS), str(REFERENCE / 'judge-site')]
 
 from client import CONCURRENCY, Output, load_bodies, run_pass
 from contract import (KINDS, MODES, PAGES_PER_REQUEST, REPETITIONS, REQUESTS, WARMUP_REQUESTS, WORKLOADS,
-                      aggregate, check_means, compare, verdict)
+                      aggregate, check_means, compare, hopeless_quality, verdict)
 from errors import CandidateInvalid, EvaluationFailure, authority_json, emit
 from gates import check
 from hardware import ContentionSampler, bind_hardware, wait_gpu_idle
@@ -146,9 +146,14 @@ def run_service(work: Workload, config: dict[str, Any], mode: str, sampler: Cont
     return results
 
 
-def run_all(work: Workload, config: dict[str, Any], sampler: ContentionSampler
-            ) -> tuple[dict[str, list[dict[str, float]]], dict[str, list[Output]]]:
-    """All repetitions; also return one output per request, the first that ended by itself."""
+def run_all(work: Workload, config: dict[str, Any], sampler: ContentionSampler,
+            b0: dict[str, dict[str, float]] | None = None
+            ) -> tuple[dict[str, list[dict[str, float]]], dict[str, list[Output]], list[str]]:
+    """All repetitions; also return one output per request, the first that ended by itself.
+
+    With `b0`, stop after any server once a quality gate fails whatever the remaining servers
+    return, and also return those gates; otherwise the list is empty.
+    """
     repeats: dict[str, list[dict[str, float]]] = {key: [] for key in WORKLOADS}
     kept: dict[str, list[Output]] = {}
     for repetition in range(1, REPETITIONS + 1):
@@ -163,7 +168,9 @@ def run_all(work: Workload, config: dict[str, Any], sampler: ContentionSampler
             emit({'status': 'server_complete', 'mode': mode, 'repetition': repetition,
                   'seconds': round(time.monotonic() - started, 1), 'contention': sampler.summary()})
             sampler.check()
-    return repeats, kept
+            if b0 is not None and (hopeless := hopeless_quality(repeats, b0)):
+                return repeats, kept, hopeless
+    return repeats, kept, []
 
 
 def check_cuda() -> None:
@@ -182,7 +189,15 @@ def judge() -> int:
     b0, work = load_baseline(), load_workload()
     check_cuda()
     sampler = ContentionSampler(hardware['cpu_affinity'])
-    repeats, _ = run_all(work, config, sampler)
+    repeats, _, hopeless = run_all(work, config, sampler, b0)
+    if hopeless:
+        partial = {key: {name: statistics.mean(row[name] for row in rows) for name in rows[0]}
+                   for key, rows in repeats.items() if rows}
+        emit({'status': 'result', 'hardware': hardware, 'contention': sampler.summary(),
+              'changed_paths': changed[:200], 'early_stop': True,
+              'repetitions_done': {key: len(rows) for key, rows in repeats.items()}, 'partial_means': partial,
+              'failed': hopeless, 'accepted': False, 'reward': None})
+        return 1
     means, ranges = aggregate(repeats)
     result = verdict(compare(means, b0), pristine=not changed)
     emit({'status': 'result', 'hardware': hardware, 'contention': sampler.summary(), 'changed_paths': changed[:200],
@@ -207,7 +222,7 @@ def calibrate() -> int:
     work = load_workload(with_references=not make_references)
     check_cuda()
     sampler = ContentionSampler(hardware['cpu_affinity'])
-    repeats, kept = run_all(work, config, sampler)
+    repeats, kept, _ = run_all(work, config, sampler)
     means, ranges = aggregate(repeats)
     if make_references:
         rows = {kind: [{'prompt_tokens': o.prompt_tokens, 'text': o.text} for o in kept[f'nonstream/{kind}']]

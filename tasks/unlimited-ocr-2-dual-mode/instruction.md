@@ -104,4 +104,4 @@ Each `rsi-submit` starts a clean-image Judge container with one GPU, 16 pinned p
   - `complete_fraction` `>= 0.98`: answers that end by themselves and contain the right number of pages.
   - Prompt token counts equal to those of the stock server.
 
-All values are means of the 3 repetitions. Only a complete evaluation without a failed gate writes `/logs/verifier/reward.json`. Use `rsi-submit --list` to see repeat-level and mean metrics after each submission.
+All values are means of the 3 repetitions. Only a complete evaluation without a failed gate writes `/logs/verifier/reward.json`. After each server the Judge checks the quality gates: if one would fail even with perfect results from every remaining server, it stops there without a reward and reports the gate and the metrics so far. Use `rsi-submit --list` to see repeat-level and mean metrics after each submission.

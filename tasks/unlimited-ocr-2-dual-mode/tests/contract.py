@@ -86,6 +86,26 @@ def quality_failures(key: str, current: Metrics, b0: Metrics) -> list[str]:
     return failed
 
 
+def hopeless_quality(repeats: dict[str, list[Metrics]], b0: dict[str, Metrics]) -> list[str]:
+    """Quality gates that fail even if every repetition still to come is perfect.
+
+    The gated rates lie in [0, 1]. Best case for the missing repetitions: 1 for the rates with a
+    lower bound and 0 for single_delta_fraction. A gate listed here fails for every outcome, so the
+    Judge may stop early; the unchanged source and any candidate that can still pass never stop.
+    """
+    failed = []
+    for key, rows in repeats.items():
+        if not rows:
+            continue
+        left = REPETITIONS - len(rows)
+        best = {name: (sum(row[name] for row in rows) + left) / REPETITIONS
+                for name in ('rule_pass_rate', 'reference_similarity', 'complete_fraction')}
+        if key.startswith('stream/'):
+            best['single_delta_fraction'] = sum(row['single_delta_fraction'] for row in rows) / REPETITIONS
+        failed += quality_failures(key, best, b0[key])
+    return failed
+
+
 def speed_failures(key: str, current: Metrics, b0: Metrics) -> list[str]:
     failed = []
     if current[THROUGHPUT] < (1 - MARGIN) * b0[THROUGHPUT]:

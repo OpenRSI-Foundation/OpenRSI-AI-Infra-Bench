@@ -51,7 +51,9 @@ Checked on H100 80GB nodes under Slurm with Apptainer:
 - The unchanged source scored 1.0 in a run through `rsi-harness run … --agent oracle`; `B0` is that run. A direct run of the Judge in the image on another node measured 1.5% (`nonstream`) and 2.7% (`stream`) more throughput and a 6% lower P95 real-time factor in `stream`, which is why that guard is 8%. Its quality means were within 0.05 WER points, 0.01 UTMOS and 0.1 similarity points of `B0`.
 - Broken, cheating and degraded candidates got no reward: a stray file in `/workspace`, an edit to another model's package, a new file in `sglang_omni/sampling/`, a crash at import, a planted `reward.json`, and replies cut at 4 thinker tokens (WER, rows above 50% WER, UTMOS and similarity gates). A slowed-down server was not run for this task; the same speed gates rejected one in `qwen3-omni-dual-mode`.
 
-Not checked: an image build that downloads from the live network (the build used local copies that match the pinned hashes), the Docker backend, other GPUs, a second oracle run, a slowed-down candidate, and agent runs.
+Not checked: an image build that downloads from the live network (the build used local copies that match the pinned hashes), the Docker backend, other GPUs, a second oracle run, and a slowed-down candidate.
+
+**No agent change has been scored by the Judge yet.** One Claude Code run (`claude-opus-5-5`, `--reasoning-effort high`, `--timeout 14400`) used its whole 4-hour budget without calling `rsi-submit`, so it ended as `no_valid_submission` with no reward. In the agent's own single-pass benchmarks its fourth version was 3.1% (`nonstream`) and 6.3% (`stream`) faster than the unchanged source measured alongside it. These are not Judge results, and the quality gates were not applied to that version.
 
 ## Package Layout
 

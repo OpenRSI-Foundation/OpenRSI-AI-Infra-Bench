@@ -264,8 +264,8 @@
       "mode": "100755"
     },
     "tasks/minicpm-o-4.5-dual-mode/README.md": {
-      "sha256": "9fd8f370c610b54f3a1e1f7e87e70d7f6d15875af76fbaa8517320034447906f",
-      "bytes": 8047,
+      "sha256": "e27d0497b7bc4b6c74391e6e48853bf2a47ac12f7f79ce4052cafcd5c778f53b",
+      "bytes": 8533,
       "mode": "100644"
     },
     "tasks/minicpm-o-4.5-dual-mode/environment/Dockerfile": {

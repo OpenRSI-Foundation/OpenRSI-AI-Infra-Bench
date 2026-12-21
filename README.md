@@ -108,7 +108,7 @@ OpenRSI-AI-Infra-Bench targets omni model serving optimization in **SGLang-Omni*
 | [`qwen3-omni-dual-mode`](tasks/qwen3-omni-dual-mode/) | [`Qwen3-Omni-30B-A3B-Instruct`](https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct) | [`fa5ad40e`](https://github.com/sgl-project/sglang-omni/tree/fa5ad40e7925f0be63dfc11e8af206a79137c802) |
 | [`minicpm-o-4.5-dual-mode`](tasks/minicpm-o-4.5-dual-mode/) | [`MiniCPM-o 4.5`](https://huggingface.co/openbmb/MiniCPM-o-4_5) | [`fa5ad40e`](https://github.com/sgl-project/sglang-omni/tree/fa5ad40e7925f0be63dfc11e8af206a79137c802) |
 
-The leaderboard covers the first 8 speech tasks. The two omni tasks are new and have no 24-hour runs yet: `qwen3-omni-dual-mode` has been checked with oracle runs and one preliminary agent run, and `minicpm-o-4.5-dual-mode` with an oracle run (see their READMEs).
+The leaderboard covers the first 8 speech tasks. The two omni tasks are new and have no 24-hour runs yet: `qwen3-omni-dual-mode` has been checked with oracle runs and one preliminary agent run, and `minicpm-o-4.5-dual-mode` with an oracle run only; no agent change to it has been scored by the Judge yet (see their READMEs).
 
 <p align="center">
   <picture>

@@ -264,8 +264,8 @@
       "mode": "100755"
     },
     "tasks/minicpm-o-4.5-dual-mode/README.md": {
-      "sha256": "e27d0497b7bc4b6c74391e6e48853bf2a47ac12f7f79ce4052cafcd5c778f53b",
-      "bytes": 8533,
+      "sha256": "421ff1024a22ffa4637a84895d74c3200a1678c8df03070c744a23394f83fa00",
+      "bytes": 8650,
       "mode": "100644"
     },
     "tasks/minicpm-o-4.5-dual-mode/environment/Dockerfile": {
@@ -299,18 +299,18 @@
       "mode": "100644"
     },
     "tasks/minicpm-o-4.5-dual-mode/environment/surfaces.json": {
-      "sha256": "057625cb86d26b21543a0ce084c2ffd2c4a1eab1986c0e92661f3712a1ebd92c",
-      "bytes": 3072,
+      "sha256": "570d63c2bc5a4dc21e22ab54cd64f8c2f730236fe14049cc6b983d10b3ac25ae",
+      "bytes": 201,
       "mode": "100644"
     },
     "tasks/minicpm-o-4.5-dual-mode/generation/test_judge.py": {
-      "sha256": "d5c408ccd30cf164afca2d92df9f97c9b85e9d40a1de10200c7314d15de32b3a",
-      "bytes": 12056,
+      "sha256": "fc544c9fc3762940d306895a435dcb2217fab56a2025ff62a32c46618c12dfec",
+      "bytes": 14625,
       "mode": "100644"
     },
     "tasks/minicpm-o-4.5-dual-mode/instruction.md": {
-      "sha256": "3fd8d8343bfb41807704ad428dbbaea82018845149fa29b187ef82ee93f92515",
-      "bytes": 8341,
+      "sha256": "4f21d5c3d3a7181834e4cf60dc589ad0cb2988412ce60d02d845232d23a43f63",
+      "bytes": 8840,
       "mode": "100644"
     },
     "tasks/minicpm-o-4.5-dual-mode/solution/solve.sh": {
@@ -354,8 +354,8 @@
       "mode": "100644"
     },
     "tasks/minicpm-o-4.5-dual-mode/tests/gates.py": {
-      "sha256": "f8af7228134bfa819a9a806576e1c32d4014b2188de8882b06a6821fdecf3562",
-      "bytes": 4655,
+      "sha256": "b0317d95b945c2d4ad18eb6ae9ac7b0e8fca720a80be31047edac4aa5313035e",
+      "bytes": 4786,
       "mode": "100644"
     },
     "tasks/minicpm-o-4.5-dual-mode/tests/hardware.py": {

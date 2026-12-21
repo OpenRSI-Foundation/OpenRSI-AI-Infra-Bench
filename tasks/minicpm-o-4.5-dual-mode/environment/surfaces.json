@@ -1,0 +1,10 @@
+{
+  "editable": [
+    "sglang-omni/sglang_omni",
+    "sglang-omni/sglang_omni/models/minicpm_o"
+  ],
+  "protected": [
+    "sglang-omni/sglang_omni/models",
+    "sglang-omni/sglang_omni/sampling"
+  ]
+}

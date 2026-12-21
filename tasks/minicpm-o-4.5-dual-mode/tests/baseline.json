@@ -1,0 +1,168 @@
+{
+ "calibration_runs_averaged": 1,
+ "means": {
+  "nonstream": {
+   "audio_duration_mean_s": 4.287,
+   "audio_throughput_s_per_s": 104.34333333333333,
+   "coverage": 1024,
+   "latency_mean_s": 0.655,
+   "latency_median_s": 0.651,
+   "latency_p95_s": 0.8766666666666667,
+   "latency_p99_s": 0.9936666666666667,
+   "n_above_50_pct_wer": 5.666666666666667,
+   "rtf_mean": 0.1583,
+   "rtf_p95": 0.21723333333333333,
+   "speaker_similarity": 49.41880080352227,
+   "throughput_qps": 24.338455741756423,
+   "utmos_mean": 4.3011,
+   "wer_below_50_corpus": 0.0136638400042306
+  },
+  "stream": {
+   "audio_duration_mean_s": 4.286333333333333,
+   "audio_throughput_s_per_s": 103.35066666666667,
+   "audio_ttfp_mean_s": 0.6609666666666667,
+   "audio_ttfp_p95_s": 0.9108333333333334,
+   "coverage": 1024,
+   "latency_mean_s": 0.662,
+   "latency_median_s": 0.6546666666666667,
+   "latency_p95_s": 0.912,
+   "latency_p99_s": 1.0296666666666667,
+   "n_above_50_pct_wer": 7.0,
+   "rtf_mean": 0.15990000000000001,
+   "rtf_p95": 0.22293333333333332,
+   "speaker_similarity": 49.49242822484424,
+   "throughput_qps": 24.113090066578337,
+   "utmos_mean": 4.304566666666667,
+   "wer_below_50_corpus": 0.013672875776636138
+  }
+ },
+ "ranges": {
+  "nonstream": {
+   "audio_duration_mean_s": [
+    4.286,
+    4.288
+   ],
+   "audio_throughput_s_per_s": [
+    103.552,
+    105.231
+   ],
+   "coverage": [
+    1024,
+    1024
+   ],
+   "latency_mean_s": [
+    0.649,
+    0.661
+   ],
+   "latency_median_s": [
+    0.637,
+    0.669
+   ],
+   "latency_p95_s": [
+    0.876,
+    0.878
+   ],
+   "latency_p99_s": [
+    0.959,
+    1.062
+   ],
+   "n_above_50_pct_wer": [
+    4.0,
+    8.0
+   ],
+   "rtf_mean": [
+    0.1564,
+    0.1599
+   ],
+   "rtf_p95": [
+    0.2122,
+    0.2239
+   ],
+   "speaker_similarity": [
+    49.23861550260335,
+    49.53513916581869
+   ],
+   "throughput_qps": [
+    24.146834328208072,
+    24.548038081933182
+   ],
+   "utmos_mean": [
+    4.2917,
+    4.3119
+   ],
+   "wer_below_50_corpus": [
+    0.012877082395317424,
+    0.014548720251459363
+   ]
+  },
+  "stream": {
+   "audio_duration_mean_s": [
+    4.275,
+    4.301
+   ],
+   "audio_throughput_s_per_s": [
+    102.489,
+    105.041
+   ],
+   "audio_ttfp_mean_s": [
+    0.648,
+    0.6687
+   ],
+   "audio_ttfp_p95_s": [
+    0.9048,
+    0.9188
+   ],
+   "coverage": [
+    1024,
+    1024
+   ],
+   "latency_mean_s": [
+    0.649,
+    0.67
+   ],
+   "latency_median_s": [
+    0.645,
+    0.663
+   ],
+   "latency_p95_s": [
+    0.906,
+    0.92
+   ],
+   "latency_p99_s": [
+    0.963,
+    1.139
+   ],
+   "n_above_50_pct_wer": [
+    5.0,
+    10.0
+   ],
+   "rtf_mean": [
+    0.157,
+    0.1617
+   ],
+   "rtf_p95": [
+    0.2138,
+    0.2279
+   ],
+   "speaker_similarity": [
+    49.20110170543194,
+    49.76876637712121
+   ],
+   "throughput_qps": [
+    23.83772787276502,
+    24.571910181499202
+   ],
+   "utmos_mean": [
+    4.298,
+    4.3105
+   ],
+   "wer_below_50_corpus": [
+    0.01311769991015274,
+    0.014559180372067942
+   ]
+  }
+ },
+ "reference_gpu": "NVIDIA H100 80GB HBM3",
+ "schema": 1,
+ "task": "rsi/minicpm-o-4.5-dual-mode"
+}

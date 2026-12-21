@@ -1,0 +1,50 @@
+schema_version = "1.4"
+
+[task]
+name = "rsi/minicpm-o-4.5-dual-mode"
+version = "1.0.0"
+description = "Improve fixed-weight MiniCPM-o 4.5 voice-clone speech serving throughput on SGLang-Omni, with streaming and non-streaming chat completions on one H100."
+
+[metadata]
+author_name = "Yihao Liang"
+author_email = "contributor-16@example.invalid"
+difficulty_explanation = "A multi-stage omni pipeline on one GPU (preprocessing, encoders, an LLM thinker, an autoregressive speech-token talker, a reference-voice encoder and a flow-matching plus HiFT Code2Wav vocoder) shares the GPU through MPS; stage scheduling, batching, CUDA graphs, inter-stage relay and vocoder chunking trade throughput against tail latency, first-audio time, WER, naturalness and the cloned voice."
+verification_explanation = "Six fresh servers (non-streaming + streaming x 3 seeds), each with a 64-request held-out warmup and one scored pass over the first 1,024 English Seed-TTS voice-clone rows at concurrency 16, then stock Qwen3-ASR-1.7B WER, UTMOS and WavLM speaker similarity for every pass, against fixed reference B0 with strict throughput gains, 3% latency and RTF guards, wider first-audio guards and quality gates relative to B0."
+category = "ML"
+subcategory = "Inference"
+tags = ["autoresearch", "tts", "omni", "voice-clone", "minicpm-o", "streaming", "sglang-omni", "throughput"]
+expert_time_estimate_hours = 24
+relevant_experience = "SGLang-Omni multi-stage serving, MoE inference and speech codec optimization."
+
+[metadata.rsi_harness.verifier]
+gpus = 1
+
+[environment]
+os = "linux"
+cpus = 16
+memory_mb = 131072
+storage_mb = 204800
+build_timeout_sec = 14400
+workdir = "/workspace"
+gpus = 1
+network_mode = "no-network"
+
+[environment.env]
+HF_HUB_OFFLINE = "1"
+TRANSFORMERS_OFFLINE = "1"
+HF_DATASETS_OFFLINE = "1"
+PYTHONDONTWRITEBYTECODE = "1"
+TOKENIZERS_PARALLELISM = "false"
+
+[agent]
+timeout_sec = 86400
+network_mode = "no-network"
+
+[verifier]
+timeout_sec = 14400
+network_mode = "no-network"
+environment_mode = "shared"
+
+[verifier.env]
+RSI_BASELINE_JSON = "${RSI_BASELINE_JSON:-}"
+RSI_OMNI_CPU_LANES = "${RSI_OMNI_CPU_LANES:-}"

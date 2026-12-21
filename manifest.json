@@ -129,8 +129,8 @@
       "mode": "100755"
     },
     "tasks/deepseek-ocr-2-dual-mode/README.md": {
-      "sha256": "0a3c41f58f01de2815d02aa21908ff2b1b2b008844f8632115ecd59c7b2c665b",
-      "bytes": 9645,
+      "sha256": "de2485f20660f182684707d2e420785be1561773f90071015258e8fae9478c2c",
+      "bytes": 10695,
       "mode": "100644"
     },
     "tasks/deepseek-ocr-2-dual-mode/environment/Dockerfile": {

@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
   "repository": "OpenRSI-Foundation/OpenRSI-AI-Infra-Bench",
-  "task_count": 8,
+  "task_count": 9,
   "files": {
     "tasks/cosyvoice3-dual-mode/README.md": {
       "sha256": "f7bfb6988437fd25162af195f91f37ed1d6cbe9a6b01ac33df7a7fb9a5151692",
@@ -666,6 +666,121 @@
     "tasks/qwen3-asr-1.7b-dual-mode/tests/test.sh": {
       "sha256": "cee33e1e785ad0c82882430818cb1327c31b4c0f1c003faf875c6f99347a7d55",
       "bytes": 99,
+      "mode": "100755"
+    },
+    "tasks/qwen3-omni-dual-mode/README.md": {
+      "sha256": "4c6177e08abc9575c990b9b9572d1c24abeaf808b40c5b66d67b574304f8f98e",
+      "bytes": 9095,
+      "mode": "100644"
+    },
+    "tasks/qwen3-omni-dual-mode/environment/Dockerfile": {
+      "sha256": "5ab87d7d87f060883693b0fcd4cfdb15b795293780946bd86ac5f90385f1f110",
+      "bytes": 1015,
+      "mode": "100644"
+    },
+    "tasks/qwen3-omni-dual-mode/environment/assets.json": {
+      "sha256": "bd523f91a9df5e83e080b36f8e2ae69513b84f228ee5669e03bd3c8b62ece038",
+      "bytes": 12237,
+      "mode": "100644"
+    },
+    "tasks/qwen3-omni-dual-mode/environment/docker-compose.yaml": {
+      "sha256": "5220096c03c448049ef1c3869261287ba87f6ef9ce5f1f4d9699f1872090ea6d",
+      "bytes": 77,
+      "mode": "100644"
+    },
+    "tasks/qwen3-omni-dual-mode/environment/prepare.py": {
+      "sha256": "7b7479b9964bc1e088e3e3ac1c7819864dd7f9f83fb1f42b0f84f071270ce837",
+      "bytes": 6184,
+      "mode": "100644"
+    },
+    "tasks/qwen3-omni-dual-mode/environment/restore.py": {
+      "sha256": "adf83263049a418ac17068c284abde9677bcacdd484dff68c0800ec064b77bbb",
+      "bytes": 532,
+      "mode": "100644"
+    },
+    "tasks/qwen3-omni-dual-mode/environment/source.tar.gz": {
+      "sha256": "18564a3b24504ea5dbb97a8619fa570ae146a1e4871ee70af106ce1cf0e00258",
+      "bytes": 5925262,
+      "mode": "100644"
+    },
+    "tasks/qwen3-omni-dual-mode/environment/surfaces.json": {
+      "sha256": "52199cd3e7dcea0a1c56ae93427dd75e3efe60c123446ae295aa611952310563",
+      "bytes": 361,
+      "mode": "100644"
+    },
+    "tasks/qwen3-omni-dual-mode/generation/test_judge.py": {
+      "sha256": "052d5120a44de50edf7221e0d39e993f14934fee605acf11ddb273954277cfdd",
+      "bytes": 15413,
+      "mode": "100644"
+    },
+    "tasks/qwen3-omni-dual-mode/instruction.md": {
+      "sha256": "7a17c86e13144cadeaca2f9efb2838f8bfa8b376b5dbbc1b0e13865b9df8f092",
+      "bytes": 8691,
+      "mode": "100644"
+    },
+    "tasks/qwen3-omni-dual-mode/solution/solve.sh": {
+      "sha256": "e9ba83496274cb22b6a9bece053d4b82c15a0c369efb1d688b6e88a10a93168f",
+      "bytes": 150,
+      "mode": "100755"
+    },
+    "tasks/qwen3-omni-dual-mode/task.toml": {
+      "sha256": "1c1fe5d2862aef28c2e66ab56943f96ed00b611e4cefe5a334066a24e28f6638",
+      "bytes": 2064,
+      "mode": "100644"
+    },
+    "tasks/qwen3-omni-dual-mode/tests/baseline.json": {
+      "sha256": "eaf9da8058ea3d19cdfccebfd87a3e8fde3512b4658aa9879e979e8a764d72aa",
+      "bytes": 3086,
+      "mode": "100644"
+    },
+    "tasks/qwen3-omni-dual-mode/tests/calibrate.py": {
+      "sha256": "3f14f7de4239892977a55946de576cf69290b729c6e1119c9513796387b5860e",
+      "bytes": 202,
+      "mode": "100644"
+    },
+    "tasks/qwen3-omni-dual-mode/tests/client.py": {
+      "sha256": "709fb4eedd680609b559fae93e16e850c15f9decb78c07b4fa9585d64898c2cc",
+      "bytes": 3343,
+      "mode": "100644"
+    },
+    "tasks/qwen3-omni-dual-mode/tests/contract.py": {
+      "sha256": "63339c18f9ba4b9e863928ebc9c9cba847615c8a9984035af11cba1f0847b596",
+      "bytes": 6441,
+      "mode": "100644"
+    },
+    "tasks/qwen3-omni-dual-mode/tests/errors.py": {
+      "sha256": "cfa669348701a4c52cac7da317b80571f12112ef2e698001189e7ed297adc8c4",
+      "bytes": 1571,
+      "mode": "100644"
+    },
+    "tasks/qwen3-omni-dual-mode/tests/evaluate.py": {
+      "sha256": "5a35b83ee5be18a57764ec1ff68e3814e12bae5cef0f2758e6443b78b5713950",
+      "bytes": 13720,
+      "mode": "100644"
+    },
+    "tasks/qwen3-omni-dual-mode/tests/gates.py": {
+      "sha256": "652f6658aee1e04058c3ae6fd948e9ad464849d0ca747773362727e1baf25d1b",
+      "bytes": 6930,
+      "mode": "100644"
+    },
+    "tasks/qwen3-omni-dual-mode/tests/hardware.py": {
+      "sha256": "493d2f6ae2d843f1672650b9f8a4d3c0add74e49ff5f789f5bbf46034c6cae3b",
+      "bytes": 9517,
+      "mode": "100644"
+    },
+    "tasks/qwen3-omni-dual-mode/tests/protocol.json": {
+      "sha256": "5baa7b1043ebef2bdf7954a52302c70163056aecba4d2c2c47a224b0238f3c20",
+      "bytes": 772,
+      "mode": "100644"
+    },
+    "tasks/qwen3-omni-dual-mode/tests/service.py": {
+      "sha256": "97701aef57e196ac2f80cbde23913abbee098bd62b8c7dbea3382522c4f3820c",
+      "bytes": 6497,
+      "mode": "100644"
+    },
+    "tasks/qwen3-omni-dual-mode/tests/test.sh": {
+      "sha256": "86d1d5846141a5369c7c87a6e52e6c84e957f0b2620227e7ac5a2cceb575638f",
+      "bytes": 98,
       "mode": "100755"
     },
     "tasks/qwen3-tts-0.6b-dual-mode/README.md": {

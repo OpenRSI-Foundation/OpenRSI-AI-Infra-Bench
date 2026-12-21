@@ -1,0 +1,12 @@
+{
+  "editable": [
+    "sglang-omni/sglang_omni",
+    "sglang-omni/sglang_omni/models/qwen3_omni",
+    "sglang-omni/examples/configs/qwen3_omni_colocated_h100_bf16.yaml"
+  ],
+  "launch_config": "sglang-omni/examples/configs/qwen3_omni_colocated_h100_bf16.yaml",
+  "protected": [
+    "sglang-omni/sglang_omni/models",
+    "sglang-omni/sglang_omni/sampling"
+  ]
+}

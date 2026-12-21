@@ -1,0 +1,36 @@
+{
+  "task": "rsi/qwen3-omni-dual-mode",
+  "model_path": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+  "model_name": "qwen3-omni",
+  "server_args": [
+    "--config",
+    "/workspace/sglang-omni/examples/configs/qwen3_omni_colocated_h100_bf16.yaml",
+    "--colocate",
+    "--preprocessing.factory.max_seq_len",
+    "32768",
+    "--thinker.factory.max_seq_len",
+    "32768"
+  ],
+  "reference_audio_field": "audios",
+  "audio_format": [
+    24000,
+    1,
+    2
+  ],
+  "rows": 1024,
+  "warmup": 64,
+  "concurrency": 16,
+  "asr_concurrency": 32,
+  "max_wer_rise": 0.01,
+  "max_above_50_rise": 3,
+  "margins": {
+    "audio_ttfp_mean_s": 0.1,
+    "audio_ttfp_p95_s": 0.15,
+    "inter_chunk_p95_s": 0.06,
+    "rtf_p95": 0.06
+  },
+  "scorers": [
+    "utmos"
+  ],
+  "max_utmos_drop": 0.05
+}

@@ -1,0 +1,173 @@
+{
+ "calibration_runs_averaged": 2,
+ "means": {
+  "nonstream": {
+   "audio_duration_mean_s": 3.670166666666667,
+   "audio_throughput_s_per_s": 65.61433333333335,
+   "coverage": 1024.0,
+   "latency_mean_s": 0.892,
+   "latency_median_s": 0.8816666666666666,
+   "latency_p95_s": 1.3048333333333333,
+   "latency_p99_s": 1.4945,
+   "n_above_50_pct_wer": 3.3333333333333335,
+   "rtf_mean": 0.24656666666666666,
+   "rtf_p95": 0.2866666666666666,
+   "throughput_qps": 17.877829980421673,
+   "utmos_mean": 4.43955,
+   "wer_corpus": 0.025087357763641252
+  },
+  "stream": {
+   "audio_duration_mean_s": 3.6691666666666665,
+   "audio_throughput_s_per_s": 65.44966666666667,
+   "audio_ttfp_mean_s": 0.26125,
+   "audio_ttfp_p95_s": 0.32861666666666667,
+   "coverage": 1024.0,
+   "inter_chunk_mean_s": 0.1555,
+   "inter_chunk_p95_s": 0.22963333333333336,
+   "latency_mean_s": 0.894,
+   "latency_median_s": 0.8823333333333334,
+   "latency_p95_s": 1.3054999999999999,
+   "latency_p99_s": 1.5005000000000002,
+   "multi_chunk_fraction": 0.9996744791666666,
+   "n_above_50_pct_wer": 3.0,
+   "rtf_mean": 0.24726666666666666,
+   "rtf_p95": 0.28773333333333334,
+   "throughput_qps": 17.837599983508824,
+   "utmos_mean": 4.439533333333333,
+   "wer_corpus": 0.02516202251889018
+  }
+ },
+ "ranges": {
+  "nonstream": {
+   "audio_duration_mean_s": [
+    3.637,
+    3.689
+   ],
+   "audio_throughput_s_per_s": [
+    64.31,
+    67.052
+   ],
+   "coverage": [
+    1024,
+    1024
+   ],
+   "latency_mean_s": [
+    0.876,
+    0.913
+   ],
+   "latency_median_s": [
+    0.859,
+    0.901
+   ],
+   "latency_p95_s": [
+    1.254,
+    1.355
+   ],
+   "latency_p99_s": [
+    1.438,
+    1.544
+   ],
+   "n_above_50_pct_wer": [
+    2.0,
+    5.0
+   ],
+   "rtf_mean": [
+    0.2412,
+    0.2515
+   ],
+   "rtf_p95": [
+    0.2777,
+    0.2961
+   ],
+   "throughput_qps": [
+    17.472247657726108,
+    18.187001951774192
+   ],
+   "utmos_mean": [
+    4.4384,
+    4.441
+   ],
+   "wer_corpus": [
+    0.02159304721799122,
+    0.027596093540005376
+   ]
+  },
+  "stream": {
+   "audio_duration_mean_s": [
+    3.636,
+    3.688
+   ],
+   "audio_throughput_s_per_s": [
+    64.046,
+    66.632
+   ],
+   "audio_ttfp_mean_s": [
+    0.2496,
+    0.2735
+   ],
+   "audio_ttfp_p95_s": [
+    0.3068,
+    0.3587
+   ],
+   "coverage": [
+    1024,
+    1024
+   ],
+   "inter_chunk_mean_s": [
+    0.1544,
+    0.1564
+   ],
+   "inter_chunk_p95_s": [
+    0.2238,
+    0.2332
+   ],
+   "latency_mean_s": [
+    0.879,
+    0.908
+   ],
+   "latency_median_s": [
+    0.865,
+    0.899
+   ],
+   "latency_p95_s": [
+    1.263,
+    1.337
+   ],
+   "latency_p99_s": [
+    1.44,
+    1.537
+   ],
+   "multi_chunk_fraction": [
+    0.9990234375,
+    1.0
+   ],
+   "n_above_50_pct_wer": [
+    1.0,
+    5.0
+   ],
+   "rtf_mean": [
+    0.2426,
+    0.253
+   ],
+   "rtf_p95": [
+    0.278,
+    0.2982
+   ],
+   "throughput_qps": [
+    17.55831381981235,
+    18.138748631429504
+   ],
+   "utmos_mean": [
+    4.4385,
+    4.441
+   ],
+   "wer_corpus": [
+    0.021324254099095063,
+    0.027685691246304094
+   ]
+  }
+ },
+ "reference_gpu": "NVIDIA H100 80GB HBM3",
+ "schema": 1,
+ "task": "rsi/qwen3-omni-dual-mode"
+}

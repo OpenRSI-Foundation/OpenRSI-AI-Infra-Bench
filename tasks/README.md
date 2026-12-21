@@ -2,9 +2,9 @@
 
 [Overview](../README.md) · [How it works](../docs/how-it-works.md) · [Evaluation](../docs/evaluation.md) · [Running guide](../docs/running.md) · [Upstream results](../docs/upstream-results.md) · [24h results](../results/README.md)
 
-The suite contains **8 Harbor 1.4 tasks: 5 TTS and 3 ASR / diarization tasks**, covering 8 model checkpoints across 7 families. Every task evaluates streaming and non-streaming serving. Reference B₀ measurements use one NVIDIA H100 80GB HBM3 GPU. See the [running guide](../docs/running.md) for setup and [per-agent launch commands](../docs/running.md#5-run-a-coding-agent).
+The suite contains **9 Harbor 1.4 tasks: 5 TTS, 3 ASR / diarization and 1 document OCR task**, covering 9 model checkpoints across 8 families. The speech tasks run on SGLang-Omni, the OCR task on SGLang. Every task evaluates streaming and non-streaming serving. Reference B₀ measurements use one NVIDIA H100 80GB HBM3 GPU. See the [running guide](../docs/running.md) for setup and [per-agent launch commands](../docs/running.md#5-run-a-coding-agent).
 
-| Task package | Model checkpoint | SGLang-Omni base commit |
+| Task package | Model checkpoint | Base commit (SGLang-Omni unless noted) |
 | :--- | :--- | :--- |
 | [`cosyvoice3-dual-mode`](./cosyvoice3-dual-mode/) | [`Fun-CosyVoice3-0.5B-2512`](https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512) | [`15235430`](https://github.com/sgl-project/sglang-omni/tree/1523543056bf334bc2f4d69db23aad0a002cedf2) |
 | [`moss-tts-v1.5-dual-mode`](./moss-tts-v1.5-dual-mode/) | [`MOSS-TTS-v1.5`](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5) | [`cb75ab40`](https://github.com/sgl-project/sglang-omni/tree/cb75ab409669a6ab672fa42421b41b11af2fe263) |
@@ -14,6 +14,8 @@ The suite contains **8 Harbor 1.4 tasks: 5 TTS and 3 ASR / diarization tasks**, 
 | [`qwen3-asr-1.7b-dual-mode`](./qwen3-asr-1.7b-dual-mode/) | [`Qwen3-ASR-1.7B`](https://huggingface.co/Qwen/Qwen3-ASR-1.7B) | [`eb7e97ed`](https://github.com/sgl-project/sglang-omni/tree/eb7e97ed9438ef4e4352656aec6170aeeb90966f) |
 | [`whisper-large-v3-dual-mode`](./whisper-large-v3-dual-mode/) | [`openai/whisper-large-v3`](https://huggingface.co/openai/whisper-large-v3) | [`eb7e97ed`](https://github.com/sgl-project/sglang-omni/tree/eb7e97ed9438ef4e4352656aec6170aeeb90966f) |
 | [`moss-transcribe-diarize-dual-mode`](./moss-transcribe-diarize-dual-mode/) | [`MOSS-Transcribe-Diarize`](https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize) | [`8220d220`](https://github.com/sgl-project/sglang-omni/tree/8220d220703cf8d8f5c5d9a2cde00b5ed13717b8) |
+| [`unlimited-ocr-2-dual-mode`](./unlimited-ocr-2-dual-mode/) | [`Unlimited-OCR-2`](https://huggingface.co/baidu/Unlimited-OCR-2) | [`168f85b3`](https://github.com/sgl-project/sglang/tree/168f85b3a1d85935da845cef2dd7fdd777329db1) (SGLang) |
+| [`deepseek-ocr-2-dual-mode`](./deepseek-ocr-2-dual-mode/) | [`DeepSeek-OCR-2`](https://huggingface.co/deepseek-ai/DeepSeek-OCR-2) | [`168f85b3`](https://github.com/sgl-project/sglang/tree/168f85b3a1d85935da845cef2dd7fdd777329db1) (SGLang) |
 
 Each package includes pinned source, model assets and dependencies, the agent's instructions, and an isolated evaluator. See its README for workload details and reference throughput.
 

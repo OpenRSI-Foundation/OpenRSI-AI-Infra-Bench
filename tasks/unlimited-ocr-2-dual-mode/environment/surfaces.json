@@ -1,0 +1,21 @@
+{
+  "editable": [
+    "python/sglang/kernels",
+    "python/sglang/srt/batch_overlap",
+    "python/sglang/srt/compilation",
+    "python/sglang/srt/configs/unlimited_ocr.py",
+    "python/sglang/srt/entrypoints/openai",
+    "python/sglang/srt/layers",
+    "python/sglang/srt/managers",
+    "python/sglang/srt/mem_cache",
+    "python/sglang/srt/model_executor",
+    "python/sglang/srt/models/deepseek.py",
+    "python/sglang/srt/models/deepseek_ocr.py",
+    "python/sglang/srt/models/unlimited_ocr.py",
+    "python/sglang/srt/models/unlimited_ocr_v2.py",
+    "python/sglang/srt/models/unlimited_ocr_v2_support",
+    "python/sglang/srt/multimodal",
+    "python/sglang/srt/tokenizer",
+    "python/sglang/srt/utils"
+  ]
+}

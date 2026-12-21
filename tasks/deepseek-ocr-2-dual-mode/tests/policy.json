@@ -1,0 +1,13 @@
+{
+  "python/sglang/srt/configs/deepseek_ocr.py": [
+    "BASE_SIZE",
+    "OCR2_IMAGE_SIZE",
+    "MIN_CROPS",
+    "MAX_CROPS",
+    "dynamic_preprocess",
+    "local_crop_size"
+  ],
+  "python/sglang/srt/multimodal/processors/deepseek_ocr.py": [
+    "apply_ocr_geometry"
+  ]
+}

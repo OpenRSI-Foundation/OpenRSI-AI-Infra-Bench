@@ -39,6 +39,14 @@ The image needs network access only while it is built: for the base image, seven
 ## Scoring Details
 
 - **Quality rules**: `tests/rules.jsonl` holds the olmOCR-bench rules of the scored pages, evaluated by the code in `tests/olmocr_bench/` (Apache-2.0, from [allenai/olmocr](https://github.com/allenai/olmocr/tree/f7cfe4c22098b154c76b6ec950d1c0a464eecf8d)). Math rules are left out because they need a browser to render the formulas, so the pass rate is not comparable with published olmOCR-bench scores. Headers, footers and page numbers that the model marks as such are dropped before the rules run.
+- **Rule coverage**: 440 of the 768 scored pages (57.3%) have rules, 1,872 rules in total. The other 328 pages come from the two math categories of olmOCR-bench (`arxiv_math`, `old_scans_math`), whose rules are left out; every scored page of the other five categories has at least one rule.
+
+  | Workload | Scored pages | Pages with rules | Rules | Table cell | Reading order | Text absent | Text present | Not blank or looping |
+  | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+  | `page` | 384 | 213 (55.5%) | 890 | 299 | 258 | 198 | 135 | 0 |
+  | `doc` | 384 (96 requests) | 227 (59.1%) | 982 | 346 | 260 | 232 | 141 | 3 |
+  | Total | 768 | 440 (57.3%) | 1,872 | 645 | 518 | 430 | 276 | 3 |
+- **Rule pass rate**: rules that hold divided by all rules of the workload, computed for each of the four workloads on its own in every repetition and then averaged over the 3 repetitions. Every rule counts once, so a page with many rules weighs more than a page with one, and pages without rules are not in the denominator. A page that the answer does not reach fails all its rules. The gate allows a drop of 0.01 (about 9 rules in `page` and 10 in `doc`) below `B0`. Pages without rules are still checked: `reference_similarity` and `complete_fraction` cover every scored request, and a change in prompt token counts rejects the candidate.
 - **Reference answers**: `tests/reference-outputs.json.gz` holds the stock server's answers. Greedy answers of the stock server are not byte-identical between runs, because batch composition changes the floating-point results; the similarity gate leaves room for that. They come from a run of their own, so the `B0` similarity shows how much two stock runs differ.
   Maintainers write that file with `RSI_OCR_WRITE_REFERENCES=<path>` set for `tests/calibrate.py`.
 - **Reference runs**: `B0` averages two complete runs of the unchanged source under RSI-Harness (Slurm and Apptainer) on two H100 nodes. Runs started directly in the task image had 7% lower TTFT and 0.5% more throughput, so recalibrate when your setup differs.

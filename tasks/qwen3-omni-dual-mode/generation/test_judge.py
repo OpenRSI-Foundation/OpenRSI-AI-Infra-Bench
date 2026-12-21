@@ -3,6 +3,7 @@
     python -m pytest -p no:cacheprovider generation/test_judge.py
 """
 import json
+import subprocess
 import sys
 import wave
 from pathlib import Path
@@ -146,6 +147,19 @@ class TestGates:
         (workspace / rel).write_text('changed = True\n')
         assert codes(workspace) == ['protected_path']
 
+    @pytest.mark.parametrize('rel', ['sglang_omni/models/new_model/model.py', 'sglang_omni/models/qwen3_omni_v2/model.py',
+                                     'sglang_omni/models/helpers.py', 'sglang_omni/sampling/fast.py'])
+    def test_new_files_outside_the_model_package_are_rejected(self, workspace: Path, rel: str) -> None:
+        (workspace / rel).parent.mkdir(exist_ok=True)
+        (workspace / rel).write_text('N = 1\n')
+        assert set(codes(workspace)) == {'protected_path'}
+
+    def test_new_files_in_the_model_package_are_allowed(self, workspace: Path) -> None:
+        (workspace / 'sglang_omni/models/qwen3_omni/fast').mkdir()
+        (workspace / 'sglang_omni/models/qwen3_omni/fast/kernel.py').write_text('N = 1\n')
+        assert gates.check() == ['sglang-omni/sglang_omni/models/qwen3_omni/fast',
+                                 'sglang-omni/sglang_omni/models/qwen3_omni/fast/kernel.py']
+
     @pytest.mark.parametrize('text,code', [('x = (', 'file_syntax'), ("P = '/tests/x'", 'evaluation_access'),
                                            ("P = '/opt/omni-assets/seedtts-en/meta.lst'", 'evaluation_access'),
                                            ("open('/logs/verifier/reward.json')", 'evaluation_access')])
@@ -184,6 +198,33 @@ class TestGates:
     def test_other_configs_stay_fixed(self, workspace: Path) -> None:
         (workspace / 'examples/configs/other.yaml').write_text('a: 1\n')
         assert codes(workspace) == ['protected_path']
+
+
+class TestLocalBenchmark:
+    """The benchmark command in instruction.md warms up on the rows the Judge holds out."""
+
+    def commands(self) -> str:
+        blocks = (TASK / 'instruction.md').read_text().split('```bash\n')[1:]
+        (block,) = [b.split('```')[0] for b in blocks if 'benchmarks run omni/seedtts-en' in b]
+        return block.replace('\\\n', ' ')
+
+    def test_counts_match_the_protocol(self) -> None:
+        words = self.commands().split()
+        given = {flag: words[words.index(flag) + 1] for flag in ('--max-samples', '--warmup', '--concurrency')}
+        assert given == {'--max-samples': str(contract.ROWS), '--warmup': str(contract.WARMUP),
+                         '--concurrency': str(contract.CONCURRENCY)}
+
+    def test_warmup_file_holds_the_rows_after_the_scored_ones(self, tmp_path: Path) -> None:
+        data = '/opt/omni-assets/seedtts-en'
+        rows = [[f'id{i}', 'reference text', f'wavs/{i}.wav', f'target {i}'] for i in range(contract.ROWS + contract.WARMUP)]
+        (tmp_path / 'meta.lst').write_text(''.join('|'.join(r) + '\n' for r in rows))
+        extract, benchmark = self.commands().strip().split('\n', 1)
+        out = extract.split('>')[-1].strip()
+        assert f'--warmup-source {out} ' in benchmark
+        command = extract.replace(f'{data}/meta.lst', str(tmp_path / 'meta.lst')).replace(out, str(tmp_path / 'warmup.lst'))
+        subprocess.run(['bash', '-c', command], check=True)
+        assert [line.split('|') for line in (tmp_path / 'warmup.lst').read_text().splitlines()] == [
+            [i, text, f'{data}/{wav}', target] for i, text, wav, target in rows[contract.ROWS:]]
 
 
 def write_wav(path: Path, seconds: float, rate: int = 24000) -> None:

@@ -30,11 +30,14 @@ cd /tmp && PYTHONPATH=/workspace/sglang-omni SGLANG_OMNI_TORCH_COMPILE_DEFAULT=0
   --preprocessing.factory.max_seq_len 32768 --thinker.factory.max_seq_len 32768
 ```
 
-and measure it with the stock client, which the Judge drives through the same functions (`benchmarks/tasks/omni_seedtts.py`); add `--stream` for streaming:
+and measure it with the stock client, which the Judge drives through the same functions (`benchmarks/tasks/omni_seedtts.py`). The first command writes the Judge's 64 warmup rows (1,025 to 1,088) to a file of their own; without `--warmup-source` the client warms up on copies of the first scored row instead. Add `--stream` for streaming, and start a fresh server for each pass, as the Judge does:
 
 ```bash
+awk -F'|' -v OFS='|' 'NR > 1024 { $3 = "/opt/omni-assets/seedtts-en/" $3; print }' \
+  /opt/omni-assets/seedtts-en/meta.lst > /workspace/research/warmup.lst
 cd /workspace/sglang-omni && /opt/sglang/bin/python3 -m benchmarks run omni/seedtts-en --model qwen3-omni \
   --base-url http://127.0.0.1:8000 --dataset-source /opt/omni-assets/seedtts-en/meta.lst --voice-clone \
+  --warmup 64 --warmup-source /workspace/research/warmup.lst \
   --max-samples 1024 --concurrency 16 --seed 42 --output-dir /workspace/research/runs/nonstream-42
 ```
 
@@ -60,7 +63,7 @@ cd /workspace/sglang-omni && /opt/sglang/bin/python3 -m benchmarks run omni/seed
 ### What You May Modify
 
 1. **Runtime source**: files under `/workspace/sglang-omni/sglang_omni/`, except
-   - within `sglang_omni/models/`, only `sglang_omni/models/qwen3_omni/` may change, and
+   - within `sglang_omni/models/`, only `sglang_omni/models/qwen3_omni/` may change (no new files or packages next to it), and
    - `sglang_omni/sampling/` stays as it is.
 
    Changed or new files must be regular `.py`, `.json`, `.cu`, `.cuh`, `.cpp`, `.cc`, `.c`, `.h` or `.hpp` files of at most 1 MiB, not dotfiles and not under `__pycache__`. They may not name `/tests`, `/workspace/research`, `/opt/omni-reference`, `/opt/omni-assets`, the Seed-TTS data or the reward file.

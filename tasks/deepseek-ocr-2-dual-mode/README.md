@@ -81,7 +81,7 @@ deepseek-ocr-2-dual-mode/
 └── generation/      # Maintainer tools: workload selection and CPU-only Judge tests
 ```
 
-CPU-only Judge tests (needs `pytest`, `aiohttp`, `numpy`, `pyyaml` and the wheels of `environment/requirements.lock`):
+CPU-only Judge tests (needs `pytest`, `aiohttp`, `numpy`, `psutil`, `pyyaml` and the wheels of `environment/requirements.lock`):
 
 ```bash
 python -m pytest -p no:cacheprovider generation/test_judge.py

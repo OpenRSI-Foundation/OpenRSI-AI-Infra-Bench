@@ -44,13 +44,14 @@ def describe(p: Path) -> dict[str, str]:
     return {'type': 'file', 'sha256': h.hexdigest()}
 
 
-def under(rel: str, roots: list[str]) -> bool:
-    return any(rel == r or rel.startswith(r + '/') for r in roots)
+def depth(rel: str, roots: list[str]) -> int:
+    """Length of the longest root that is `rel` or a parent of it, 0 when there is none."""
+    return max((len(r) for r in roots if rel == r or rel.startswith(r + '/')), default=0)
 
 
 def editable(rel: str, surfaces: dict[str, list[str]]) -> bool:
-    """Inside an editable root and outside every protected root below it."""
-    return under(rel, surfaces['editable']) and not under(rel, surfaces['protected'])
+    """The most specific listed root decides, so a protected root may hold one editable package."""
+    return depth(rel, surfaces['editable']) > depth(rel, surfaces['protected'])
 
 
 def check_source(p: Path) -> list[dict[str, str]]:
